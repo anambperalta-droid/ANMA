@@ -38,10 +38,11 @@ RETURNS TRIGGER AS $$
 DECLARE
   user_meta JSONB;
 BEGIN
-  -- Buscar el user_metadata del owner del workspace (sin asumir owner_id)
+  -- workspaces.id ES el id del usuario: esta tabla no tiene owner_id.
+  -- (lo arreglo la migracion 20260627 y este archivo lo respeta)
   SELECT raw_user_meta_data INTO user_meta
   FROM auth.users
-  WHERE id = NEW.owner_id
+  WHERE id = NEW.id
   LIMIT 1;
 
   IF user_meta IS NULL THEN RETURN NEW; END IF;
@@ -62,7 +63,7 @@ BEGIN
   NEW.contact_email := COALESCE(
     NEW.contact_email,
     NULLIF(user_meta->>'contact_email', ''),
-    (SELECT email FROM auth.users WHERE id = NEW.owner_id LIMIT 1)
+    (SELECT email FROM auth.users WHERE id = NEW.id LIMIT 1)
   );
 
   RETURN NEW;
@@ -85,7 +86,7 @@ CREATE TRIGGER trg_workspace_acquisition
 UPDATE workspaces w
 SET contact_email = u.email
 FROM auth.users u
-WHERE u.id = w.owner_id
+WHERE u.id = w.id
   AND w.contact_email IS NULL
   AND u.email IS NOT NULL;
 
