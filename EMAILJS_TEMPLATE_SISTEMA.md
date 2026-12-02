@@ -162,18 +162,42 @@ automático.
 las 8 de la mañana (hora de Argentina). O sea que por ahora el mail sale a la
 mañana siguiente, no a la hora.
 
-**Para que salga de verdad a la hora** hace falta una corrida por hora. El
-endpoint ya está hecho (`api/cron-welcome.js`); lo único que falta es agregarlo
-en `vercel.json`:
+**Para que salga de verdad a la hora** hace falta una corrida por hora, y en
+el plan Hobby de Vercel eso no se puede: los crons admiten una sola corrida
+diaria y un `0 * * * *` **hace fallar el deploy**.
 
-```json
-{ "path": "/api/cron-welcome", "schedule": "0 * * * *" }
+Hay dos salidas. La recomendada es la segunda.
+
+**Vercel Schedules** (el reemplazo de los crons) sí permite cada 15 minutos en
+Hobby, pero está en beta y migrar obliga a sacar el bloque `crons`, que es el
+que hoy vence los trials y manda los avisos. **No conviene**: se arriesga lo
+que funciona para ganar unas horas.
+
+**Supabase pg_cron.** Dispara el endpoint desde afuera, cada hora, sin tocar
+nada de Vercel. Es gratis, no es beta, y si falla no se cae nada más.
+
+1. Supabase → Database → Extensions → activá **`pg_cron`** y **`pg_net`**.
+2. SQL Editor, reemplazando `TU_CRON_SECRET` por el valor que tenés en Vercel:
+
+```sql
+select cron.schedule(
+  'anma-bienvenidas',
+  '0 * * * *',
+  $$
+  select net.http_get(
+    url     := 'https://anmahub.com/api/cron-welcome',
+    headers := '{"Authorization": "Bearer TU_CRON_SECRET"}'::jsonb
+  );
+  $$
+);
 ```
 
-**Antes de agregarlo, mirá el plan de Vercel.** En Hobby los crons admiten una
-sola corrida por día: un `0 * * * *` **hace fallar el deploy**. Si estás en
-Hobby, dejalo como está —el cron diario lo cubre— o pasá a Schedules, que en
-Hobby sí permite cada 15 minutos.
+Para ver si corre: `select * from cron.job_run_details order by start_time desc limit 10;`
+Para sacarlo: `select cron.unschedule('anma-bienvenidas');`
+
+**Si preferís no agregar nada**, no pasa nada grave: el cron diario ya lo
+cubre y el mail sale a la mañana siguiente. Lo único que se pierde es que
+alguien que se registra a las 10 de la mañana recibe el saludo al otro día.
 
 Esté o no el cron horario, **ningún registro se pierde**: el diario levanta
 todo lo que haya quedado pendiente, y la columna `welcome_sent_at` evita que
