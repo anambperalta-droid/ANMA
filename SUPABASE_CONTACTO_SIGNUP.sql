@@ -1,0 +1,100 @@
+-- ───────────────────────────────────────────────────────────────────────
+-- ANMA — Contacto del signup (teléfono y mail al workspace)
+--
+-- QUÉ ARREGLA:
+--   Las columnas workspaces.contact_phone y workspaces.contact_email existen
+--   desde la migración de junio y el panel /admin las lee, pero nada las
+--   escribía nunca. Por eso el botón de WhatsApp del panel abría el selector
+--   de contactos de WhatsApp Web en vez del chat de la persona: no había
+--   número a dónde ir.
+--
+--   El registro ahora manda contact_phone y contact_email en el user_metadata.
+--   Este script extiende el trigger que ya existe para que los copie al
+--   workspace, igual que hace con los datos de adquisición.
+--
+-- USO:
+--   1. Supabase Dashboard → SQL Editor
+--   2. Pegar todo este archivo y RUN
+--   3. Listo. No hace falta deploy: el frontend ya manda los datos.
+--
+-- SEGURO DE CORRER MÁS DE UNA VEZ: CREATE OR REPLACE + DROP IF EXISTS.
+--
+-- OJO: los registros anteriores quedan con NULL. No se puede inferir un
+-- teléfono retroactivamente. Para esos, el panel muestra el botón "Mail".
+-- ───────────────────────────────────────────────────────────────────────
+
+-- Por si alguna de las dos no estuviera (la migración de junio ya las crea).
+ALTER TABLE workspaces
+  ADD COLUMN IF NOT EXISTS contact_email TEXT,
+  ADD COLUMN IF NOT EXISTS contact_phone TEXT;
+
+-- ───────────────────────────────────────────────────────────────────────
+-- Reemplaza la función de SUPABASE_CHANNEL_TRACKING.sql sumando las dos
+-- líneas de contacto. Todo lo demás queda igual, incluido el guard de
+-- user_meta NULL (el que evitó el bug de junio con owner_id inexistente).
+-- ───────────────────────────────────────────────────────────────────────
+CREATE OR REPLACE FUNCTION copy_acquisition_from_user_metadata()
+RETURNS TRIGGER AS $$
+DECLARE
+  user_meta JSONB;
+BEGIN
+  -- Buscar el user_metadata del owner del workspace (sin asumir owner_id)
+  SELECT raw_user_meta_data INTO user_meta
+  FROM auth.users
+  WHERE id = NEW.owner_id
+  LIMIT 1;
+
+  IF user_meta IS NULL THEN RETURN NEW; END IF;
+
+  NEW.acquisition_channel := COALESCE(NEW.acquisition_channel, user_meta->>'acquisition_channel');
+  NEW.acquisition_source  := COALESCE(NEW.acquisition_source,  user_meta->>'acquisition_source');
+  NEW.utm_medium          := COALESCE(NEW.utm_medium,          user_meta->>'utm_medium');
+  NEW.utm_campaign        := COALESCE(NEW.utm_campaign,        user_meta->>'utm_campaign');
+  NEW.utm_content         := COALESCE(NEW.utm_content,         user_meta->>'utm_content');
+  NEW.referrer            := COALESCE(NEW.referrer,            user_meta->>'referrer');
+  NEW.landing_page        := COALESCE(NEW.landing_page,        user_meta->>'landing_page');
+  NEW.acquired_at         := COALESCE(NEW.acquired_at,         NOW());
+
+  -- NUEVO — contacto para el panel de admin.
+  -- NULLIF deja la columna en NULL si el metadata trae string vacío, así el
+  -- panel sabe que no hay dato y ofrece el otro canal en vez de un link roto.
+  NEW.contact_phone := COALESCE(NEW.contact_phone, NULLIF(user_meta->>'contact_phone', ''));
+  NEW.contact_email := COALESCE(
+    NEW.contact_email,
+    NULLIF(user_meta->>'contact_email', ''),
+    (SELECT email FROM auth.users WHERE id = NEW.owner_id LIMIT 1)
+  );
+
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+DROP TRIGGER IF EXISTS trg_workspace_acquisition ON workspaces;
+
+CREATE TRIGGER trg_workspace_acquisition
+  BEFORE INSERT ON workspaces
+  FOR EACH ROW
+  EXECUTE FUNCTION copy_acquisition_from_user_metadata();
+
+-- ───────────────────────────────────────────────────────────────────────
+-- RELLENO DE LOS QUE YA ESTÁN
+--
+-- El mail sí se puede recuperar: está en auth.users. El teléfono no existe
+-- en ningún lado para los registros viejos, así que esos siguen en NULL.
+-- ───────────────────────────────────────────────────────────────────────
+UPDATE workspaces w
+SET contact_email = u.email
+FROM auth.users u
+WHERE u.id = w.owner_id
+  AND w.contact_email IS NULL
+  AND u.email IS NOT NULL;
+
+-- ───────────────────────────────────────────────────────────────────────
+-- VERIFICACIÓN — correr después de un registro de prueba con WhatsApp cargado
+--
+-- SELECT name, contact_email, contact_phone, acquisition_channel
+-- FROM workspaces ORDER BY created_at DESC LIMIT 5;
+--
+-- contact_phone tiene que verse como 5491123456789, sin signos ni espacios:
+-- es el formato que necesita wa.me para abrir el chat directo.
+-- ───────────────────────────────────────────────────────────────────────

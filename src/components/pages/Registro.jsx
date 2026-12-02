@@ -4,12 +4,13 @@
    Trial 7 días, acceso inmediato sin mail de confirmación
    (requiere "Confirm email" desactivado en Supabase → Auth > Settings)
 ───────────────────────────────────────── */
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { Navigate, Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../lib/supabase'
 import { injectSeedData } from '../../lib/seedData'
 import { getAcquisitionData, persistAcquisitionAcrossOAuth, clearAcquisitionData } from '../../lib/acquisitionTracking'
+import { toWaE164, formatWaDisplay, isValidWhatsApp } from '../../lib/validate'
 
 // Limpieza NUCLEAR de estado OAuth/Supabase antes de cada intento.
 function nukeStaleAuthState() {
@@ -176,6 +177,14 @@ export default function Registro() {
   const [biz,      setBiz]      = useState('')
   const [email,    setEmail]    = useState('')
   const [pass,     setPass]     = useState('')
+  const [wa,       setWa]       = useState('')
+
+  // Se le muestra a la persona el numero tal como va a quedar guardado,
+  // asi confirma de un vistazo que no se perdio ningun digito.
+  const waPreview = useMemo(
+    () => (isValidWhatsApp(wa) ? formatWaDisplay(toWaE164(wa)) : ''),
+    [wa],
+  )
   const [showPwd,  setShowPwd]  = useState(false)
   const [err,      setErr]      = useState('')
   const [loading,  setLoading]  = useState(false)   // email submit
@@ -216,11 +225,13 @@ export default function Registro() {
     if (!cleanEmail)           { setErr('Ingresá tu email.'); return }
 
     // Validación robusta de email + password
-    const { validateEmail, validatePassword } = await import('../../lib/validate')
+    const { validateEmail, validatePassword, validateWhatsApp, toWaE164 } = await import('../../lib/validate')
     const ev = validateEmail(cleanEmail)
     if (!ev.ok) { setErr(ev.msg); return }
     const pv = validatePassword(pass)
     if (!pv.ok) { setErr(pv.msg); return }
+    const wv = validateWhatsApp(wa)   // opcional: vacio pasa
+    if (!wv.ok) { setErr(wv.msg); return }
 
     setLoading(true)
 
@@ -233,6 +244,11 @@ export default function Registro() {
       options: {
         data: {
           business_name:    cleanBiz,
+          // Contacto para el panel de admin: el trigger SQL los copia al
+          // workspace. Sin el telefono, el boton de WhatsApp no tiene a
+          // donde ir y cae al selector de contactos.
+          contact_phone:    wa.trim() ? toWaE164(wa) : null,
+          contact_email:    cleanEmail,
           trial_started_at: trialStart,
           is_trial:         true,
           allowed_sites:    ['hub'],
@@ -379,6 +395,25 @@ export default function Registro() {
                 onKeyDown={handleKey}
                 autoComplete="email"
               />
+            </div>
+
+            <div className="rg-fg">
+              <label className="rg-lbl">WhatsApp <span style={{ fontWeight: 400, opacity: .65 }}>· opcional</span></label>
+              <input
+                type="tel"
+                className="rg-inp"
+                placeholder="11 2345-6789"
+                value={wa}
+                onChange={e => setWa(e.target.value)}
+                onKeyDown={handleKey}
+                autoComplete="tel"
+                inputMode="tel"
+              />
+              <span className="rg-hint" style={{ fontSize: 12, opacity: .7 }}>
+                {waPreview
+                  ? `Te vamos a escribir a ${waPreview} para ayudarte a configurarlo.`
+                  : 'Si lo dejás, te escribimos para configurar el sistema con vos.'}
+              </span>
             </div>
 
             <div className="rg-fg">

@@ -79,6 +79,42 @@ export function validateWhatsApp(raw, { required = false } = {}) {
   return { ok: true }
 }
 
+/* Pasa lo que la persona tipea al formato internacional que necesita wa.me:
+   54 + 9 + area + numero, sin signos. Acepta +54, 0 de larga distancia y el 15
+   de celular, que son las tres formas en que se escribe un numero en Argentina.
+   Si no logra dejarlo en 10 digitos nacionales devuelve lo que pudo limpiar:
+   el formulario muestra el resultado para que la persona lo confirme. */
+export function toWaE164(raw) {
+  let d = String(raw || '').replace(/\D/g, '')
+  if (!d) return ''
+  if (d.startsWith('00')) d = d.slice(2)
+  if (d.startsWith('54')) d = d.slice(2)
+  if (d.startsWith('0')) d = d.slice(1)
+  if (d.startsWith('9') && d.length > 10) d = d.slice(1)
+  // El 15 va despues del codigo de area, que tiene 2, 3 o 4 digitos.
+  if (d.length > 10) {
+    for (const corte of [2, 3, 4]) {
+      if (d.slice(corte, corte + 2) === '15' && d.length - 2 === 10) {
+        d = d.slice(0, corte) + d.slice(corte + 2)
+        break
+      }
+    }
+  }
+  return '549' + d
+}
+
+/* Para mostrarlo legible debajo del campo. */
+export function formatWaDisplay(e164) {
+  const d = String(e164 || '').replace(/\D/g, '')
+  if (d.length < 12) return d ? '+' + d : ''
+  const nac = d.slice(3)              // sin 54 9
+  // Buenos Aires es el unico codigo de area de 2 digitos que importa aca;
+  // el resto del pais usa 3 (351 Cordoba, 341 Rosario, 261 Mendoza...).
+  const area = nac.startsWith('11') ? nac.slice(0, 2) : nac.slice(0, 3)
+  const resto = nac.slice(area.length)
+  return `+54 9 ${area} ${resto.slice(0, resto.length - 4)}-${resto.slice(-4)}`
+}
+
 /* ─── CUIT (Argentina) ─── */
 // XX-XXXXXXXX-X · validación con dígito verificador.
 export function isValidCUIT(raw) {

@@ -223,9 +223,10 @@ que haya en el workspace:
 | Solo el mail | **Mail** | Abre el correo con asunto y cuerpo armados |
 | Nada | "Sin contacto" | No hay a dónde escribir |
 
-Hoy el registro **no pide teléfono**, así que en la práctica el primer contacto
-sale casi siempre por mail. Por eso el mail pide el WhatsApp: ese es su trabajo
-principal, más que vender.
+El registro pide el WhatsApp como campo opcional, así que los nuevos entran con
+número y el botón abre el chat directo. **Los que se registraron antes, y los que
+entran con Google, siguen entrando solo con mail**: para esos el primer contacto
+es por correo, y por eso ese mail pide el WhatsApp.
 
 ### El mail de bienvenida · dentro de las primeras 2 horas
 
