@@ -182,3 +182,35 @@ CREATE INDEX IF NOT EXISTS idx_ws_welcome_pendiente
 -- SELECT name, created_at, welcome_sent_at FROM workspaces
 -- ORDER BY created_at DESC LIMIT 5;
 -- ───────────────────────────────────────────────────────────────────────
+
+-- ═══════════════════════════════════════════════════════════════════════
+-- OPCIONAL — QUE LA BIENVENIDA SALGA A LA HORA, NO A LA MAÑANA SIGUIENTE
+--
+-- Todo lo de arriba ya deja el circuito andando: el cron diario de Vercel
+-- manda las bienvenidas pendientes cada mañana. Esto solo mejora el timing.
+--
+-- Hace falta porque el plan Hobby de Vercel admite una sola corrida de cron
+-- por día. pg_cron dispara el mismo endpoint cada hora, desde Supabase.
+--
+-- ANTES: Database → Extensions → activar pg_cron y pg_net.
+-- Y reemplazar TU_CRON_SECRET por el valor que está en Vercel →
+-- Settings → Environment Variables → CRON_SECRET.
+-- Si esa variable no existe en Vercel, dejá el header igual: no molesta.
+-- ═══════════════════════════════════════════════════════════════════════
+
+-- select cron.unschedule('anma-bienvenidas');   -- por si ya existía
+--
+-- select cron.schedule(
+--   'anma-bienvenidas',
+--   '0 * * * *',
+--   $$
+--   select net.http_get(
+--     url     := 'https://anmahub.com/api/cron-welcome',
+--     headers := '{"Authorization": "Bearer TU_CRON_SECRET"}'::jsonb
+--   );
+--   $$
+-- );
+
+-- Para ver si corre:
+-- select jobname, status, start_time, return_message
+-- from cron.job_run_details order by start_time desc limit 10;
