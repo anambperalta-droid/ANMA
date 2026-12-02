@@ -61,31 +61,37 @@ export async function notifyAdminSignup({ businessName, email, source = 'email' 
 /* Bienvenida al usuario, apenas se registra.
    Hasta ahora el unico mail del alta iba a Ana: el usuario no recibia nada
    (o solo la confirmacion de Supabase, si "Confirm email" esta activado).
-   Lo primero que hace este mail es sacar la duda de la plata, que es la que
-   frena: no hay tarjeta cargada, asi que no hay nada que se pueda cobrar. */
+
+   Orden del mensaje, que es lo que lo hace funcionar:
+     1. Saludar como persona, no como sistema.
+     2. Sacar la duda de la plata antes de que la piensen: no hay tarjeta
+        cargada, asi que no hay nada que se pueda cobrar.
+     3. Reconocer que probar algo nuevo queda siempre para despues, y
+        ofrecer la via corta en vez de pedir una reunion.
+     4. Dar permiso a no hacer nada. Es lo que baja la guardia. */
 export async function notifyUserWelcome({ email, businessName }) {
   if (!email) return false
   const nombre = (businessName || '').trim()
   const saludo = nombre ? `Hola ${nombre}, soy Ana.` : 'Hola, soy Ana.'
   const agenda = BOOKING_URL
-    ? `Elegi el dia y la hora que te quede comodo aca:\n${BOOKING_URL}`
-    : 'Si te sirve, respondeme este mail y coordinamos.'
+    ? `Elegí el día y la hora que mejor te venga acá:\n${BOOKING_URL}`
+    : 'Si te sirve, respondeme este mail y lo coordinamos.'
   return emailjsSend({
     to_email: email,
-    subject:  'Tu cuenta de ANMA Hub ya esta lista',
-    headline: 'Tu cuenta ya esta lista',
+    subject:  'Tu cuenta ya está lista (y te doy una mano para arrancar)',
+    headline: 'Bienvenida a ANMA Hub',
     body: [
-      `${saludo} Yo hice ANMA Hub.`,
+      `${saludo} Hice ANMA Hub, y te escribo para darte la bienvenida.`,
       '',
-      'Tenes 7 dias de prueba con todo habilitado.',
+      'Antes que nada, lo que suele dar vueltas y casi nadie pregunta: no cargaste ninguna tarjeta, así que no se te puede cobrar nada. Tenés 7 días con todo habilitado, y si al final no activás el plan, la cuenta queda en pausa. Nada más. Sin débito automático ni letra chica.',
       '',
-      'Antes que nada, lo que suele generar dudas: no cargaste ninguna tarjeta, asi que no se te puede cobrar nada. Cuando terminen los 7 dias, si no activas el plan, la cuenta queda en pausa y listo. No hay debito automatico ni letra chica.',
-      '',
-      'Lo que si te ofrezco: dejarte el sistema configurado con tus productos y tus clientes reales, en una llamada de 30 minutos. Lo hacemos juntas y salis con tu negocio cargado.',
+      'Lo segundo: sé que probar un sistema nuevo en medio del día a día es una cosa más para hacer, y que el tiempo nunca sobra. Así que si querés, lo arrancamos en una llamada de 30 minutos: dejamos tu negocio cargado con tus productos, tus clientes y tus precios, y terminás con el sistema andando en vez de con una lista de cosas por configurar.',
       '',
       agenda,
       '',
-      'Y si preferis recorrerlo sola, tambien esta bien. Cualquier cosa, respondeme.',
+      'Y si preferís recorrerlo a tu ritmo, también está perfecto. Estoy de este lado por cualquier cosa que necesites.',
+      '',
+      'Ana',
     ].join('\n'),
     cta_url: 'https://anmahub.com/app',
   })

@@ -99,8 +99,8 @@ const waLink = (wsName, kind = 'trial', phone = '') => {
   const wsRef = wsName && !esMail(wsName) ? ` (${wsName})` : ''
   const msgs = {
     // Trials
-    trial:     `¡Hola! Soy Ana, hice ANMA Hub. Vi que creaste tu cuenta${wsRef} y te escribo por una sola cosa: te dejo el sistema configurado con tus productos y tus clientes reales, en 30 minutos.` + (BOOKING_URL
-      ? ` Elegís el horario acá: ${BOOKING_URL}`
+    trial:     `¡Hola! Soy Ana, hice ANMA Hub. Vi que creaste tu cuenta${wsRef} y quería saludarte. Sé que probar algo nuevo en medio del día a día queda siempre para después, así que te ofrezco la vía corta: en una llamada de 30 minutos dejamos tu negocio cargado y el sistema andando.` + (BOOKING_URL
+      ? ` Elegí el horario que mejor te venga acá: ${BOOKING_URL}`
       : ` ¿Qué día te queda cómodo?`),
     expiring:  `¡Hola! Te escribo desde ANMA${wsRef}. Tu prueba está por vencer y no quiero que pierdas tus datos ni el flujo que armaste. ¿Charlamos para activar tu plan?`,
     expired:   `¡Hola! Tu prueba de ANMA terminó${wsRef}. Tus datos siguen guardados 90 días — si querés retomar exactamente donde quedaste, con el pago de ingreso de $120.000 activo tu plan y arrancamos.`,
@@ -128,26 +128,26 @@ Ana
 ANMA Hub — anmahub.com`
   const m = {
     trial: {
-      asunto: 'Tu prueba de ANMA Hub',
-      cuerpo: `Hola, soy Ana, hice ANMA Hub.\n\nVi que abriste tu cuenta${wsRef} y te escribo por una sola cosa.\n\nTe dejo el sistema configurado con tus productos y tus clientes reales, en una llamada de 30 minutos. Lo hacemos juntas y salís con tu negocio cargado.\n\n${BOOKING_URL ? `Elegí el día y la hora que te quede cómodo acá:\n${BOOKING_URL}` : 'Respondeme este mail con el día que te sirva y coordinamos.'}\n\nY si preferís recorrerlo sola, también está bien. No hay ninguna tarjeta cargada, así que no se te puede cobrar nada.`
+      asunto: 'Una mano para arrancar con ANMA Hub',
+      cuerpo: `Hola, soy Ana. Hice ANMA Hub.\n\nVi que creaste tu cuenta${wsRef} y quería saludarte.\n\nSé que probar un sistema nuevo en medio del día a día del negocio es una cosa más para hacer, y que casi siempre queda para después. Así que te ofrezco la vía corta: en una llamada de 30 minutos dejamos tu negocio cargado —tus productos, tus clientes, tus precios— y terminás con el sistema andando, adaptado a tu rubro.\n\n${BOOKING_URL ? `Elegí el día y la hora que mejor te venga acá:\n${BOOKING_URL}` : 'Respondeme con el día que te sirva y lo coordinamos.'}\n\nSin compromiso y a tu ritmo. Y si preferís recorrerlo sola, también está bien: no hay ninguna tarjeta cargada, así que no se te puede cobrar nada.`,
     },
     expiring: {
-      asunto: 'Tu prueba esta por vencer',
-      cuerpo: `Hola, te escribo porque tu prueba de ANMA Hub${wsRef} esta por terminar y no quiero que pierdas lo que cargaste.
+      asunto: 'Tu prueba está por vencer',
+      cuerpo: `Hola, te escribo porque tu prueba de ANMA Hub${wsRef} está por terminar y no quiero que pierdas lo que cargaste.
 
-Si queres seguir, lo activamos y seguis donde quedaste. Y si no te sirvio, tambien me sirve saberlo: decime que te falto.`,
+Si querés seguir, lo activamos y seguís donde quedaste. Y si no te sirvió, también me sirve saberlo: decime qué te faltó.`,
     },
     expired: {
-      asunto: 'Tu prueba termino, tus datos siguen ahi',
-      cuerpo: `Hola, tu prueba de ANMA Hub${wsRef} termino.
+      asunto: 'Tu prueba terminó, tus datos siguen ahí',
+      cuerpo: `Hola, tu prueba de ANMA Hub${wsRef} terminó.
 
-Tus datos quedan guardados 90 dias, asi que si retomas no empezas de cero.
+Tus datos quedan guardados 90 días, así que si retomás no empezás de cero.
 
-Si algo no te cerro, contame que fue. Me sirve mas que un si de compromiso.`,
+Si algo no te cerró, contame qué fue. Me sirve más que un sí de compromiso.`,
     },
     overdue: {
       asunto: 'Cuota pendiente de ANMA Hub',
-      cuerpo: `Hola, te escribo por la cuota mensual de ANMA Hub${wsRef}, que quedo pendiente.
+      cuerpo: `Hola, te escribo por la cuota mensual de ANMA Hub${wsRef}, que quedó pendiente.
 
 Te aviso antes de que el workspace se pause. Decime y te paso el link para regularizarla.`,
     },
@@ -155,19 +155,19 @@ Te aviso antes de que el workspace se pause. Decime y te paso el link para regul
       asunto: 'Se viene el vencimiento de tu cuota',
       cuerpo: `Hola, se acerca el vencimiento de la cuota mensual de ANMA Hub${wsRef}.
 
-Si queres te paso el link ahora y lo dejas resuelto.`,
+Si querés te paso el link ahora y lo dejás resuelto.`,
     },
     paused: {
-      asunto: 'Tu workspace esta pausado',
-      cuerpo: `Hola, tu workspace de ANMA Hub${wsRef} esta pausado por la cuota impaga.
+      asunto: 'Tu workspace está pausado',
+      cuerpo: `Hola, tu workspace de ANMA Hub${wsRef} está pausado por la cuota impaga.
 
-Tus datos siguen guardados 90 dias. Lo reactivamos cuando me digas.`,
+Tus datos siguen guardados 90 días. Lo reactivamos cuando me digas.`,
     },
     paid: {
-      asunto: 'Como va todo con ANMA Hub',
-      cuerpo: `Hola, soy Ana. Paso a ver como viene todo con el sistema${wsRef}.
+      asunto: 'Cómo va todo con ANMA Hub',
+      cuerpo: `Hola, soy Ana. Paso a ver cómo viene todo con el sistema${wsRef}.
 
-Si hay algo que te esta costando o que te gustaria que haga distinto, contame. Es la parte que mas me sirve.`,
+Si hay algo que te está costando o que te gustaría que haga distinto, contame. Es la parte que más me sirve.`,
     },
   }
   const { asunto, cuerpo } = m[kind] || m.trial

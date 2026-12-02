@@ -230,46 +230,62 @@ esos el primer contacto es por correo, y por eso ese mail pide el WhatsApp.
 
 ### Lo que el sistema manda solo
 
-Apenas alguien se registra, la app le manda un mail de bienvenida. **No lo
-repitas**: tu mensaje viene después y tiene otro trabajo.
+Apenas alguien se registra, la app le manda un mail. **No lo repitas**: tu
+mensaje viene después y tiene otro trabajo.
 
-Ese mail hace tres cosas, en este orden:
+Ese mail está armado en este orden, y el orden es lo que lo hace funcionar:
 
-1. **Saca la duda de la plata antes que nada.** "No cargaste ninguna tarjeta,
-   así que no se te puede cobrar nada. Cuando terminen los 7 días, si no
-   activás el plan, la cuenta queda en pausa y listo. No hay débito automático
-   ni letra chica." Es la pregunta que frena a todo el mundo y conviene
-   contestarla sin que la tengan que hacer.
-2. **Ofrece trabajo tuyo**, no una reunión: dejarle el sistema configurado con
-   sus productos y sus clientes reales, en 30 minutos.
-3. **Da el link para que agende solo**, en tu página de reservas de Google
-   Calendar. Un click en vez de tres mails para encontrar un horario.
+1. **Saluda como persona**, no como sistema. "Hola [negocio], soy Ana. Hice
+   ANMA Hub, y te escribo para darte la bienvenida."
+2. **Saca la duda de la plata antes de que la piensen.** "No cargaste ninguna
+   tarjeta, así que no se te puede cobrar nada. Tenés 7 días con todo
+   habilitado, y si al final no activás el plan, la cuenta queda en pausa. Nada
+   más. Sin débito automático ni letra chica."
+3. **Reconoce la realidad en vez de pedir una reunión.** "Sé que probar un
+   sistema nuevo en medio del día a día es una cosa más para hacer, y que el
+   tiempo nunca sobra."
+4. **Ofrece la vía corta** y el link para agendar: 30 minutos y el negocio
+   queda cargado.
+5. **Da permiso a no hacer nada.** "Y si preferís recorrerlo a tu ritmo,
+   también está perfecto. Estoy de este lado."
+
+El punto 5 parece que resta y es el que más suma: sacar la presión es lo que
+baja la guardia, y el que después agenda lo hace porque quiere, no porque lo
+apuraron.
 
 ### Tu primer mensaje, al día siguiente
 
-El del sistema ya se presentó. El tuyo existe para una sola cosa: que agenden.
+El del sistema ya se presentó. El tuyo existe para que agenden.
 
-> Hola, soy Ana, hice ANMA Hub.
+> Hola, soy Ana. Hice ANMA Hub.
 >
-> Vi que abriste tu cuenta y te escribo por una sola cosa: te dejo el sistema
-> configurado con tus productos y tus clientes reales, en una llamada de 30
-> minutos. Lo hacemos juntas y salís con tu negocio cargado.
+> Vi que creaste tu cuenta y quería saludarte.
 >
-> Elegí el día y la hora que te quede cómodo acá: [tu página de reservas]
+> Sé que probar un sistema nuevo en medio del día a día del negocio es una
+> cosa más para hacer, y que casi siempre queda para después. Así que te
+> ofrezco la vía corta: en una llamada de 30 minutos dejamos tu negocio
+> cargado —tus productos, tus clientes, tus precios— y terminás con el sistema
+> andando, adaptado a tu rubro.
 >
-> Y si preferís recorrerlo sola, también está bien. No hay ninguna tarjeta
-> cargada, así que no se te puede cobrar nada.
+> Elegí el día y la hora que mejor te venga acá: [tu página de reservas]
 >
-> Ana — anmahub.com
+> Sin compromiso y a tu ritmo. Y si preferís recorrerlo sola, también está
+> bien: no hay ninguna tarjeta cargada, así que no se te puede cobrar nada.
 
-**Por qué así y no como suena "natural":** el asunto no pide la reunión, el
-cuerpo no explica el producto, y hay un solo link. Un mensaje que pide
-disponibilidad en palabras ("decime qué día te queda bien") necesita tres
-respuestas para cerrar un horario; con el link se cierra en una. Y la última
-línea da permiso a no hacer nada, que es lo que baja la guardia.
+Por WhatsApp, lo mismo en tres líneas:
 
-Este mismo texto está cargado en el botón de contacto de `/admin`, así que sale
-armado y con el link puesto.
+> ¡Hola! Soy Ana, hice ANMA Hub. Vi que creaste tu cuenta y quería saludarte.
+> Sé que probar algo nuevo en medio del día a día queda siempre para después,
+> así que te ofrezco la vía corta: en una llamada de 30 minutos dejamos tu
+> negocio cargado y el sistema andando. Elegí el horario que mejor te venga
+> acá: [link]
+
+**Lo que se evita a propósito:** pedir la reunión en el asunto, explicar el
+producto, y pedir disponibilidad en palabras. "Decime qué día te queda bien"
+son tres mensajes para cerrar un horario; el link lo cierra en uno.
+
+Los dos textos están cargados en el botón de contacto de `/admin`, así que
+salen armados y con el link puesto.
 
 ### Qué mandar según lo que muestra el panel
 

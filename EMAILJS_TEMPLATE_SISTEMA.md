@@ -108,6 +108,39 @@ Cómo crear la página de reservas, en Google Calendar:
 5. Pegalo en Vercel → Settings → Environment Variables → `VITE_BOOKING_URL`,
    y redeploy.
 
+### Qué poner en "Descripción"
+
+Ese campo aparece en dos lugares: en la página donde eligen el horario y en el
+mail de confirmación que les llega después. Es el último lugar donde se puede
+perder una reserva, así que conviene que haga dos cosas: decir qué pasa en esos
+30 minutos, y sacar la excusa de "no tengo nada preparado".
+
+**Título de la página:** Configuramos tu ANMA Hub · 30 minutos
+
+**Descripción:**
+
+> Media hora para dejar tu negocio cargado y andando.
+>
+> No hace falta que prepares nada. Traé tu lista de precios como la tengas
+> —una planilla, una foto del cuaderno, un audio— y la cargamos durante la
+> llamada. Salís con tus productos, tus clientes y tus dos listas de precios
+> funcionando, no con una lista de cosas por configurar.
+>
+> Si en vez de una configuración tenés una duda puntual, este mismo horario
+> sirve: lo charlamos y listo.
+>
+> Nos vemos por videollamada. Ana — ANMA Hub
+
+Lo que hace que funcione es el paréntesis del medio. "Una planilla, una foto del
+cuaderno, un audio" le dice a la persona dos cosas al mismo tiempo: que no
+necesita ordenar nada antes, y que conocés cómo se trabaja de verdad en un
+comercio. Es el detalle que separa una invitación genérica de una que parece
+escrita para ella.
+
+**En "Formulario de reserva"**, dejá el nombre y el mail, y sumá un campo
+opcional: *"¿Qué vendés? (una línea alcanza)"*. Con eso llegás a la llamada
+sabiendo el rubro, y podés tener las categorías listas antes de empezar.
+
 La página de reservas es gratis en una cuenta personal de Google, con el límite
 de **una sola página** — que alcanza para esto. Quien reserva no necesita tener
 cuenta de Google: entra, pone su nombre y su mail, y el turno te cae en el
