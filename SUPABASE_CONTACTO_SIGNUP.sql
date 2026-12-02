@@ -90,6 +90,54 @@ WHERE u.id = w.owner_id
   AND u.email IS NOT NULL;
 
 -- ───────────────────────────────────────────────────────────────────────
+-- EL WHATSAPP QUE SE CARGA EN EL ONBOARDING
+--
+-- El registro por mail pide el WhatsApp, pero quien entra con Google no pasa
+-- por ese formulario. El onboarding sí lo pide, y por ahí pasan todos.
+--
+-- El onboarding guarda el número en cfg.wa (localStorage) y sync.js lo empuja
+-- a business_profiles.whatsapp, que es una tabla que el cliente ya puede
+-- actualizar. Este trigger lo espeja a workspaces.contact_phone, que es la
+-- columna que lee el panel de /admin.
+-- ───────────────────────────────────────────────────────────────────────
+
+ALTER TABLE business_profiles
+  ADD COLUMN IF NOT EXISTS whatsapp TEXT;
+
+CREATE OR REPLACE FUNCTION mirror_whatsapp_to_workspace()
+RETURNS TRIGGER AS $$
+BEGIN
+  IF NEW.whatsapp IS NULL OR NEW.whatsapp = '' THEN
+    RETURN NEW;
+  END IF;
+
+  -- Solo completa lo que está vacío: si el número vino del registro, ese manda.
+  UPDATE workspaces
+  SET contact_phone = NEW.whatsapp
+  WHERE id = NEW.workspace_id
+    AND (contact_phone IS NULL OR contact_phone = '');
+
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+DROP TRIGGER IF EXISTS trg_mirror_whatsapp ON business_profiles;
+
+CREATE TRIGGER trg_mirror_whatsapp
+  AFTER INSERT OR UPDATE OF whatsapp ON business_profiles
+  FOR EACH ROW
+  EXECUTE FUNCTION mirror_whatsapp_to_workspace();
+
+-- Espeja los que ya tuvieran número cargado antes de crear el trigger.
+UPDATE workspaces w
+SET contact_phone = bp.whatsapp
+FROM business_profiles bp
+WHERE bp.workspace_id = w.id
+  AND bp.whatsapp IS NOT NULL
+  AND bp.whatsapp <> ''
+  AND (w.contact_phone IS NULL OR w.contact_phone = '');
+
+-- ───────────────────────────────────────────────────────────────────────
 -- VERIFICACIÓN — correr después de un registro de prueba con WhatsApp cargado
 --
 -- SELECT name, contact_email, contact_phone, acquisition_channel
@@ -97,4 +145,10 @@ WHERE u.id = w.owner_id
 --
 -- contact_phone tiene que verse como 5491123456789, sin signos ni espacios:
 -- es el formato que necesita wa.me para abrir el chat directo.
+--
+-- Y para el camino del onboarding:
+--
+-- SELECT bp.workspace_id, bp.whatsapp, w.contact_phone
+-- FROM business_profiles bp JOIN workspaces w ON w.id = bp.workspace_id
+-- WHERE bp.whatsapp IS NOT NULL ORDER BY w.created_at DESC LIMIT 5;
 -- ───────────────────────────────────────────────────────────────────────

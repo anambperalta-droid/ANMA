@@ -1,6 +1,7 @@
 import { supabase } from './supabase'
 import { db, dbW, setWriteHook } from './storage'
 import { log } from './logger'
+import { toWaE164, isValidWhatsApp } from './validate'
 
 const SITE_KEY = 'anma-pro'
 // TODAS las claves de negocio — si una clave no está acá, NO viaja entre
@@ -103,6 +104,10 @@ async function pushBusinessProfile() {
     if (cfg.rubro && ALLOWED_RUBROS.includes(cfg.rubro))        payload.rubro = cfg.rubro
     if (cfg.tipoVenta && ALLOWED_TIPOS.includes(cfg.tipoVenta)) payload.tipo_venta = cfg.tipoVenta
     if (typeof cfg.onboardingCompleted === 'boolean')           payload.onboarding_completed = cfg.onboardingCompleted
+    // WhatsApp del negocio. Se guarda normalizado (54 9 + area + numero) para
+    // que el panel de admin pueda abrir el chat sin tocar nada. Un trigger lo
+    // espeja a workspaces.contact_phone.
+    if (cfg.wa && isValidWhatsApp(cfg.wa))                     payload.whatsapp = toWaE164(cfg.wa)
     if (Object.keys(payload).length === 0) return
 
     const { error } = await supabase

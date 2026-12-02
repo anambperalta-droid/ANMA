@@ -223,10 +223,10 @@ que haya en el workspace:
 | Solo el mail | **Mail** | Abre el correo con asunto y cuerpo armados |
 | Nada | "Sin contacto" | No hay a dónde escribir |
 
-El registro pide el WhatsApp como campo opcional, así que los nuevos entran con
-número y el botón abre el chat directo. **Los que se registraron antes, y los que
-entran con Google, siguen entrando solo con mail**: para esos el primer contacto
-es por correo, y por eso ese mail pide el WhatsApp.
+El número se pide en dos lugares: el **registro por mail** y el **onboarding**,
+por donde pasan todos, también los que entran con Google. En los dos es un campo
+opcional. **Los que se registraron antes siguen entrando solo con mail**: para
+esos el primer contacto es por correo, y por eso ese mail pide el WhatsApp.
 
 ### El mail de bienvenida · dentro de las primeras 2 horas
 

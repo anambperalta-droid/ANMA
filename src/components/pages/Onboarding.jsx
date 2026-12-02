@@ -4,6 +4,7 @@
  * Captura en <30s las 3 variables estructurales que condicionan el
  * comportamiento de toda la app:
  *   - businessName (texto)
+ *   - wa          (WhatsApp del negocio, opcional)
  *   - rubro       (indumentaria | tecnologia | decoracion | almacen)
  *   - tipoVenta   (minorista | mayorista | ambos)
  *
@@ -14,7 +15,7 @@
  *
  * Diseño:
  *   - Pantalla completa, gradiente suave de fondo, una sola card central.
- *   - 3 secciones apiladas, formulario natural.
+ *   - 4 secciones apiladas (la ultima opcional), formulario natural.
  *   - Cards de selección única con feedback visual (ring brand color + check).
  *   - CTA primario "Empezar" disabled hasta completar todo.
  */
@@ -25,6 +26,7 @@ import { useData } from '../../context/DataContext'
 import { useToast } from '../../context/ToastContext'
 import { RUBROS, TIPOS_VENTA, getCategoriesForRubro, isGenericOrEmptyCats } from '../../lib/rubros'
 import { getSuggestedSubtitle } from '../../lib/voice'
+import { toWaE164, formatWaDisplay, isValidWhatsApp } from '../../lib/validate'
 
 export default function Onboarding() {
   const { config, updateConfig } = useData()
@@ -35,7 +37,15 @@ export default function Onboarding() {
   const [businessName, setBusinessName] = useState(c.businessName || '')
   const [rubro, setRubro]               = useState(c.rubro || '')
   const [tipoVenta, setTipoVenta]       = useState(c.tipoVenta || '')
+  const [wa, setWa]                     = useState(c.wa || '')
   const [saving, setSaving]             = useState(false)
+
+  // Opcional a proposito: no entra en `ready` para no frenar el arranque.
+  // Se muestra como va a quedar guardado, igual que en el registro.
+  const waPreview = useMemo(
+    () => (isValidWhatsApp(wa) ? formatWaDisplay(toWaE164(wa)) : ''),
+    [wa],
+  )
 
   const ready = useMemo(() => !!businessName.trim() && !!rubro && !!tipoVenta, [businessName, rubro, tipoVenta])
 
@@ -53,6 +63,9 @@ export default function Onboarding() {
         onboardingCompleted: true,
         onboardingCompletedAt: new Date().toISOString(),
       }
+      // cfg.wa es la clave que la app ya usa para el WhatsApp del negocio.
+      // sync.js la empuja a business_profiles.whatsapp.
+      if (isValidWhatsApp(wa)) patch.wa = toWaE164(wa)
       if (isGenericOrEmptyCats(currentCats)) {
         patch.productCats = getCategoriesForRubro(rubro)
       }
@@ -184,6 +197,31 @@ export default function Onboarding() {
                 onClick={() => setTipoVenta(t.val)}
               />
             ))}
+          </div>
+        </div>
+
+        {/* Campo 4: WhatsApp del negocio (opcional) */}
+        <div style={s.section}>
+          <label style={s.label}>
+            ¿Cuál es el WhatsApp del negocio?{' '}
+            <span style={{ fontWeight: 400, opacity: .6 }}>· opcional</span>
+          </label>
+          <input
+            type="tel"
+            value={wa}
+            onChange={e => setWa(e.target.value)}
+            placeholder="11 2345-6789"
+            style={s.input}
+            inputMode="tel"
+            autoComplete="tel"
+            onFocus={e => Object.assign(e.target.style, s.inputFocus)}
+            onBlur={e => Object.assign(e.target.style, { borderColor: '#ECE3D6', boxShadow: 'none', background: '#FDFBF7' })}
+            maxLength={25}
+          />
+          <div style={{ fontSize: 12.5, color: '#8A7F72', marginTop: 6 }}>
+            {waPreview
+              ? `Guardamos ${waPreview}. Lo usamos para escribirte y para los mensajes a tus clientes.`
+              : 'Para poder escribirte si necesitás una mano, y para mandar presupuestos por WhatsApp.'}
           </div>
         </div>
 
