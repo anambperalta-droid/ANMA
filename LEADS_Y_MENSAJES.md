@@ -206,7 +206,102 @@ corre. Es el único mecanismo que compone.
 
 ---
 
-## 6 · Cámaras y federaciones
+## 6 · El que ya se registró
+
+Alguien que abrió una cuenta es el lead más caliente que vas a tener: entró
+solo, sin que lo busques. **El trial se gana o se pierde en las primeras 48
+horas**, y lo que decide no es el producto: es si apareciste.
+
+### Primero, por qué canal
+
+En el panel de `/admin`, el botón de contacto muestra el canal según el dato
+que haya en el workspace:
+
+| Lo que hay | Botón | Qué hace |
+|---|---|---|
+| Teléfono cargado | **WhatsApp** | Abre el chat de esa persona, con el mensaje escrito |
+| Solo el mail | **Mail** | Abre el correo con asunto y cuerpo armados |
+| Nada | "Sin contacto" | No hay a dónde escribir |
+
+Hoy el registro **no pide teléfono**, así que en la práctica el primer contacto
+sale casi siempre por mail. Por eso el mail pide el WhatsApp: ese es su trabajo
+principal, más que vender.
+
+### El mail de bienvenida · dentro de las primeras 2 horas
+
+> **Asunto: Tu prueba de ANMA Hub**
+>
+> Hola, soy Ana, hice ANMA Hub.
+>
+> Vi que abriste tu cuenta y te escribo para dos cosas.
+>
+> La primera: si me decís tu rubro y cómo vendés hoy, te dejo el sistema
+> configurado con tus datos reales. Son 30 minutos y lo hacemos juntas.
+>
+> La segunda: pasame tu WhatsApp y seguimos por ahí, que es más cómodo que el
+> mail.
+>
+> Ana — anmahub.com
+
+Tres cosas que hacen que funcione: **no vende**, ofrece trabajo tuyo en vez de
+pedir una reunión, y tiene un solo pedido concreto — el WhatsApp. A partir de
+que te lo dan, el botón del panel los abre directo.
+
+### Qué mandar según lo que muestra el panel
+
+El panel marca cada trial como **frío** (sin uso, probablemente abandone) o
+**caliente** (cargó muchos datos), y los días que quedan.
+
+**Frío, 0 días de uso · al segundo día**
+
+> Hola, ¿cómo va? Soy Ana de ANMA Hub. Vi que creaste la cuenta y todavía no
+> la arrancaste, y te escribo justo por eso: la parte más aburrida es cargar
+> los primeros productos. Si me pasás tu lista, te la dejo cargada hoy y
+> entrás a ver cómo te queda. Sin cargo, es parte de la prueba.
+
+El que no arrancó no necesita que le expliquen el producto: necesita que le
+saques el trabajo de encima.
+
+**Caliente, cargó datos · al tercer día**
+
+> Hola, ¿cómo venís con el sistema? Vi que ya cargaste bastante. Dos cosas que
+> se pasan por alto y te van a servir: el segundo precio para los clientes
+> mayoristas, y mandar el presupuesto por WhatsApp desde el pedido. ¿Querés
+> que te las muestre en 10 minutos?
+
+**Faltan 2 días · el momento de la decisión**
+
+> Hola, te queda poco de prueba y no quiero que pierdas lo que cargaste.
+> Antes de que venza prefiero preguntarte derecho: ¿te sirvió o no? Si te
+> sirvió lo activamos y seguís donde quedaste. Y si no, también me sirve
+> saber qué te faltó.
+
+**Venció sin respuesta · a la semana, una sola vez**
+
+> Hola, tu prueba terminó. Tus datos quedan guardados 90 días, así que si
+> retomás no empezás de cero. Te hago una sola pregunta y no te escribo más:
+> ¿qué te faltó para seguir? Lo pregunto en serio, me sirve para mejorarlo.
+
+### La cadencia
+
+| Cuándo | Qué | Por dónde |
+|---|---|---|
+| Primeras 2 h | Bienvenida, pedir el WhatsApp | Mail |
+| Día 2 | Según frío o caliente | WhatsApp si lo dio, si no mail |
+| Día 5 | La pregunta directa | WhatsApp |
+| Día 7 | Vence | WhatsApp |
+| +7 días | Qué te faltó, una sola vez | Mail |
+
+Después de eso no se insiste. Se anota para recontactar en 60 días.
+
+### La regla que ordena todo esto
+
+Pedís **una sola cosa por mensaje**, y ofrecés trabajo tuyo antes de pedir
+plata. Un mensaje con dos pedidos no se contesta ninguno.
+
+---
+
+## 7 · Cámaras y federaciones
 
 Canal secundario, para llegar al interior sin viajar. El contacto de
 capacitación o comunicación está en la pestaña Contacto de cada sitio.
@@ -242,7 +337,7 @@ Sumá la cámara de tu propia ciudad.
 
 ---
 
-## 7 · Directorios de software
+## 8 · Directorios de software
 
 Dos horas una vez, y queda trabajando durante años. De acá salen las respuestas
 cuando alguien busca alternativas a Excel.
@@ -264,7 +359,7 @@ El texto está en `anmahub.com/llms.txt`.
 
 ---
 
-## 8 · Medición
+## 9 · Medición
 
 ### La planilla de los viernes
 
