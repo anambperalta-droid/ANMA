@@ -95,6 +95,18 @@ const contactoDe = (w) => {
   return { via: 'ninguno' }
 }
 
+/* Que mensaje va a salir, dicho en palabras. El panel ya sabe el estado;
+   esto lo pone a la vista para no tener que abrir el chat para enterarse. */
+const ETIQUETA_MSG = {
+  trial:     { txt: 'Bienvenida',    color: '#0B7D59' },
+  expiring:  { txt: 'Por vencer',    color: '#B45309' },
+  expired:   { txt: 'Vencido',       color: '#B42318' },
+  due_soon:  { txt: 'Vence la cuota', color: '#B45309' },
+  overdue:   { txt: 'Cuota impaga',  color: '#B42318' },
+  paused:    { txt: 'Pausado',       color: '#B42318' },
+  paid:      { txt: 'Al día',        color: '#4718AE' },
+}
+
 const waLink = (wsName, kind = 'trial', phone = '') => {
   const wsRef = wsName && !esMail(wsName) ? ` (${wsName})` : ''
   const msgs = {
@@ -1275,6 +1287,18 @@ export default function Admin() {
                             </>
                           ) : (
                             <>
+                              <span
+                                title="El mensaje que sale al tocar el botón"
+                                style={{
+                                  fontSize: 11, fontWeight: 700, letterSpacing: '.03em',
+                                  padding: '3px 8px', borderRadius: 999, whiteSpace: 'nowrap',
+                                  color: (ETIQUETA_MSG[waKind] || ETIQUETA_MSG.trial).color,
+                                  border: `1px solid ${(ETIQUETA_MSG[waKind] || ETIQUETA_MSG.trial).color}33`,
+                                  background: `${(ETIQUETA_MSG[waKind] || ETIQUETA_MSG.trial).color}12`,
+                                }}
+                              >
+                                {(ETIQUETA_MSG[waKind] || ETIQUETA_MSG.trial).txt}
+                              </span>
                               {contacto.via === 'wa' ? (
                                 <a href={waLink(w.name, waKind, contacto.tel)} target="_blank" rel="noopener noreferrer" className="wa-btn" title={`Mensaje ${waKind} pre-armado`}>
                                   <i className="fa-brands fa-whatsapp" /> WhatsApp
