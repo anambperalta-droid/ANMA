@@ -79,8 +79,23 @@ const fmtDate = (iso) => {
 
 // Mensaje WhatsApp pre-cargado según el estado real del workspace
 // (billing pesa más que trial: si ya es cliente, no le hablamos como prospect).
+/* El `name` del workspace suele ser el mail con el que se registraron.
+   Repetirlo entre parentesis adentro del mensaje queda raro, asi que solo se
+   nombra cuando es un nombre de negocio de verdad. */
+const esMail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || '').trim())
+
+/* Con quien se puede hablar: el telefono si lo hay, si no el mail.
+   Hoy nada escribe contact_phone, asi que en la practica casi siempre es mail. */
+const contactoDe = (w) => {
+  const tel = String(w.contact_phone || '').replace(/[^\d]/g, '')
+  if (tel) return { via: 'wa', tel }
+  const mail = w.contact_email || (esMail(w.name) ? w.name : '')
+  if (mail) return { via: 'mail', mail }
+  return { via: 'ninguno' }
+}
+
 const waLink = (wsName, kind = 'trial', phone = '') => {
-  const wsRef = wsName ? ` (${wsName})` : ''
+  const wsRef = wsName && !esMail(wsName) ? ` (${wsName})` : ''
   const msgs = {
     // Trials
     trial:     `¡Hola! Soy Ana de ANMA. Vi que estás probando el sistema${wsRef}. ¿Cómo va? Si necesitás una mano armando pedidos o presupuestos, estoy acá.`,
@@ -98,6 +113,68 @@ const waLink = (wsName, kind = 'trial', phone = '') => {
   return p
     ? `https://wa.me/${p}?text=${encodeURIComponent(text)}`
     : `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`
+}
+
+/* Mismo criterio que waLink pero por mail: asunto corto y cuerpo que pide el
+   WhatsApp, que es el dato que falta para poder seguir la conversacion ahi. */
+const mailLink = (wsName, kind = 'trial', mail = '') => {
+  const wsRef = wsName && !esMail(wsName) ? ` (${wsName})` : ''
+  const firma = `
+
+Ana
+ANMA Hub — anmahub.com`
+  const m = {
+    trial: {
+      asunto: 'Tu prueba de ANMA Hub',
+      cuerpo: `Hola, soy Ana, hice ANMA Hub.
+
+Vi que abriste tu cuenta${wsRef} y te escribo para dos cosas.
+
+La primera: si me decis tu rubro y como vendes hoy, te dejo el sistema configurado con tus datos reales. Son 30 minutos y lo hacemos juntas.
+
+La segunda: pasame tu WhatsApp y seguimos por ahi, que es mas comodo que el mail.`,
+    },
+    expiring: {
+      asunto: 'Tu prueba esta por vencer',
+      cuerpo: `Hola, te escribo porque tu prueba de ANMA Hub${wsRef} esta por terminar y no quiero que pierdas lo que cargaste.
+
+Si queres seguir, lo activamos y seguis donde quedaste. Y si no te sirvio, tambien me sirve saberlo: decime que te falto.`,
+    },
+    expired: {
+      asunto: 'Tu prueba termino, tus datos siguen ahi',
+      cuerpo: `Hola, tu prueba de ANMA Hub${wsRef} termino.
+
+Tus datos quedan guardados 90 dias, asi que si retomas no empezas de cero.
+
+Si algo no te cerro, contame que fue. Me sirve mas que un si de compromiso.`,
+    },
+    overdue: {
+      asunto: 'Cuota pendiente de ANMA Hub',
+      cuerpo: `Hola, te escribo por la cuota mensual de ANMA Hub${wsRef}, que quedo pendiente.
+
+Te aviso antes de que el workspace se pause. Decime y te paso el link para regularizarla.`,
+    },
+    due_soon: {
+      asunto: 'Se viene el vencimiento de tu cuota',
+      cuerpo: `Hola, se acerca el vencimiento de la cuota mensual de ANMA Hub${wsRef}.
+
+Si queres te paso el link ahora y lo dejas resuelto.`,
+    },
+    paused: {
+      asunto: 'Tu workspace esta pausado',
+      cuerpo: `Hola, tu workspace de ANMA Hub${wsRef} esta pausado por la cuota impaga.
+
+Tus datos siguen guardados 90 dias. Lo reactivamos cuando me digas.`,
+    },
+    paid: {
+      asunto: 'Como va todo con ANMA Hub',
+      cuerpo: `Hola, soy Ana. Paso a ver como viene todo con el sistema${wsRef}.
+
+Si hay algo que te esta costando o que te gustaria que haga distinto, contame. Es la parte que mas me sirve.`,
+    },
+  }
+  const { asunto, cuerpo } = m[kind] || m.trial
+  return `mailto:${mail}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo + firma)}`
 }
 
 // ── Componente ──────────────────────────────────────────────────────────
@@ -1098,6 +1175,8 @@ export default function Admin() {
                   w.trial.urgency === 'expired'                            ? 'expired' :
                   w.plan !== 'solo'                                        ? 'paid' :
                   'trial'
+
+                const contacto = contactoDe(w)
                 return (
                   <>
                     <tr key={w.id} className="trial-row" style={{ borderTop: '1px solid var(--border)', background: tab === 'billing' && selectedBilling.has(w.id) ? 'rgba(242,118,46,.06)' : undefined }}>
@@ -1199,9 +1278,17 @@ export default function Admin() {
                             </>
                           ) : (
                             <>
-                              <a href={waLink(w.name, waKind, w.contact_phone)} target="_blank" rel="noopener noreferrer" className="wa-btn" title={`Mensaje ${waKind} pre-armado`}>
-                                <i className="fa-brands fa-whatsapp" /> WhatsApp
-                              </a>
+                              {contacto.via === 'wa' ? (
+                                <a href={waLink(w.name, waKind, contacto.tel)} target="_blank" rel="noopener noreferrer" className="wa-btn" title={`Mensaje ${waKind} pre-armado`}>
+                                  <i className="fa-brands fa-whatsapp" /> WhatsApp
+                                </a>
+                              ) : contacto.via === 'mail' ? (
+                                <a href={mailLink(w.name, waKind, contacto.mail)} className="wa-btn" style={{ background: '#4718AE' }} title={`Sin telefono cargado — mail ${waKind} pre-armado a ${contacto.mail}`}>
+                                  <i className="fa fa-envelope" /> Mail
+                                </a>
+                              ) : (
+                                <span style={{ fontSize: 12, opacity: .6 }}>Sin contacto</span>
+                              )}
                               <button onClick={() => setExpanded(isOpen ? null : w.id)} title="Ver miembros">
                                 <i className={`fa fa-chevron-${isOpen ? 'up' : 'down'}`} /> Miembros
                               </button>
