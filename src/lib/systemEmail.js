@@ -29,10 +29,10 @@ const TPL = import.meta.env.VITE_EMAILJS_SYS_TPL
         || ''
 const ADMIN_EMAIL = import.meta.env.VITE_ADMIN_EMAIL || 'ana.mbperalta@gmail.com'
 
-/* Pagina de reservas de Google Calendar. Se setea en Vercel como
-   VITE_BOOKING_URL. Si no esta, los mensajes piden que respondan el mail
-   en vez de mostrar un link roto. */
-export const BOOKING_URL = import.meta.env.VITE_BOOKING_URL || ''
+/* Pagina de reservas de Google Calendar de Ana. Va por defecto para que
+   funcione sin configurar nada; VITE_BOOKING_URL la pisa si algun dia
+   cambia y no se quiere tocar el codigo. */
+export const BOOKING_URL = import.meta.env.VITE_BOOKING_URL || 'https://calendar.app.google/zY4dxQUS4S99WZga6'
 
 async function emailjsSend(params) {
   if (!SVC || !PUB || !TPL) return false

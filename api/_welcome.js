@@ -17,6 +17,7 @@
 ──────────────────────────────────────── */
 
 const APP_URL = 'https://anmahub.com'
+const BOOKING_URL_DEFAULT = 'https://calendar.app.google/zY4dxQUS4S99WZga6'
 const ESPERA_MS = 60 * 60 * 1000          // la hora de gracia
 const VENTANA_MS = 7 * 24 * 60 * 60 * 1000 // no rescatar registros viejos
 const TANDA = 40                           // tope por corrida
@@ -26,8 +27,9 @@ export function armarBienvenida({ businessName, bookingUrl }) {
   const nombre = (businessName || '').trim()
   const saludo = nombre ? `Hola ${nombre},` : 'Hola,'
 
-  const demo = bookingUrl
-    ? `Y si preferís que lo veamos juntos, podemos hacer una demo guiada breve de 30 minutos para conocernos, ver cómo trabajás hoy y orientarte según tu negocio. Si te sirve esa opción, elegí día y horario acá:\n${bookingUrl}\nO respondé este correo con tu teléfono si te resulta más cómodo coordinar por WhatsApp.`
+  const url = bookingUrl || BOOKING_URL_DEFAULT
+  const demo = url
+    ? `Y si preferís que lo veamos juntos, podemos hacer una demo guiada breve de 30 minutos para conocernos, ver cómo trabajás hoy y orientarte según tu negocio. Si te sirve esa opción, elegí día y horario acá:\n${url}\nO respondé este correo con tu teléfono si te resulta más cómodo coordinar por WhatsApp.`
     : 'Y si preferís que lo veamos juntos, podemos hacer una demo guiada breve de 30 minutos para conocernos, ver cómo trabajás hoy y orientarte según tu negocio. Respondé este correo con tu disponibilidad, o con tu teléfono si te resulta más cómodo coordinar por WhatsApp.'
 
   return {
@@ -98,7 +100,7 @@ export async function enviarBienvenidasPendientes(supa, enviar) {
 
     const { subject, headline, body, ctaUrl } = armarBienvenida({
       businessName: esMail ? '' : ws.name,
-      bookingUrl: process.env.VITE_BOOKING_URL || '',
+      bookingUrl: process.env.VITE_BOOKING_URL || BOOKING_URL_DEFAULT,
     })
 
     const r = await enviar({ toEmail: destino, subject, headline, body, ctaUrl })
