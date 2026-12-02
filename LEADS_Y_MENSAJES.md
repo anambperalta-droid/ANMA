@@ -228,64 +228,76 @@ por donde pasan todos, también los que entran con Google. En los dos es un camp
 opcional. **Los que se registraron antes siguen entrando solo con mail**: para
 esos el primer contacto es por correo, y por eso ese mail pide el WhatsApp.
 
-### Lo que el sistema manda solo
+### El primer mensaje · sale solo, una hora después del alta
 
-Apenas alguien se registra, la app le manda un mail. **No lo repitas**: tu
-mensaje viene después y tiene otro trabajo.
+Este es el mail que recibe todo el que se registra. **No lo mandás vos**: sale
+del servidor, así que llega aunque la persona haya cerrado la pestaña.
 
-Ese mail está armado en este orden, y el orden es lo que lo hace funcionar:
-
-1. **Saluda como persona**, no como sistema. "Hola [negocio], soy Ana. Hice
-   ANMA Hub, y te escribo para darte la bienvenida."
-2. **Saca la duda de la plata antes de que la piensen.** "No cargaste ninguna
-   tarjeta, así que no se te puede cobrar nada. Tenés 7 días con todo
-   habilitado, y si al final no activás el plan, la cuenta queda en pausa. Nada
-   más. Sin débito automático ni letra chica."
-3. **Reconoce la realidad en vez de pedir una reunión.** "Sé que probar un
-   sistema nuevo en medio del día a día es una cosa más para hacer, y que el
-   tiempo nunca sobra."
-4. **Ofrece la vía corta** y el link para agendar: 30 minutos y el negocio
-   queda cargado.
-5. **Da permiso a no hacer nada.** "Y si preferís recorrerlo a tu ritmo,
-   también está perfecto. Estoy de este lado."
-
-El punto 5 parece que resta y es el que más suma: sacar la presión es lo que
-baja la guardia, y el que después agenda lo hace porque quiere, no porque lo
-apuraron.
-
-### Tu primer mensaje, al día siguiente
-
-El del sistema ya se presentó. El tuyo existe para que agenden.
-
-> Hola, soy Ana. Hice ANMA Hub.
+> **Asunto: Te doy una mano para arrancar con ANMA Hub**
+>
+> Hola [negocio], soy Ana, creadora de ANMA Hub.
 >
 > Vi que creaste tu cuenta y quería saludarte.
 >
-> Sé que probar un sistema nuevo en medio del día a día del negocio es una
-> cosa más para hacer, y que casi siempre queda para después. Así que te
-> ofrezco la vía corta: en una llamada de 30 minutos dejamos tu negocio
-> cargado —tus productos, tus clientes, tus precios— y terminás con el sistema
-> andando, adaptado a tu rubro.
+> Para que puedas empezar a tu ritmo sin perder tiempo buscando por dónde
+> arrancar, te dejo acá la **guía inicial paso a paso** con lo esencial para
+> configurar tu cuenta y entender cómo funciona el sistema en pocos minutos:
+> anmahub.com/recursos/primeros-pasos
 >
-> Elegí el día y la hora que mejor te venga acá: [tu página de reservas]
+> Y si preferís que lo veamos juntos, podemos hacer una demo guiada breve de
+> 30 minutos para conocernos, ver cómo trabajás hoy y orientarte según tu
+> negocio. Si te sirve esa opción, **elegí día y horario acá**: [tu página de
+> reservas]. O respondé este correo con tu teléfono si te resulta más cómodo
+> coordinar por WhatsApp.
 >
-> Sin compromiso y a tu ritmo. Y si preferís recorrerlo sola, también está
-> bien: no hay ninguna tarjeta cargada, así que no se te puede cobrar nada.
+> Una aclaración por las dudas: la prueba es de 7 días y no cargaste ninguna
+> tarjeta, así que no se te puede cobrar nada.
+>
+> Quedo atenta a cualquier consulta. Un saludo,
+>
+> Ana Peralta
 
-Por WhatsApp, lo mismo en tres líneas:
+**Por qué funciona:** da dos caminos y deja elegir. El que quiere resolverlo
+solo tiene la guía y no necesita hablar con nadie; el que prefiere que lo
+acompañen agenda en un click. Nadie queda obligado a contestar un mail para
+avanzar, y eso es justamente lo que hace que algunos contesten.
 
-> ¡Hola! Soy Ana, hice ANMA Hub. Vi que creaste tu cuenta y quería saludarte.
-> Sé que probar algo nuevo en medio del día a día queda siempre para después,
-> así que te ofrezco la vía corta: en una llamada de 30 minutos dejamos tu
-> negocio cargado y el sistema andando. Elegí el horario que mejor te venga
-> acá: [link]
+Los tres pedidos están ordenados de menor a mayor compromiso: leé la guía,
+agendá, o pasame tu teléfono. Y la aclaración de la tarjeta va al final,
+donde saca la duda sin arrancar hablando de plata.
 
-**Lo que se evita a propósito:** pedir la reunión en el asunto, explicar el
-producto, y pedir disponibilidad en palabras. "Decime qué día te queda bien"
-son tres mensajes para cerrar un horario; el link lo cierra en uno.
+El texto vive en `api/_welcome.js`. Se edita ahí y en ningún otro lado.
 
-Los dos textos están cargados en el botón de contacto de `/admin`, así que
-salen armados y con el link puesto.
+### Tu seguimiento, a los dos o tres días
+
+Si no contestó, **no te vuelvas a presentar**: ya lo hizo el mail. Este
+mensaje tiene otro trabajo — descartar que haya caído en spam y dejar la
+puerta del calendario abierta una vez más.
+
+> Hola, soy Ana.
+>
+> Te escribí hace unos días con la guía para arrancar con ANMA Hub, y paso
+> por acá por las dudas de que ese correo haya caído en spam.
+>
+> ¿Pudiste entrar y mirarlo?
+>
+> Y si preferís que lo veamos juntos, elegí día y horario acá: [tu página de
+> reservas]
+>
+> Cualquier duda, respondeme por acá. Un saludo,
+
+Por WhatsApp, lo mismo en dos líneas:
+
+> ¡Hola! Soy Ana, de ANMA Hub. Te escribí por mail con la guía para arrancar y
+> paso por acá por las dudas de que haya caído en spam. ¿Pudiste entrar? Si
+> preferís que lo veamos juntos, agendá cuando te quede cómodo: [link]
+
+**"Por las dudas de que haya caído en spam" hace dos cosas a la vez:** da una
+excusa real para volver a escribir, y le da a la otra persona una salida
+elegante si simplemente no contestó. Nadie queda mal.
+
+Está cargado en el botón de contacto de `/admin` — la etiqueta **Bienvenida**
+es la que marca que va a salir este.
 
 ### Qué mandar según lo que muestra el panel
 

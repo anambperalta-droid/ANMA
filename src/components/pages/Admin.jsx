@@ -111,9 +111,9 @@ const waLink = (wsName, kind = 'trial', phone = '') => {
   const wsRef = wsName && !esMail(wsName) ? ` (${wsName})` : ''
   const msgs = {
     // Trials
-    trial:     `¡Hola! Soy Ana, hice ANMA Hub. Vi que creaste tu cuenta${wsRef} y quería saludarte. Sé que probar algo nuevo en medio del día a día queda siempre para después, así que te ofrezco la vía corta: en una llamada de 30 minutos dejamos tu negocio cargado y el sistema andando.` + (BOOKING_URL
-      ? ` Elegí el horario que mejor te venga acá: ${BOOKING_URL}`
-      : ` ¿Qué día te queda cómodo?`),
+    trial:     `¡Hola! Soy Ana, de ANMA Hub${wsRef}. Te escribí por mail con la guía para arrancar y paso por acá por las dudas de que haya caído en spam. ¿Pudiste entrar?` + (BOOKING_URL
+      ? ` Si preferís que lo veamos juntos, agendá cuando te quede cómodo: ${BOOKING_URL}`
+      : ` Si preferís que lo veamos juntos, decime qué día te sirve.`),
     expiring:  `¡Hola! Te escribo desde ANMA${wsRef}. Tu prueba está por vencer y no quiero que pierdas tus datos ni el flujo que armaste. ¿Charlamos para activar tu plan?`,
     expired:   `¡Hola! Tu prueba de ANMA terminó${wsRef}. Tus datos siguen guardados 90 días — si querés retomar exactamente donde quedaste, con el pago de ingreso de $120.000 activo tu plan y arrancamos.`,
     // Cobros — cuota mensual $30k
@@ -140,8 +140,8 @@ Ana
 ANMA Hub — anmahub.com`
   const m = {
     trial: {
-      asunto: 'Una mano para arrancar con ANMA Hub',
-      cuerpo: `Hola, soy Ana. Hice ANMA Hub.\n\nVi que creaste tu cuenta${wsRef} y quería saludarte.\n\nSé que probar un sistema nuevo en medio del día a día del negocio es una cosa más para hacer, y que casi siempre queda para después. Así que te ofrezco la vía corta: en una llamada de 30 minutos dejamos tu negocio cargado —tus productos, tus clientes, tus precios— y terminás con el sistema andando, adaptado a tu rubro.\n\n${BOOKING_URL ? `Elegí el día y la hora que mejor te venga acá:\n${BOOKING_URL}` : 'Respondeme con el día que te sirva y lo coordinamos.'}\n\nSin compromiso y a tu ritmo. Y si preferís recorrerlo sola, también está bien: no hay ninguna tarjeta cargada, así que no se te puede cobrar nada.`,
+      asunto: '¿Pudiste entrar a ANMA Hub?',
+      cuerpo: `Hola, soy Ana.\n\nTe escribí hace unos días con la guía para arrancar con ANMA Hub${wsRef}, y paso por acá por las dudas de que ese correo haya caído en spam.\n\n¿Pudiste entrar y mirarlo?\n\n${BOOKING_URL ? `Y si preferís que lo veamos juntos, elegí día y horario acá:\n${BOOKING_URL}` : 'Y si preferís que lo veamos juntos, respondeme con el día que te sirva.'}\n\nCualquier duda, respondeme por acá. Un saludo,`,
     },
     expiring: {
       asunto: 'Tu prueba está por vencer',
