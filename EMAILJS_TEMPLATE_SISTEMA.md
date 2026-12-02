@@ -30,6 +30,20 @@ tres funciones de `src/lib/systemEmail.js`:
 Por eso **no puede tener nada escrito a mano**: todo el contenido viaja en las
 variables `{{subject}}`, `{{headline}}`, `{{body}}` y `{{cta_url}}`.
 
+## Cuál plantilla es cuál
+
+La cuenta tiene dos, y el plan free no deja crear más. **Cada una tiene su
+trabajo y no se mezclan.**
+
+| Plantilla | ID | Para qué | ¿Tocar? |
+|---|---|---|---|
+| **Auto-Reply** | `template_tzjlpki` | Los presupuestos que Ana manda a **sus** clientes desde la app (`cfg.ejsTemplateId`) | **No.** Si se toca, se rompe el envío de presupuestos |
+| **Sistema ANMA** | `template_qsu9pjf` | Los 9 mails del sistema: bienvenida, avisos de prueba y de cobro | Sí, es esta |
+
+**La causa del mail roto era justamente esa confusión:** la variable
+`VITE_EMAILJS_SYS_TPL` de Vercel apuntaba a Auto-Reply, así que los avisos del
+sistema salían con el cuerpo del presupuesto.
+
 ## Cómo arreglarlo
 
 1. Entrá a `dashboard.emailjs.com` → **Email Templates** → el template del
@@ -91,6 +105,25 @@ Registrate con una dirección de prueba y mirá los dos mails:
 
 Si el cuerpo sigue siendo el del presupuesto, el reemplazo del Content no se
 guardó. Si sale todo en un párrafo sin saltos, falta el `white-space: pre-line`.
+
+## El paso que falta en Vercel
+
+Editar la plantilla no alcanza: hay que apuntarle.
+
+Vercel → el proyecto → **Settings → Environment Variables** →
+`VITE_EMAILJS_SYS_TPL` → valor **`template_qsu9pjf`** → Save → **Redeploy**
+(Deployments → el último → ⋯ → Redeploy).
+
+Sin el redeploy no toma el cambio: es una variable de build.
+
+## El límite del plan free
+
+200 mails por mes, compartidos entre todo. Cada usuario consume hasta 9 en su
+ciclo completo (bienvenida, 3 de prueba, 5 de cobro), más los presupuestos que
+Ana manda a sus clientes desde la misma cuenta.
+
+Con 20 usuarios activos el cupo queda justo. El contador está arriba a la
+izquierda en el panel de EmailJS.
 
 ## La variable de la agenda
 

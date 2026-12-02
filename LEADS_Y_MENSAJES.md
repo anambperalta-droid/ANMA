@@ -250,9 +250,6 @@ del servidor, así que llega aunque la persona haya cerrado la pestaña.
 > reservas]. O respondé este correo con tu teléfono si te resulta más cómodo
 > coordinar por WhatsApp.
 >
-> Una aclaración por las dudas: la prueba es de 7 días y no cargaste ninguna
-> tarjeta, así que no se te puede cobrar nada.
->
 > Quedo atenta a cualquier consulta. Un saludo,
 >
 > Ana Peralta
@@ -334,17 +331,30 @@ saques el trabajo de encima.
 > retomás no empezás de cero. Te hago una sola pregunta y no te escribo más:
 > ¿qué te faltó para seguir? Lo pregunto en serio, me sirve para mejorarlo.
 
-### La cadencia
+### La secuencia completa, y qué manda cada quién
 
-| Cuándo | Qué | Por dónde |
+Nueve mails. **Ocho salen solos**; vos solo mandás el seguimiento.
+
+| Cuándo | Qué dice | Quién |
 |---|---|---|
-| Primeras 2 h | Bienvenida, pedir el WhatsApp | Mail |
-| Día 2 | Según frío o caliente | WhatsApp si lo dio, si no mail |
-| Día 5 | La pregunta directa | WhatsApp |
-| Día 7 | Vence | WhatsApp |
-| +7 días | Qué te faltó, una sola vez | Mail |
+| 1 h después del alta | Bienvenida: la guía o la demo | Sistema |
+| Día 2 o 3 | ¿Pudiste entrar? (y lo del spam) | **Vos**, desde el panel |
+| Faltan 2 días | ¿Pudiste usarlo? Te ofrezco los 30 minutos | Sistema |
+| Último día | Hoy termina. Si te sirvió, activalo | Sistema |
+| Venció | Tus datos quedan 90 días. ¿Qué te faltó? | Sistema |
+| Cuota en 2 días | Aviso con tiempo | Sistema |
+| Vence hoy | Recordatorio | Sistema |
+| 1 y 3 días de atraso | Dos avisos, con la puerta abierta a acomodarlo | Sistema |
+| 7 días de atraso | Último aviso, aclarando que no se borra nada | Sistema |
 
-Después de eso no se insiste. Se anota para recontactar en 60 días.
+**El mail de "faltan 2 días" es el que más define.** No pide plata: pregunta
+si pudo usarlo y ofrece la llamada de 30 minutos con el link de la agenda. A
+alguien que no cargó nada, pedirle que active es el peor momento — no tiene
+con qué decidir todavía. Es el último punto donde se puede recuperar a quien
+se registró y nunca entró.
+
+El texto de los ocho está en `api/cron-daily.js`, en un solo bloque arriba de
+todo, para poder editarlo sin buscar nada.
 
 ### La regla que ordena todo esto
 
