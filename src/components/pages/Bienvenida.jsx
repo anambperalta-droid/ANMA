@@ -145,14 +145,14 @@ export default function Bienvenida() {
           desc.includes('state has expired')
         const friendly =
           isSignupBlocked
-            ? 'No se pueden crear cuentas nuevas en este momento. Si esto te pasó intentando registrarte con Google, escribinos a ana.mbperalta@gmail.com — vamos a habilitarte el acceso. (Error: ' + (errorDesc || errorParam) + ')'
+            ? 'No se pueden crear cuentas nuevas en este momento. Si esto te pasó intentando registrarte con Google, escribinos a holaanmahub@gmail.com — vamos a habilitarte el acceso. (Error: ' + (errorDesc || errorParam) + ')'
           : isBadOAuthState
             ? 'Tu navegador bloqueó el ingreso (suele pasar en modo incógnito o con bloqueadores de cookies estrictos). Cerrá esta ventana, abrí Chrome o Edge en modo normal y volvé a entrar — el login con Google va a funcionar.'
           : desc.includes('expired') ? 'El enlace expiró. Pedí uno nuevo desde Ingresar → ¿La olvidaste?'
           : desc.includes('used')   ? 'Este enlace ya fue usado. Si no entraste, pedí uno nuevo.'
           : desc.includes('access_denied') ? 'Rechazaste el acceso. Probá de nuevo desde el login.'
-          : desc.includes('user_banned') ? 'Tu cuenta está suspendida. Escribinos a ana.mbperalta@gmail.com para revisarlo.'
-          : (errorDesc || 'No pudimos completar el ingreso. Probá de nuevo o escribinos a ana.mbperalta@gmail.com')
+          : desc.includes('user_banned') ? 'Tu cuenta está suspendida. Escribinos a holaanmahub@gmail.com para revisarlo.'
+          : (errorDesc || 'No pudimos completar el ingreso. Probá de nuevo o escribinos a holaanmahub@gmail.com')
         setError(friendly)
         setLoading(false)
         return

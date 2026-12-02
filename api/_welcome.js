@@ -44,8 +44,6 @@ export function armarBienvenida({ businessName, bookingUrl }) {
       '',
       demo,
       '',
-      'Una aclaración por las dudas: la prueba es de 7 días y no cargaste ninguna tarjeta, así que no se te puede cobrar nada.',
-      '',
       'Quedo atenta a cualquier consulta. Un saludo,',
       '',
       'Ana Peralta',
