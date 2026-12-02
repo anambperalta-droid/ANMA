@@ -146,3 +146,35 @@ de **una sola página** — que alcanza para esto. Quien reserva no necesita ten
 cuenta de Google: entra, pone su nombre y su mail, y el turno te cae en el
 calendario. Los recordatorios automáticos por mail y el cobro al reservar sí
 son funciones pagas, pero no hacen falta acá.
+
+---
+
+## El mail de bienvenida sale solo, una hora después
+
+Está en `api/_welcome.js`. El texto se edita ahí y en ningún otro lado.
+
+Sale desde el servidor, no desde el navegador: así llega aunque la persona
+cierre la pestaña apenas se registra. Y espera una hora a propósito — un mail
+que llega en el mismo segundo en que apretaste "crear cuenta" se lee como
+automático.
+
+**Quién lo dispara, hoy:** `api/cron-daily.js`, que ya corre todos los días a
+las 8 de la mañana (hora de Argentina). O sea que por ahora el mail sale a la
+mañana siguiente, no a la hora.
+
+**Para que salga de verdad a la hora** hace falta una corrida por hora. El
+endpoint ya está hecho (`api/cron-welcome.js`); lo único que falta es agregarlo
+en `vercel.json`:
+
+```json
+{ "path": "/api/cron-welcome", "schedule": "0 * * * *" }
+```
+
+**Antes de agregarlo, mirá el plan de Vercel.** En Hobby los crons admiten una
+sola corrida por día: un `0 * * * *` **hace fallar el deploy**. Si estás en
+Hobby, dejalo como está —el cron diario lo cubre— o pasá a Schedules, que en
+Hobby sí permite cada 15 minutos.
+
+Esté o no el cron horario, **ningún registro se pierde**: el diario levanta
+todo lo que haya quedado pendiente, y la columna `welcome_sent_at` evita que
+se mande dos veces.

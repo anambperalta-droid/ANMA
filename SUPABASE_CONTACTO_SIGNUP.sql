@@ -138,6 +138,31 @@ WHERE bp.workspace_id = w.id
   AND (w.contact_phone IS NULL OR w.contact_phone = '');
 
 -- ───────────────────────────────────────────────────────────────────────
+-- MAIL DE BIENVENIDA DIFERIDO
+--
+-- El mail al usuario sale una hora después del registro, desde el servidor
+-- (api/cron-welcome.js, con api/cron-daily.js como red). Esta columna es la
+-- que evita que salga dos veces.
+--
+-- Se marca también cuando no hay a dónde mandarlo, para no reintentar en
+-- cada corrida: ese caso queda para contactar a mano desde el panel.
+-- ───────────────────────────────────────────────────────────────────────
+
+ALTER TABLE workspaces
+  ADD COLUMN IF NOT EXISTS welcome_sent_at TIMESTAMPTZ;
+
+-- A los que ya están registrados NO se les manda la bienvenida ahora: se
+-- marcan como ya enviada para que el cron no les escriba de golpe algo que
+-- corresponde al día que se dieron de alta.
+UPDATE workspaces
+SET welcome_sent_at = NOW()
+WHERE welcome_sent_at IS NULL;
+
+CREATE INDEX IF NOT EXISTS idx_ws_welcome_pendiente
+  ON workspaces (created_at)
+  WHERE welcome_sent_at IS NULL;
+
+-- ───────────────────────────────────────────────────────────────────────
 -- VERIFICACIÓN — correr después de un registro de prueba con WhatsApp cargado
 --
 -- SELECT name, contact_email, contact_phone, acquisition_channel
@@ -151,4 +176,9 @@ WHERE bp.workspace_id = w.id
 -- SELECT bp.workspace_id, bp.whatsapp, w.contact_phone
 -- FROM business_profiles bp JOIN workspaces w ON w.id = bp.workspace_id
 -- WHERE bp.whatsapp IS NOT NULL ORDER BY w.created_at DESC LIMIT 5;
+--
+-- Y las bienvenidas que estan por salir:
+--
+-- SELECT name, created_at, welcome_sent_at FROM workspaces
+-- ORDER BY created_at DESC LIMIT 5;
 -- ───────────────────────────────────────────────────────────────────────

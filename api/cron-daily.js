@@ -44,6 +44,7 @@
  */
 
 import { createClient } from '@supabase/supabase-js'
+import { enviarBienvenidasPendientes } from './_welcome.js'
 
 const TRIAL_DAYS = 7
 const ONE_DAY = 86_400_000
@@ -175,6 +176,10 @@ export default async function handler(req, res) {
     transitions: { checked: 0, transitioned: [], errors: [] },
     emails: { sent: [], errors: [], skipped: 0 },
   }
+
+  // Red: si el cron horario no corre (en plan Hobby Vercel admite una sola
+  // corrida diaria), las bienvenidas pendientes salen igual por acá.
+  stats.bienvenidas = await enviarBienvenidasPendientes(supa, sendSystemEmail)
 
   const now = Date.now()
 

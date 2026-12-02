@@ -111,12 +111,11 @@ export function AuthProvider({ children }) {
             injectSeedData(session.user.id, meta.full_name || meta.name || '')
             // Avisar a Ana del nuevo registro vía Google (no bloquea si falla)
             import('../lib/systemEmail')
-              .then(({ notifyAdminSignup, notifyUserWelcome }) => {
-                const nombre = meta.full_name || meta.name || ''
-                notifyAdminSignup({ businessName: nombre, email: session.user.email, source: 'google' })
-                // Quien entra con Google tampoco recibia nada del alta.
-                notifyUserWelcome({ email: session.user.email, businessName: nombre })
-              })
+              .then(({ notifyAdminSignup }) => notifyAdminSignup({
+                businessName: meta.full_name || meta.name || '',
+                email: session.user.email,
+                source: 'google',
+              }))
               .catch(() => {})
           })
         } else if (meta.is_trial) {

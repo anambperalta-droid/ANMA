@@ -273,10 +273,11 @@ export default function Registro() {
 
     // Avisar a Ana del nuevo registro (no bloquea el flujo si falla)
     try {
-      const { notifyAdminSignup, notifyUserWelcome } = await import('../../lib/systemEmail')
+      const { notifyAdminSignup } = await import('../../lib/systemEmail')
       notifyAdminSignup({ businessName: cleanBiz, email: cleanEmail, source: 'email' })
-      // Y al usuario: hasta ahora no recibia nada del alta.
-      notifyUserWelcome({ email: cleanEmail, businessName: cleanBiz })
+      // La bienvenida al usuario NO sale de aca: sale una hora despues,
+      // desde api/cron-welcome.js. Un mail instantaneo se lee como automatico.
+      // (y si la persona cierra la pestana, desde el cliente no saldria nunca)
     } catch { /* no-op */ }
 
     if (data?.session?.user) {
