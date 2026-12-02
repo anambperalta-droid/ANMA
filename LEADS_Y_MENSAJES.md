@@ -228,25 +228,48 @@ por donde pasan todos, también los que entran con Google. En los dos es un camp
 opcional. **Los que se registraron antes siguen entrando solo con mail**: para
 esos el primer contacto es por correo, y por eso ese mail pide el WhatsApp.
 
-### El mail de bienvenida · dentro de las primeras 2 horas
+### Lo que el sistema manda solo
 
-> **Asunto: Tu prueba de ANMA Hub**
->
+Apenas alguien se registra, la app le manda un mail de bienvenida. **No lo
+repitas**: tu mensaje viene después y tiene otro trabajo.
+
+Ese mail hace tres cosas, en este orden:
+
+1. **Saca la duda de la plata antes que nada.** "No cargaste ninguna tarjeta,
+   así que no se te puede cobrar nada. Cuando terminen los 7 días, si no
+   activás el plan, la cuenta queda en pausa y listo. No hay débito automático
+   ni letra chica." Es la pregunta que frena a todo el mundo y conviene
+   contestarla sin que la tengan que hacer.
+2. **Ofrece trabajo tuyo**, no una reunión: dejarle el sistema configurado con
+   sus productos y sus clientes reales, en 30 minutos.
+3. **Da el link para que agende solo**, en tu página de reservas de Google
+   Calendar. Un click en vez de tres mails para encontrar un horario.
+
+### Tu primer mensaje, al día siguiente
+
+El del sistema ya se presentó. El tuyo existe para una sola cosa: que agenden.
+
 > Hola, soy Ana, hice ANMA Hub.
 >
-> Vi que abriste tu cuenta y te escribo para dos cosas.
+> Vi que abriste tu cuenta y te escribo por una sola cosa: te dejo el sistema
+> configurado con tus productos y tus clientes reales, en una llamada de 30
+> minutos. Lo hacemos juntas y salís con tu negocio cargado.
 >
-> La primera: si me decís tu rubro y cómo vendés hoy, te dejo el sistema
-> configurado con tus datos reales. Son 30 minutos y lo hacemos juntas.
+> Elegí el día y la hora que te quede cómodo acá: [tu página de reservas]
 >
-> La segunda: pasame tu WhatsApp y seguimos por ahí, que es más cómodo que el
-> mail.
+> Y si preferís recorrerlo sola, también está bien. No hay ninguna tarjeta
+> cargada, así que no se te puede cobrar nada.
 >
 > Ana — anmahub.com
 
-Tres cosas que hacen que funcione: **no vende**, ofrece trabajo tuyo en vez de
-pedir una reunión, y tiene un solo pedido concreto — el WhatsApp. A partir de
-que te lo dan, el botón del panel los abre directo.
+**Por qué así y no como suena "natural":** el asunto no pide la reunión, el
+cuerpo no explica el producto, y hay un solo link. Un mensaje que pide
+disponibilidad en palabras ("decime qué día te queda bien") necesita tres
+respuestas para cerrar un horario; con el link se cierra en una. Y la última
+línea da permiso a no hacer nada, que es lo que baja la guardia.
+
+Este mismo texto está cargado en el botón de contacto de `/admin`, así que sale
+armado y con el link puesto.
 
 ### Qué mandar según lo que muestra el panel
 

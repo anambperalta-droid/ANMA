@@ -4,6 +4,7 @@ import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 import { useRealtimeSignups, ensureNotificationPermission, sendBrowserNotification } from '../../lib/useRealtimeSignups'
 import { getBillingStatus, STATUS, MONTHLY_AMOUNT, ONBOARDING_AMOUNT, buildPaymentReminderWAMessage, fmtMoney, fmtShortDate } from '../../lib/subscription'
+import { BOOKING_URL } from '../../lib/systemEmail'
 import MetricsTab from './admin/MetricsTab'
 
 /**
@@ -98,7 +99,9 @@ const waLink = (wsName, kind = 'trial', phone = '') => {
   const wsRef = wsName && !esMail(wsName) ? ` (${wsName})` : ''
   const msgs = {
     // Trials
-    trial:     `¡Hola! Soy Ana de ANMA. Vi que estás probando el sistema${wsRef}. ¿Cómo va? Si necesitás una mano armando pedidos o presupuestos, estoy acá.`,
+    trial:     `¡Hola! Soy Ana, hice ANMA Hub. Vi que creaste tu cuenta${wsRef} y te escribo por una sola cosa: te dejo el sistema configurado con tus productos y tus clientes reales, en 30 minutos.` + (BOOKING_URL
+      ? ` Elegís el horario acá: ${BOOKING_URL}`
+      : ` ¿Qué día te queda cómodo?`),
     expiring:  `¡Hola! Te escribo desde ANMA${wsRef}. Tu prueba está por vencer y no quiero que pierdas tus datos ni el flujo que armaste. ¿Charlamos para activar tu plan?`,
     expired:   `¡Hola! Tu prueba de ANMA terminó${wsRef}. Tus datos siguen guardados 90 días — si querés retomar exactamente donde quedaste, con el pago de ingreso de $120.000 activo tu plan y arrancamos.`,
     // Cobros — cuota mensual $30k
@@ -126,13 +129,7 @@ ANMA Hub — anmahub.com`
   const m = {
     trial: {
       asunto: 'Tu prueba de ANMA Hub',
-      cuerpo: `Hola, soy Ana, hice ANMA Hub.
-
-Vi que abriste tu cuenta${wsRef} y te escribo para dos cosas.
-
-La primera: si me decis tu rubro y como vendes hoy, te dejo el sistema configurado con tus datos reales. Son 30 minutos y lo hacemos juntas.
-
-La segunda: pasame tu WhatsApp y seguimos por ahi, que es mas comodo que el mail.`,
+      cuerpo: `Hola, soy Ana, hice ANMA Hub.\n\nVi que abriste tu cuenta${wsRef} y te escribo por una sola cosa.\n\nTe dejo el sistema configurado con tus productos y tus clientes reales, en una llamada de 30 minutos. Lo hacemos juntas y salís con tu negocio cargado.\n\n${BOOKING_URL ? `Elegí el día y la hora que te quede cómodo acá:\n${BOOKING_URL}` : 'Respondeme este mail con el día que te sirva y coordinamos.'}\n\nY si preferís recorrerlo sola, también está bien. No hay ninguna tarjeta cargada, así que no se te puede cobrar nada.`
     },
     expiring: {
       asunto: 'Tu prueba esta por vencer',

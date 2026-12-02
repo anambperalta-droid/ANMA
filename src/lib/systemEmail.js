@@ -6,6 +6,7 @@
    del sistema (de Ana) para:
      1. Avisar a Ana cuando alguien se registra (notifyAdminSignup)
      2. Avisar al usuario cuando su prueba está por vencer / venció (notifyUserTrial)
+     3. Darle la bienvenida al usuario al registrarse (notifyUserWelcome)
 
    Las DOS funciones usan EL MISMO TEMPLATE (plan free de EmailJS = 1 template).
    El template debe usar variables genéricas: {{to_email}} {{subject}}
@@ -28,6 +29,11 @@ const TPL = import.meta.env.VITE_EMAILJS_SYS_TPL
         || ''
 const ADMIN_EMAIL = import.meta.env.VITE_ADMIN_EMAIL || 'ana.mbperalta@gmail.com'
 
+/* Pagina de reservas de Google Calendar. Se setea en Vercel como
+   VITE_BOOKING_URL. Si no esta, los mensajes piden que respondan el mail
+   en vez de mostrar un link roto. */
+export const BOOKING_URL = import.meta.env.VITE_BOOKING_URL || ''
+
 async function emailjsSend(params) {
   if (!SVC || !PUB || !TPL) return false
   try {
@@ -49,6 +55,39 @@ export async function notifyAdminSignup({ businessName, email, source = 'email' 
     headline:  'Nuevo registro en ANMA Hub',
     body:      `Negocio: ${businessName || '—'}\nEmail: ${email || '—'}\nRegistrado vía: ${src}\nFecha: ${fecha}\n\nEntrá al Admin para contactarlo.`,
     cta_url:   'https://anmahub.com/app/admin',
+  })
+}
+
+/* Bienvenida al usuario, apenas se registra.
+   Hasta ahora el unico mail del alta iba a Ana: el usuario no recibia nada
+   (o solo la confirmacion de Supabase, si "Confirm email" esta activado).
+   Lo primero que hace este mail es sacar la duda de la plata, que es la que
+   frena: no hay tarjeta cargada, asi que no hay nada que se pueda cobrar. */
+export async function notifyUserWelcome({ email, businessName }) {
+  if (!email) return false
+  const nombre = (businessName || '').trim()
+  const saludo = nombre ? `Hola ${nombre}, soy Ana.` : 'Hola, soy Ana.'
+  const agenda = BOOKING_URL
+    ? `Elegi el dia y la hora que te quede comodo aca:\n${BOOKING_URL}`
+    : 'Si te sirve, respondeme este mail y coordinamos.'
+  return emailjsSend({
+    to_email: email,
+    subject:  'Tu cuenta de ANMA Hub ya esta lista',
+    headline: 'Tu cuenta ya esta lista',
+    body: [
+      `${saludo} Yo hice ANMA Hub.`,
+      '',
+      'Tenes 7 dias de prueba con todo habilitado.',
+      '',
+      'Antes que nada, lo que suele generar dudas: no cargaste ninguna tarjeta, asi que no se te puede cobrar nada. Cuando terminen los 7 dias, si no activas el plan, la cuenta queda en pausa y listo. No hay debito automatico ni letra chica.',
+      '',
+      'Lo que si te ofrezco: dejarte el sistema configurado con tus productos y tus clientes reales, en una llamada de 30 minutos. Lo hacemos juntas y salis con tu negocio cargado.',
+      '',
+      agenda,
+      '',
+      'Y si preferis recorrerlo sola, tambien esta bien. Cualquier cosa, respondeme.',
+    ].join('\n'),
+    cta_url: 'https://anmahub.com/app',
   })
 }
 

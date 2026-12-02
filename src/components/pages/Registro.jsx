@@ -273,8 +273,10 @@ export default function Registro() {
 
     // Avisar a Ana del nuevo registro (no bloquea el flujo si falla)
     try {
-      const { notifyAdminSignup } = await import('../../lib/systemEmail')
+      const { notifyAdminSignup, notifyUserWelcome } = await import('../../lib/systemEmail')
       notifyAdminSignup({ businessName: cleanBiz, email: cleanEmail, source: 'email' })
+      // Y al usuario: hasta ahora no recibia nada del alta.
+      notifyUserWelcome({ email: cleanEmail, businessName: cleanBiz })
     } catch { /* no-op */ }
 
     if (data?.session?.user) {

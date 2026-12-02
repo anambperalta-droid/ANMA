@@ -1,0 +1,115 @@
+# EmailJS — el template del sistema
+
+## El problema
+
+El mail de "Nuevo registro en ANMA Hub" llega con el **asunto correcto** y el
+**cuerpo del mail de presupuestos**:
+
+> Adjunto encontrás el detalle de tu presupuesto.
+> Para guardarlo como PDF: abrí este mail en tu navegador → Archivo → Imprimir…
+
+El código manda bien las variables. El problema está en el template de EmailJS:
+tiene el texto del presupuesto **escrito a mano en el cuerpo**, en lugar de usar
+`{{body}}`. Por eso el asunto, que sí es variable, sale bien, y el cuerpo sale
+siempre igual.
+
+Es la misma pendiente anotada en septiembre. Se arregla en el panel de EmailJS,
+no en el código.
+
+## Por qué un solo template
+
+El plan gratuito de EmailJS permite **un template**. Ese template lo usan las
+tres funciones de `src/lib/systemEmail.js`:
+
+| Función | Para quién | Cuándo |
+|---|---|---|
+| `notifyAdminSignup` | Ana | Alguien se registra |
+| `notifyUserWelcome` | El usuario | Se registra |
+| `notifyUserTrial` | El usuario | Faltan 2 días / vence / venció |
+
+Por eso **no puede tener nada escrito a mano**: todo el contenido viaja en las
+variables `{{subject}}`, `{{headline}}`, `{{body}}` y `{{cta_url}}`.
+
+## Cómo arreglarlo
+
+1. Entrá a `dashboard.emailjs.com` → **Email Templates** → el template del
+   sistema (el ID que está en Vercel como `VITE_EMAILJS_SYS_TPL`).
+2. En **Settings** del template:
+   - **To Email:** `{{to_email}}`
+   - **Subject:** `{{subject}}`
+3. En **Content**, pasá al editor de código (`</>`) y reemplazá **todo** por el
+   bloque de abajo.
+4. Guardá y mandá un registro de prueba.
+
+### El contenido
+
+`white-space: pre-line` es lo que importa: el `body` viene con saltos de línea
+simples, y sin eso Gmail los come y queda todo en un párrafo.
+
+```html
+<div style="margin:0;padding:24px 16px;background:#F5EFE4;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <div style="max-width:520px;margin:0 auto;background:#FFFFFF;border:1px solid #DECDFC;border-radius:14px;overflow:hidden;">
+
+    <div style="padding:22px 26px 0;">
+      <div style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#652BDF;">
+        ANMA Hub
+      </div>
+    </div>
+
+    <div style="padding:14px 26px 0;">
+      <h1 style="margin:0;font-size:22px;line-height:1.25;color:#2B0A60;font-weight:800;">
+        {{headline}}
+      </h1>
+    </div>
+
+    <div style="padding:14px 26px 4px;font-size:15px;line-height:1.65;color:#574A6B;white-space:pre-line;">{{body}}</div>
+
+    <div style="padding:18px 26px 26px;">
+      <a href="{{cta_url}}"
+         style="display:inline-block;background:#0B7D59;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:15px;padding:12px 22px;border-radius:9px;">
+        Entrar a ANMA Hub
+      </a>
+    </div>
+
+    <div style="padding:16px 26px;border-top:1px solid #DECDFC;background:#FBF8F2;font-size:12.5px;line-height:1.6;color:#6E6383;">
+      ANMA Hub · <a href="https://anmahub.com" style="color:#4718AE;text-decoration:none;">anmahub.com</a><br>
+      Si no esperabas este mail, respondelo y lo vemos.
+    </div>
+
+  </div>
+</div>
+```
+
+## Cómo verificar que quedó bien
+
+Registrate con una dirección de prueba y mirá los dos mails:
+
+| Mail | Tiene que decir |
+|---|---|
+| El tuyo | "Negocio: … / Email: … / Registrado vía: … / Fecha: …", cada dato en su línea |
+| El del usuario | "Tu cuenta ya está lista", con los 7 días y la aclaración de que no se cobra nada |
+
+Si el cuerpo sigue siendo el del presupuesto, el reemplazo del Content no se
+guardó. Si sale todo en un párrafo sin saltos, falta el `white-space: pre-line`.
+
+## La variable de la agenda
+
+El mail de bienvenida incluye el link para agendar la demo, que sale de la env
+var `VITE_BOOKING_URL` en Vercel. **Si no está seteada, el mail no muestra
+ningún link**: en su lugar dice "respondeme este mail y coordinamos". No se
+rompe nada, pero se pierde el click.
+
+Cómo crear la página de reservas, en Google Calendar:
+
+1. Google Calendar → **Crear** → **Página de reservas**.
+2. Duración: 30 minutos. Título: algo como "Configuramos tu ANMA Hub".
+3. Definí los días y las horas en que querés recibir llamadas.
+4. Guardá y copiá el link de la página.
+5. Pegalo en Vercel → Settings → Environment Variables → `VITE_BOOKING_URL`,
+   y redeploy.
+
+La página de reservas es gratis en una cuenta personal de Google, con el límite
+de **una sola página** — que alcanza para esto. Quien reserva no necesita tener
+cuenta de Google: entra, pone su nombre y su mail, y el turno te cae en el
+calendario. Los recordatorios automáticos por mail y el cobro al reservar sí
+son funciones pagas, pero no hacen falta acá.
