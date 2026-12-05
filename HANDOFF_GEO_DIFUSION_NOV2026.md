@@ -358,6 +358,10 @@ Dos cosas que deciden si esto suma o resta:
 *Medida:* 5 perfiles publicados. Después, visitas con `utm_source` del
 directorio en el panel de la app.
 
+**Los textos de cada campo, las categorías, los links con UTM y las capturas
+están en `DIRECTORIOS_SOFTWARE.md`: es copiar y pegar.** Capterra, GetApp y
+Software Advice comparten formulario, así que son dos cargas, no cinco.
+
 ---
 
 **4 · Cinco estudios contables** · 3 horas · esta semana

@@ -20,6 +20,11 @@ const STORAGE_KEY = 'anma_acquisition'
  * Clasificador de canal: convierte source/medium/referrer en una categoría
  * limpia para el breakdown del dashboard.
  */
+const DIRECTORIOS = [
+  'alternativeto', 'saashub', 'capterra', 'getapp', 'softwareadvice',
+  'comparasoftware', 'appvizer', 'sourceforge', 'g2crowd', 'slashdot',
+]
+
 function inferChannel({ source, medium, referrer }) {
   const s = (source || '').toLowerCase()
   const m = (medium || '').toLowerCase()
@@ -27,6 +32,10 @@ function inferChannel({ source, medium, referrer }) {
 
   // Portales de cliente y proveedor: el presupuesto que circula es un canal propio.
   if (s.includes('portal')) return 'portal'
+
+  // Directorios de software: la fuente guarda cual fue (capterra, getapp...),
+  // el canal los agrupa en uno solo para leer el panel de un vistazo.
+  if (DIRECTORIOS.some(d => s.includes(d) || r.includes(d + '.'))) return 'directorio'
 
   if (s.includes('instagram') || s === 'ig' || r.includes('instagram.com')) return 'instagram'
   if (s.includes('whatsapp') || s === 'wa' || r.includes('wa.me') || r.includes('whatsapp')) return 'whatsapp'
