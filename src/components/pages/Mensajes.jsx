@@ -24,7 +24,7 @@ const STAGES = ['Captación', 'Presupuestos', 'Pagos', 'Logística', 'Post-Venta
    presupuestar, cobrar y post-venta. Solo la etapa Logística depende de la
    mini app: si el comercio no despacha, esas 8 sobran y la solapa se esconde.
    Las plantillas no se borran — vuelven si prende la mini app de nuevo. */
-const STAGE_MODULO = { 'Logística': 'seguimiento' }
+const STAGE_MODULO = { 'Logística': 'entregas' }
 const STAGE_ICONS = {
   'Captación': 'fa-bullhorn',
   'Presupuestos': 'fa-file-invoice-dollar',

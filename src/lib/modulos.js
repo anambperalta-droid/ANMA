@@ -5,7 +5,7 @@
  *
  *   - Eje NECESIDAD (qué usás): la central viene siempre, las tres mini apps se
  *     prenden y apagan. Un comercio que solo quiere controlar stock no ve
- *     Compras ni Logística el primer día.
+ *     Compras ni Entregas el primer día.
  *   - Eje PRECIO (cuánto pagás): hoy hay un solo precio, así que ninguna mini
  *     app se cobra aparte. El campo `tier` queda escrito para cuando exista, y
  *     el reparto no se rehace: es el mismo corte que proponía el árbol de tiers
@@ -89,11 +89,11 @@ export const MODULOS = [
     tier: 'inter',
   },
   {
-    id: 'seguimiento',
-    label: 'Seguimiento',
+    id: 'entregas',
+    label: 'Entregas',
     fa: 'fa-truck-fast',
     tone: 'var(--feria-magenta)',
-    pregunta: 'Saber dónde está el pedido después de venderlo',
+    pregunta: 'Saber dónde está lo que vendiste',
     desc: 'Envíos con zonas y tarifas, qué salió y qué está demorado. Para el que despacha; si el cliente se lleva la bolsa, sobra.',
     pantallas: ['Logística'],
     rutas: ['/logistica'],
@@ -102,6 +102,29 @@ export const MODULOS = [
 ]
 
 export const MODULO_IDS = MODULOS.map(m => m.id)
+
+/**
+ * Migración de ids viejos → id actual.
+ *
+ * Renombrar una mini app no puede apagarla sin avisar. `modulosActivos()`
+ * descarta los ids que no conoce, así que sin esto un `cfg.modulos` guardado
+ * como ['seguimiento'] habría quedado vacío y el comercio habría perdido
+ * Logística de un deploy para el otro, en silencio.
+ *
+ * Es migración de LECTURA: no reescribe nada guardado, traduce al leer. Es
+ * idempotente y no hay momento en que los datos queden a medio migrar. Lo
+ * guardado se pone al día solo la próxima vez que el usuario toque un toggle,
+ * porque ahí pasa por normalizarModulos().
+ *
+ * No se borra una entrada de acá aunque parezca vieja: alcanza con un
+ * workspace que no abrió la app desde entonces para que haga falta.
+ */
+const ALIAS = {
+  seguimiento: 'entregas',  // 11/12/2026 — quedó con Logística sola y "Entregas" es como se dice
+}
+
+/** Traduce un id guardado al vigente. Un id desconocido vuelve tal cual. */
+export const migrarId = (id) => ALIAS[id] || id
 
 /** La central más las tres mini apps, para las vistas que muestran el reparto. */
 export const TODO = [CENTRAL, ...MODULOS]
@@ -129,13 +152,15 @@ export function moduloDeRuta(path) {
  * Las mini apps activas de un workspace.
  * Si `cfg.modulos` no es un array están las tres: es el caso de todos los
  * workspaces creados antes de que esto existiera, y no se les saca nada.
- * Los ids que ya no existan se filtran, así un reparto viejo guardado
- * (por ejemplo con 'ventas', que ahora es central) no deja basura.
+ * Un id renombrado se traduce con ALIAS, así que nadie pierde una mini app por
+ * un rename. Los que ya no existen ni se renombraron se filtran, así un reparto
+ * viejo guardado (por ejemplo con 'ventas', que ahora es central) no deja
+ * basura.
  */
 export function modulosActivos(cfg) {
   const guardados = cfg?.modulos
   if (!Array.isArray(guardados)) return new Set(MODULO_IDS)
-  return new Set(guardados.filter(id => BY_ID.has(id)))
+  return new Set(guardados.map(migrarId).filter(id => BY_ID.has(id)))
 }
 
 /** ¿Está activa esta mini app? La central (id vacío o desconocido) siempre sí. */
@@ -160,13 +185,13 @@ export function rutaActiva(cfg, path) {
  *   - almacén: su pregunta de todos los días es a cuánto compró, no cuánto
  *     tiene. Es el único rubro donde Compras le gana a Stock.
  *   - mayorista o ambos canales: vender a otros comercios casi siempre
- *     significa despachar, así que Seguimiento sube.
+ *     significa despachar, así que Entregas sube.
  */
 export function ordenSugerido(rubro, tipoVenta) {
-  const peso = { stock: 90, compras: 50, seguimiento: 20 }
+  const peso = { stock: 90, compras: 50, entregas: 20 }
   if (rubro === 'almacen') peso.compras = 95
   else if (rubro === 'tecnologia') peso.compras = 80
-  if (tipoVenta === 'mayorista' || tipoVenta === 'ambos') peso.seguimiento = 85
+  if (tipoVenta === 'mayorista' || tipoVenta === 'ambos') peso.entregas = 85
   return [...MODULOS].sort((a, b) => peso[b.id] - peso[a.id])
 }
 
@@ -199,7 +224,7 @@ export function modulosDesdeFoco(foco) {
  * vacío es un estado válido: solo la central.
  */
 export function normalizarModulos(ids) {
-  const limpios = (Array.isArray(ids) ? ids : []).filter(id => BY_ID.has(id))
+  const limpios = (Array.isArray(ids) ? ids : []).map(migrarId).filter(id => BY_ID.has(id))
   // Orden canónico, para que la sidebar no baile según cómo se guardó.
   return MODULO_IDS.filter(id => limpios.includes(id))
 }

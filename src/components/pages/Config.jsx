@@ -894,7 +894,7 @@ export default function Config() {
             <ListEditor label="Unidades de medida" icon="fa-ruler" accentColor="#059669"
               items={c.units || []} onAdd={v => handleListAdd('units', v)} onRemove={i => handleListRemove('units', i)} />
           )}
-          {activos.has('seguimiento') && (
+          {activos.has('entregas') && (
             <ListEditor label="Modalidades de entrega" icon="fa-truck" accentColor="#D97706"
               items={c.deliveryModes || []} onAdd={v => handleListAdd('deliveryModes', v)} onRemove={i => handleListRemove('deliveryModes', i)} />
           )}

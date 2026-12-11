@@ -31,7 +31,7 @@ const RUTAS_APP = [
   '/mensajes', '/config', '/importador', '/mi-cuenta', '/guia',
 ]
 eq('ninguna ruta queda sin repartir', rutasSinRepartir(RUTAS_APP), [])
-eq('son 3 mini apps', MODULO_IDS, ['stock', 'compras', 'seguimiento'])
+eq('son 3 mini apps', MODULO_IDS, ['stock', 'compras', 'entregas'])
 eq('la central mas las 3', TODO.length, 4)
 eq('ninguna ruta cae en dos mini apps', (() => {
   const vistas = new Set()
@@ -64,35 +64,35 @@ eq('stock: /catalogo', rutaActiva(st, '/catalogo'), true)
 eq('stock: /insumos', rutaActiva(st, '/insumos'), true)
 eq('stock: /compras cerrada', rutaActiva(st, '/compras'), false)
 eq('stock: /logistica cerrada', rutaActiva(st, '/logistica'), false)
-const sg = { modulos: ['seguimiento'] }
-eq('seguimiento abre /logistica', rutaActiva(sg, '/logistica'), true)
+const sg = { modulos: ['entregas'] }
+eq('entregas abre /logistica', rutaActiva(sg, '/logistica'), true)
 /* Mensajes WA es de la central: la biblioteca tiene 62 plantillas y 54 son de
    captar, presupuestar, cobrar y post-venta. Un comercio que no despacha manda
    mensajes igual, asi que apagar Seguimiento no puede quitarsela. */
-eq('mensajes NO depende de seguimiento', moduloDeRuta('/mensajes'), null)
+eq('mensajes NO depende de entregas', moduloDeRuta('/mensajes'), null)
 eq('mensajes abierto con todo apagado', rutaActiva({ modulos: [] }, '/mensajes'), true)
 eq('logistica cerrada con todo apagado', rutaActiva({ modulos: [] }, '/logistica'), false)
 
 /* ── La sugerencia del onboarding ──
    Se mueve en dos casos y nada mas. Un almacen mayorista ordena
-   compras > stock > seguimiento: compras pesa 95 y stock 90. */
+   compras > stock > entregas: compras pesa 95 y stock 90. */
 eq('almacen sugiere compras', focoSugerido('almacen', 'minorista'), 'compras')
 eq('indumentaria sugiere stock', focoSugerido('indumentaria', 'minorista'), 'stock')
 eq('tecnologia sugiere stock', focoSugerido('tecnologia', 'minorista'), 'stock')
 eq('decoracion sugiere stock', focoSugerido('decoracion', 'minorista'), 'stock')
 eq('sin rubro no sugiere nada', focoSugerido('', 'minorista'), null)
-eq('mayorista sube seguimiento', ordenSugerido('indumentaria', 'mayorista').map(m => m.id), ['stock', 'seguimiento', 'compras'])
-eq('minorista', ordenSugerido('indumentaria', 'minorista').map(m => m.id), ['stock', 'compras', 'seguimiento'])
-eq('almacen mayorista', ordenSugerido('almacen', 'mayorista').map(m => m.id), ['compras', 'stock', 'seguimiento'])
+eq('mayorista sube entregas', ordenSugerido('indumentaria', 'mayorista').map(m => m.id), ['stock', 'entregas', 'compras'])
+eq('minorista', ordenSugerido('indumentaria', 'minorista').map(m => m.id), ['stock', 'compras', 'entregas'])
+eq('almacen mayorista', ordenSugerido('almacen', 'mayorista').map(m => m.id), ['compras', 'stock', 'entregas'])
 eq('siempre 3 opciones', ordenSugerido('almacen', 'ambos').length, 3)
 
 /* ── Lo que se guarda ── */
 eq('foco stock', modulosDesdeFoco('stock'), ['stock'])
-eq('foco seguimiento', modulosDesdeFoco('seguimiento'), ['seguimiento'])
+eq('foco entregas', modulosDesdeFoco('entregas'), ['entregas'])
 eq('solo-central guarda vacio', modulosDesdeFoco('solo-central'), [])
 eq('foco vacio guarda vacio', modulosDesdeFoco(''), [])
 eq('foco inventado guarda vacio', modulosDesdeFoco('inventado'), [])
-eq('normalizar ordena canonico', normalizarModulos(['seguimiento', 'stock']), ['stock', 'seguimiento'])
+eq('normalizar ordena canonico', normalizarModulos(['entregas', 'stock']), ['stock', 'entregas'])
 
 /* ── La compuerta del stock (DataContext la usa asi) ── */
 eq('gate: default prendido', moduloActivo({}, 'stock'), true)
@@ -125,6 +125,23 @@ await recorrer(SRC)
 eq('todos los ids usados en el codigo existen',
   usos.filter(u => !idsValidos.has(u.id)).map(u => `${u.archivo}: '${u.id}'`), [])
 eq('el chequeo encontro usos reales', usos.length > 0, true)
+
+/* ── Migracion de ids ──
+   Renombrar una mini app no puede apagarla sin avisar: sin ALIAS, un cfg
+   guardado como ['seguimiento'] habria quedado vacio de un deploy para el
+   otro, en silencio. Es migracion de lectura, asi que tiene que funcionar
+   tanto al leer como al guardar. */
+eq('cfg viejo: seguimiento se lee como entregas',
+  [...modulosActivos({ modulos: ['seguimiento'] })], ['entregas'])
+eq('cfg viejo: /logistica sigue abierta',
+  rutaActiva({ modulos: ['seguimiento'] }, '/logistica'), true)
+eq('cfg viejo mezclado se traduce y limpia',
+  [...modulosActivos({ modulos: ['ventas', 'seguimiento', 'stock'] })].sort(), ['entregas', 'stock'])
+eq('guardar tambien traduce', normalizarModulos(['seguimiento']), ['entregas'])
+eq('traducir dos veces da lo mismo (idempotente)',
+  normalizarModulos(normalizarModulos(['seguimiento'])), ['entregas'])
+eq('un id que nunca existio se sigue descartando',
+  normalizarModulos(['no-existe']), [])
 
 const fallas = res.filter(r => !r.ok)
 for (const r of fallas) {

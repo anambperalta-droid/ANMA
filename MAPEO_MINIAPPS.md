@@ -513,3 +513,50 @@ la barra lateral se ve un grupo "Seguimiento" con una sola entrada,
 aparecen más pantallas de despacho van ahí. Si molesta, la alternativa es
 renombrar la mini app a **Entregas**, pero eso cambia el id y un `cfg` guardado
 con `'seguimiento'` se limpiaría solo: hay que hacerlo con migración, no de una.
+
+---
+
+## 12. La mini app se llama Entregas
+
+Quedarse con Logística sola dejó a "Seguimiento" como una palabra de más: un
+grupo con un solo ítem, dos nombres para la misma cosa. Y había un problema que
+no había visto — **el nombre ya estaba ocupado**: el Dashboard tiene una solapa
+`seguimiento` que lista los presupuestos esperando respuesta
+(`Historial.jsx:1841`). Dos cosas distintas con el mismo nombre en la misma app.
+
+**Entregas** es lo que diría un comerciante, y la pregunta queda *"saber dónde
+está lo que vendiste"*.
+
+### 12.1 La migración
+
+Renombrar un id **no puede apagar una mini app sin avisar**. `modulosActivos()`
+descarta los ids que no conoce, así que sin migración un `cfg.modulos` guardado
+como `['seguimiento']` habría quedado vacío de un deploy para el otro, en
+silencio y sin error.
+
+```js
+const ALIAS = { seguimiento: 'entregas' }
+export const migrarId = (id) => ALIAS[id] || id
+```
+
+Se aplica en `modulosActivos()` (leer) y en `normalizarModulos()` (guardar).
+
+Es **migración de lectura**, no un script que reescribe la base:
+
+- **Idempotente.** Traducir dos veces da lo mismo.
+- **Sin ventana rota.** No hay un momento en que los datos estén a medio migrar,
+  ni un deploy que haya que coordinar con una corrida.
+- **Se pone al día sola.** Lo guardado se reescribe canónico la próxima vez que
+  el usuario toque un toggle, porque ahí pasa por `normalizarModulos()`.
+
+**Una entrada de `ALIAS` no se borra nunca**, aunque parezca vieja: alcanza con
+un workspace que no abrió la app desde entonces para que haga falta. Está
+anotado en el código.
+
+### 12.2 Asserts
+
+Seis nuevos, 57 en total: que el cfg viejo se lea como `entregas`, que
+`/logistica` siga abierta con el cfg viejo, que un cfg mezclado
+(`['ventas','seguimiento','stock']`) se traduzca y se limpie a la vez, que
+guardar también traduzca, que traducir dos veces dé lo mismo, y que un id que
+nunca existió se siga descartando.

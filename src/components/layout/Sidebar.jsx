@@ -54,7 +54,7 @@ const NAV_GROUPS = [
     ],
   },
   {
-    id: 'seguimiento', label: 'Seguimiento', modulo: 'seguimiento', collapsible: true, defaultOpen: false,
+    id: 'entregas', label: 'Entregas', modulo: 'entregas', collapsible: true, defaultOpen: false,
     items: [
       { path: '/logistica', icon: 'fa-truck-fast', label: 'Logística', perm: 'logistica.view' },
     ],
