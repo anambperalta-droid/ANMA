@@ -2,12 +2,28 @@ import { useState, useEffect, useMemo, useRef } from 'react'
 import { useData } from '../../context/DataContext'
 import { useToast } from '../../context/ToastContext'
 import { useConfirm } from '../../context/ConfirmContext'
-import { fmt } from '../../lib/storage'
+import { fmt, db, dbW, dbDel } from '../../lib/storage'
 import { getDefaultTemplates, templatesAreOutdated } from '../../lib/voice'
 import { moduloActivo } from '../../lib/modulos'
 
 /* Version de los defaults — subir cada vez que cambie el set en voice.js */
 const DEFAULTS_VERSION = 3
+const VERSION_KEY = 'waTemplatesVersion'
+
+/* La version de las plantillas se guardaba con clave cruda de localStorage, o
+   sea COMPARTIDA entre los usuarios del mismo dispositivo — justo lo que la
+   regla de storage del proyecto manda evitar. El efecto: si A abría la app y
+   migraba a la version nueva, el marcador quedaba en la version nueva para
+   todos, así que B se saltaba su propia migracion y se quedaba con las
+   plantillas viejas para siempre, sin error ni aviso.
+   Ahora se guarda por usuario con db/dbW. La clave cruda se lee una sola vez
+   como respaldo, para que a quien ya estaba al dia no le salte una migracion
+   de la nada; en cuanto hay una version nueva se escribe la propia. */
+function leerVersionPlantillas() {
+  const propia = db(VERSION_KEY, null)
+  if (propia !== null && propia !== undefined) return Number(propia) || 0
+  try { return Number(localStorage.getItem(VERSION_KEY) || 0) } catch { return 0 }
+}
 
 /* ── Formato fecha ANMA: d-m-aa (ej: 2-10-26) ── */
 function formatFechaAR(iso) {
@@ -260,13 +276,13 @@ export default function Mensajes() {
   // frescos y preservamos los custom del usuario. Esto limpia duplicados viejos
   // y aplica mejoras sin que el usuario tenga que apretar "Restaurar".
   useEffect(() => {
-    const storedVersion = Number(localStorage.getItem('waTemplatesVersion') || 0)
+    const storedVersion = leerVersionPlantillas()
     const stored = get('waTemplates') || []
     if (stored.length === 0) {
       const base = Date.now()
       const defaults = getDefaultTemplates(c.tipoVenta)
       set('waTemplates', defaults.map((t, i) => ({ ...t, id: base + i })))
-      localStorage.setItem('waTemplatesVersion', String(DEFAULTS_VERSION))
+      dbW(VERSION_KEY, DEFAULTS_VERSION)
       return
     }
     if (storedVersion >= DEFAULTS_VERSION) return
@@ -274,7 +290,7 @@ export default function Mensajes() {
     const base = Date.now()
     const fresh = getDefaultTemplates(c.tipoVenta).map((t, i) => ({ ...t, id: base + i }))
     set('waTemplates', [...fresh, ...userMade])
-    localStorage.setItem('waTemplatesVersion', String(DEFAULTS_VERSION))
+    dbW(VERSION_KEY, DEFAULTS_VERSION)
     if (userMade.length > 0) {
       toast(`Plantillas actualizadas · ${userMade.length} mensajes propios conservados`, 'ok')
     } else {
@@ -436,10 +452,9 @@ export default function Mensajes() {
   )
 
   // ── Detector: templates desactualizados para el tipoVenta actual ──
+  // Por usuario, igual que la version: si lo descarta A, B tiene que verlo igual.
   const dismissKey = `tpls_outdated_dismissed_${c.tipoVenta || 'none'}`
-  const [bannerDismissed, setBannerDismissed] = useState(() => {
-    try { return localStorage.getItem(dismissKey) === '1' } catch { return false }
-  })
+  const [bannerDismissed, setBannerDismissed] = useState(() => db(dismissKey, false) === true)
   const showOutdated = !bannerDismissed && templatesAreOutdated(templates, c.tipoVenta)
   const applyTemplatesUpdate = () => {
     if (window.confirm(`¿Reemplazar tus mensajes actuales por los sugeridos para ${c.tipoVenta === 'minorista' ? 'venta minorista (cliente final)' : 'venta mayorista (empresas)'}?\n\nLos mensajes que hayas customizado se perderán. Los nuevos están adaptados al tono de tu modelo comercial.`)) {
@@ -447,11 +462,11 @@ export default function Mensajes() {
       const withIds = defaults.map((t, i) => ({ ...t, id: Date.now() + i }))
       set('waTemplates', withIds)
       toast('Mensajes actualizados al modelo comercial actual', 'ok')
-      try { localStorage.removeItem(dismissKey) } catch {}
+      dbDel(dismissKey)
     }
   }
   const dismissTemplatesBanner = () => {
-    try { localStorage.setItem(dismissKey, '1') } catch {}
+    dbW(dismissKey, true)
     setBannerDismissed(true)
   }
 
