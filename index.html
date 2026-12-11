@@ -81,6 +81,7 @@ if ((window.matchMedia && window.matchMedia('(display-mode: standalone)').matche
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"¿Cuánto sale el sistema de gestión ANMA? ¿Hay costos ocultos?","acceptedAnswer":{"@type":"Answer","text":"Probás 7 días gratis y sin tarjeta. Si seguís, hay un pago inicial de $120.000 que incluye el setup llave en mano (configuración y carga de tus datos) y tu primer mes. Desde el segundo mes, $30.000 ARS por mes, sin permanencia: cancelás cuando quieras."}},
+{"@type":"Question","name":"¿Tengo que usar toda la app? ¿Las mini apps se pagan aparte?","acceptedAnswer":{"@type":"Answer","text":"No y no. ANMA Hub es una central que viene siempre — pedidos, cobros, clientes y Dashboard — más tres mini apps que prendés solo si te sirven: Stock, Compras y Entregas. Cuando creás la cuenta elegís con cuál arrancar, y las otras las prendés desde Configuración el día que las necesites. Comparten tu cuenta y tus datos, no son instalaciones aparte, y no cambian el precio: es uno solo, con todo adentro. Si solo querés vender y cobrar, con la central sola alcanza."}},
 {"@type":"Question","name":"¿Migro mis datos desde Excel? ¿Puedo cargar productos con variantes?","acceptedAnswer":{"@type":"Answer","text":"No arrancás con la cuenta vacía. Nos pasás tu Excel como esté y te dejamos productos y clientes operativos en ANMA. Podés sumar variantes de talle, color o modelo con costo y precio distintos, y el stock real se descuenta solo con cada venta."}},
 {"@type":"Question","name":"¿Mis datos son míos? ¿Los puedo exportar cuando quiera?","acceptedAnswer":{"@type":"Answer","text":"Sí, siempre. Tu información se respalda todos los días encriptada, y podés exportar clientes, ventas, stock y catálogo a Excel o CSV desde cada pantalla. Si un día te vas, te llevás todo tu histórico."}},
 {"@type":"Question","name":"¿Cómo cobro con Mercado Pago desde ANMA?","acceptedAnswer":{"@type":"Answer","text":"Registrás cada cobro de Mercado Pago dentro del pedido y ANMA descuenta del saldo automáticamente. Como los pagos entre cuentas de Mercado Pago en Argentina son gratis (por CVU o alias), no pagás comisión por cobrar."}},
@@ -1049,6 +1050,34 @@ section.pq-sec{padding:34px 16px;background:#F5EFE4;border-top:1px solid #E9E1F5
 .pq-card{background:#fff;border:1px solid #E9E1F5;border-radius:16px;padding:24px 22px}
 .pq-card-t{color:#221433;margin:0 0 8px;line-height:1.2;font-size:17px}
 .pq-card-d{color:#6E6383;margin:0;line-height:1.65;font-size:13.5px}
+/* PARA QUIEN · central + 3 mini apps. El menu de al lado cambia de verdad al
+   tocar una tarjeta: con las tres prendidas no se nota nada, asi que la
+   diferencia se muestra en vez de afirmarse. Color por funcion: las cuatro
+   tarjetas usan el mismo violeta de marca y el estado lo dice el texto, no el
+   tinte (sobre el crema los tintes claros dan 1.06:1 y no delimitan). */
+.pq-layout{display:grid;grid-template-columns:1fr;gap:18px;max-width:960px;margin:0 auto}
+.pq-card-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:12px}
+.pq-ico{width:44px;height:44px;border-radius:13px;background:#652BDF;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;box-shadow:0 8px 20px -6px rgba(100,41,209,.5)}
+.pq-card-head-txt{min-width:0}
+.pq-badge,.pq-state{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:0 0 5px;padding:2px 7px;border-radius:5px;background:#F1EBFD;color:#4718AE}
+.pq-pick.is-off .pq-state{background:#EFEAF7;color:#574A6B}
+.pq-pick.is-off .pq-ico{background:#8E85A3;box-shadow:none}
+.pq-pantallas{color:#7A6F8C;font-size:12px;margin:10px 0 0;line-height:1.5}
+.pq-pick{display:block;width:100%;text-align:left;font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;border:1px solid #E9E1F5;transition:border-color .15s,box-shadow .15s}
+.pq-pick.is-on{border-color:#652BDF;box-shadow:0 0 0 1px #652BDF inset}
+.pq-pick:hover{border-color:#652BDF}
+.pq-pick:focus-visible{outline:3px solid #4718AE;outline-offset:2px}
+.pq-menu{background:#fff;border:1px solid #E9E1F5;border-radius:16px;padding:14px 14px 12px;align-self:start}
+.pq-menu-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 10px;border-bottom:1px solid #EFEAF7;margin-bottom:10px}
+.pq-menu-h-t{font-size:13.5px;font-weight:700;color:#221433}
+.pq-menu-h-c{font-size:11.5px;color:#6E6383;font-weight:600}
+.pq-menu-sec{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7A6F8C;padding:10px 4px 5px}
+.pq-menu-body > .pq-menu-sec:first-child{padding-top:0}
+.pq-menu-item{font-size:13px;color:#221433;padding:6px 8px;border-radius:7px;background:#F7F4FD;margin-bottom:3px}
+.pq-menu-grp[hidden]{display:none}
+.pq-menu-note{font-size:12.5px;color:#574A6B;line-height:1.6;margin:12px 4px 0;padding-top:10px;border-top:1px solid #EFEAF7}
+.pq-nota{max-width:720px;margin:20px auto 0;text-align:center;font-size:13.5px;line-height:1.7;color:#574A6B}
+.pq-nota b{color:#221433}
 .pricing-wrap{max-width:960px;margin:0 auto;padding:0 14px}
 .pricing-card-inner{flex-direction:column}
 .pricing-left-base{flex:1;min-width:240px;padding-right:0;padding-bottom:24px;border-right:none;border-bottom:1px solid #3F2A6B;display:flex;flex-direction:column;gap:10px}
@@ -1088,7 +1117,12 @@ section.contact-sec{padding:34px 16px;background:var(--violeta-900);text-align:c
   .pq-grid{gap:24px}
   .pq-card{padding:22px;border-radius:18px}
   .pq-card-t{font-size:20px;margin-bottom:0}
-  .pq-card-d{font-size:16px;line-height:1.75}
+  .pq-card-d{font-size:16px;line-height:1.75}
+  .pq-card-head{gap:16px;margin-bottom:14px}
+  .pq-ico{width:50px;height:50px;border-radius:14px}
+  .pq-pantallas{font-size:13px;margin-top:12px}
+  .pq-menu-item{font-size:13.5px}
+  .pq-nota{font-size:15px}
   section.contact-sec{padding:44px 16px}
   .contact-lead{font-size:17px;line-height:1.6;margin-bottom:26px}
   #contact h2 br{display:inline}
@@ -1099,7 +1133,8 @@ section.contact-sec{padding:34px 16px;background:var(--violeta-900);text-align:c
   .pq-grid{grid-template-columns:1fr 1fr}
 }
 @media(min-width:1024px){
-  .pasos-grid-base{grid-template-columns:repeat(3,1fr)}
+  .pasos-grid-base{grid-template-columns:repeat(3,1fr)}
+  .pq-layout{grid-template-columns:minmax(0,1fr) 272px;gap:24px;max-width:1100px;align-items:start}
 }
 </style>
 <!-- Microsoft Clarity -->
@@ -1596,97 +1631,155 @@ section.contact-sec{padding:34px 16px;background:var(--violeta-900);text-align:c
     <div style="text-align:center;max-width:680px;margin:0 auto 26px">
       <span class="eyebrow-dark">Para quién es</span>
       <h2 class="h2" style="text-align:center">
-        Cada rubro tiene su ritmo, <em>el tuyo también</em>
+        No a todos les hace falta <em>lo mismo</em>
       </h2>
-      <p class="text-lg text-balance text-center" style="color:#574A6B;margin:0 auto;max-width:580px;line-height:1.5">
-        Público, mayorista o los dos — variantes, listas de precios y cuentas corrientes en una pantalla
+      <p class="text-lg text-balance text-center" style="color:#574A6B;margin:0 auto;max-width:600px;line-height:1.5">
+        Una central que viene siempre y tres mini apps que prendés solo si te sirven — tocá las que necesitás y mirá cómo te queda el menú
       </p>
     </div>
 
-    <div class="pq-grid" id="para-quien-grid">
+    <div class="pq-layout">
 
-      <!-- Indumentaria -->
-      <div class="pq-card">
-        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
-          <div style="width:50px;height:50px;border-radius:14px;background:#652BDF;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;box-shadow:0 8px 20px -6px rgba(100,41,209,.55)">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 4 L20 6 L22 11 L18 13 L18 20 Q18 21 17 21 L7 21 Q6 21 6 20 L6 13 L2 11 L4 6 L8 4"/>
-              <path d="M8 4 Q12 7 16 4"/>
-            </svg>
+      <div class="pq-grid" id="para-quien-grid">
+
+        <!-- Central: no se apaga, por eso no es un botón -->
+        <div class="pq-card pq-card-central">
+          <div class="pq-card-head">
+            <div class="pq-ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2 L18 2 L18 22 L6 22 Z"/>
+                <path d="M9 7 L15 7"/>
+                <path d="M9 11 L15 11"/>
+                <path d="M9 15 L12 15"/>
+              </svg>
+            </div>
+            <div class="pq-card-head-txt">
+              <span class="pq-badge">Viene siempre</span>
+              <h3 class="pq-card-t">Vender, cobrar y tener la agenda de clientes</h3>
+            </div>
           </div>
-          <h3 class="text-xl font-bold pq-card-t">
-            Tiendas de indumentaria
-          </h3>
+          <p class="pq-card-d">
+            Pedidos y presupuestos en PDF, el seguimiento del cobro, los clientes, las plantillas de WhatsApp y el Dashboard con la plata del mes.
+          </p>
+          <p class="pq-pantallas">Dashboard · Nuevo pedido · Clientes · Mensajes WA</p>
         </div>
-        <p class="text-sm sm:text-base leading-relaxed pq-card-d">
-          Talles, colores y temporadas ordenados, sin cargar mil veces el mismo producto
-        </p>
+
+        <!-- Stock -->
+        <button type="button" class="pq-card pq-pick is-on" data-modulo="stock" aria-pressed="true" aria-controls="pq-menu">
+          <div class="pq-card-head">
+            <div class="pq-ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.5 L21 7 L21 17 L12 21.5 L3 17 L3 7 Z"/>
+                <path d="M3 7 L12 11.5 L21 7"/>
+                <path d="M12 11.5 L12 21.5"/>
+              </svg>
+            </div>
+            <div class="pq-card-head-txt">
+              <span class="pq-state">Prendida</span>
+              <h3 class="pq-card-t">Saber qué tengo</h3>
+            </div>
+          </div>
+          <p class="pq-card-d">
+            Productos con precios y stock, insumos, y las unidades que se descuentan solas con cada venta.
+          </p>
+          <p class="pq-pantallas">Productos · Insumos</p>
+        </button>
+
+        <!-- Compras -->
+        <button type="button" class="pq-card pq-pick is-on" data-modulo="compras" aria-pressed="true" aria-controls="pq-menu">
+          <div class="pq-card-head">
+            <div class="pq-ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2.5 4 L5 4 L7.5 14.5 L19 14.5 L21 7 L6 7"/>
+                <circle cx="9" cy="19" r="1.6"/>
+                <circle cx="17.5" cy="19" r="1.6"/>
+              </svg>
+            </div>
+            <div class="pq-card-head-txt">
+              <span class="pq-state">Prendida</span>
+              <h3 class="pq-card-t">Saber a cuánto compro y si gano</h3>
+            </div>
+          </div>
+          <p class="pq-card-d">
+            Proveedores, las compras cargadas por mes, y la ganancia real contra el gasto en el Dashboard.
+          </p>
+          <p class="pq-pantallas">Proveedores · Compras</p>
+        </button>
+
+        <!-- Entregas -->
+        <button type="button" class="pq-card pq-pick is-on" data-modulo="entregas" aria-pressed="true" aria-controls="pq-menu">
+          <div class="pq-card-head">
+            <div class="pq-ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 6 L14 6 L14 16 L2 16 Z"/>
+                <path d="M14 9.5 L18 9.5 L21 12.5 L21 16 L14 16"/>
+                <circle cx="6" cy="18.5" r="1.6"/>
+                <circle cx="17" cy="18.5" r="1.6"/>
+              </svg>
+            </div>
+            <div class="pq-card-head-txt">
+              <span class="pq-state">Prendida</span>
+              <h3 class="pq-card-t">Saber dónde está lo que vendiste</h3>
+            </div>
+          </div>
+          <p class="pq-card-d">
+            Envíos con zonas y tarifas, qué salió y qué está demorado. Si el cliente se lleva la bolsa, sobra.
+          </p>
+          <p class="pq-pantallas">Logística</p>
+        </button>
+
       </div>
 
-      <!-- Decoración -->
-      <div class="pq-card">
-        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
-          <div style="width:50px;height:50px;border-radius:14px;background:#652BDF;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;box-shadow:0 8px 20px -6px rgba(100,41,209,.5)">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 11 L4 16 L20 16 L20 11"/>
-              <path d="M4 11 Q4 8 6 8 L8 8 Q9 8 9 9 L9 13 L15 13 L15 9 Q15 8 16 8 L18 8 Q20 8 20 11"/>
-              <path d="M5 16 L5 19"/>
-              <path d="M19 16 L19 19"/>
-            </svg>
-          </div>
-          <h3 class="text-xl font-bold pq-card-t">
-            Decoración y hogar
-          </h3>
+      <!-- El menú de la app, que cambia de verdad al tocar las mini apps -->
+      <aside class="pq-menu" id="pq-menu">
+        <div class="pq-menu-h">
+          <span class="pq-menu-h-t">Tu menú</span>
+          <span class="pq-menu-h-c" id="pq-menu-count" aria-live="polite">12 pantallas</span>
         </div>
-        <p class="text-sm sm:text-base leading-relaxed pq-card-d">
-          Pedidos a encargo, con la seña cobrada y cada entrega al día
-        </p>
-      </div>
 
-      <!-- Tecnología -->
-      <div class="pq-card">
-        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
-          <div style="width:50px;height:50px;border-radius:14px;background:#652BDF;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;box-shadow:0 8px 20px -6px rgba(100,41,209,.5)">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="4" y="5" width="16" height="11" rx="1.5"/>
-              <path d="M2 19 L22 19"/>
-              <path d="M10 19 L14 19" stroke-opacity=".4"/>
-            </svg>
-          </div>
-          <h3 class="text-xl font-bold pq-card-t">
-            Tecnología y electrónica
-          </h3>
-        </div>
-        <p class="text-sm sm:text-base leading-relaxed pq-card-d">
-          Precios que cambian todo el tiempo, con público y mayorista sin enredos
-        </p>
-      </div>
+        <div class="pq-menu-body">
+          <div class="pq-menu-sec">Ventas</div>
+          <div class="pq-menu-item">Dashboard</div>
+          <div class="pq-menu-item">Nuevo pedido</div>
+          <div class="pq-menu-item">Clientes</div>
+          <div class="pq-menu-item">Mensajes WA</div>
 
-      <!-- Almacén / distribución -->
-      <div class="pq-card">
-        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
-          <div style="width:50px;height:50px;border-radius:14px;background:#652BDF;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;box-shadow:0 8px 20px -6px rgba(100,41,209,.5)">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 9 L4 4 L20 4 L21 9"/>
-              <path d="M3 9 Q3 11 5 11 Q7 11 7 9"/>
-              <path d="M7 9 Q7 11 9 11 Q11 11 11 9"/>
-              <path d="M11 9 Q11 11 13 11 Q15 11 15 9"/>
-              <path d="M15 9 Q15 11 17 11 Q19 11 19 9"/>
-              <path d="M19 9 Q19 11 21 11" stroke-opacity=".6"/>
-              <path d="M5 11 L5 20 L19 20 L19 11"/>
-              <path d="M10 20 L10 15 L14 15 L14 20"/>
-            </svg>
+          <div class="pq-menu-grp" data-grupo="stock">
+            <div class="pq-menu-sec">Stock</div>
+            <div class="pq-menu-item">Productos</div>
+            <div class="pq-menu-item">Insumos</div>
           </div>
-          <h3 class="text-xl font-bold pq-card-t">
-            Almacén y distribución
-          </h3>
+
+          <div class="pq-menu-grp" data-grupo="compras">
+            <div class="pq-menu-sec">Compras</div>
+            <div class="pq-menu-item">Proveedores</div>
+            <div class="pq-menu-item">Compras</div>
+          </div>
+
+          <div class="pq-menu-grp" data-grupo="entregas">
+            <div class="pq-menu-sec">Entregas</div>
+            <div class="pq-menu-item">Logística</div>
+          </div>
+
+          <div class="pq-menu-sec">Herramientas</div>
+          <div class="pq-menu-item">Configuración</div>
+          <div class="pq-menu-item">Importador</div>
+          <div class="pq-menu-item">Guía de uso</div>
         </div>
-        <p class="text-sm sm:text-base leading-relaxed pq-card-d">
-          Stock siempre controlado y las cuentas de tus mayoristas al día
+
+        <p class="pq-menu-note" id="pq-menu-note" hidden>
+          Con la central sola también se trabaja: a muchos comercios les alcanza.
         </p>
-      </div>
+      </aside>
 
     </div>
+
+    <p class="pq-nota">
+      Elegís con cuál arrancar cuando creás la cuenta, y las otras las prendés desde Configuración
+      el día que las necesites. Comparten tu cuenta y tus datos: <b>no son instalaciones aparte y no
+      cambian el precio</b> — es uno solo, con todo adentro.
+    </p>
+
   </div>
 </section>
 
@@ -1757,7 +1850,7 @@ section.contact-sec{padding:34px 16px;background:var(--violeta-900);text-align:c
           <!-- Resumen del plan (los montos viven en los 3 pasos de arriba) -->
           <div>
             <h3 style="color:#fff;font-family:'Figtree',sans-serif;font-size:24px;font-weight:700;letter-spacing:-.4px;margin:2px 0 8px;line-height:1.2">Un solo plan, todo incluido</h3>
-            <p style="color:#B59BF5;font-size:13px;margin:0;line-height:1.65">Todas las funciones de ANMA Hub, con setup llave en mano y soporte humano. Sin versiones pro escondidas ni módulos aparte</p>
+            <p style="color:#B59BF5;font-size:13px;margin:0;line-height:1.65">Todas las funciones de ANMA Hub, con setup llave en mano y soporte humano. Sin versiones pro escondidas: las tres mini apps vienen con el plan</p>
           </div>
 
           <!-- CTA principal — va a /activar (auto-redirige a /registro si no está logueado) -->
@@ -1871,6 +1964,10 @@ section.contact-sec{padding:34px 16px;background:var(--violeta-900);text-align:c
         <div class="faq-body">Probás <b>7 días gratis</b> y sin tarjeta. Si seguís, hay un <b>pago inicial de $120.000</b> que incluye el setup llave en mano (configuración y carga de tus datos) y tu primer mes. Desde el segundo mes, <b>$30.000 por mes</b>, sin permanencia: cancelás cuando quieras.</div>
       </details>
 
+      <details class="faq">
+        <summary>¿Tengo que usar toda la app? ¿Las mini apps se pagan aparte?</summary>
+        <div class="faq-body">No y no. ANMA Hub es <b>una central que viene siempre</b> — pedidos, cobros, clientes y Dashboard — más <b>tres mini apps</b> que prendés solo si te sirven: Stock, Compras y Entregas. Cuando creás la cuenta elegís con cuál arrancar, y las otras las prendés desde Configuración el día que las necesites. Comparten tu cuenta y tus datos, no son instalaciones aparte, y <b>no cambian el precio</b>: es uno solo, con todo adentro. Si solo querés vender y cobrar, con la central sola alcanza.</div>
+      </details>
       <details class="faq">
         <summary>¿Migro mis datos desde Excel? ¿Puedo cargar productos con variantes?</summary>
         <div class="faq-body">No arrancás con la cuenta vacía. Nos pasás tu Excel como esté y te dejamos productos y clientes operativos en ANMA. Podés sumar <b>variantes de talle, color o modelo</b> con costo y precio distintos, y el stock real se descuenta solo con cada venta.</div>
@@ -2247,6 +2344,62 @@ document.querySelectorAll('.demo-tab').forEach(function(tab){
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && lb.classList.contains('open')) close();
   });
+})();
+
+/* PARA QUIEN · prender y apagar las tres mini apps cambia el menu de al lado.
+   La central y Herramientas no se tocan: no se apagan en la app tampoco.
+   El reparto es el mismo de src/lib/modulos.js; si cambia alla, cambia aca. */
+(function(){
+  var grid = document.getElementById('para-quien-grid');
+  var menu = document.getElementById('pq-menu');
+  if (!grid || !menu) return;
+  var picks = grid.querySelectorAll('.pq-pick');
+  var count = document.getElementById('pq-menu-count');
+  var note  = document.getElementById('pq-menu-note');
+  if (!picks.length) return;
+
+  function render(){
+    var prendidas = 0;
+    picks.forEach(function(p){
+      var on  = p.classList.contains('is-on');
+      var grp = menu.querySelector('.pq-menu-grp[data-grupo="' + p.getAttribute('data-modulo') + '"]');
+      if (grp) grp.hidden = !on;
+      var chip = p.querySelector('.pq-state');
+      if (chip) chip.textContent = on ? 'Prendida' : 'Apagada';
+      p.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) prendidas++;
+    });
+    var visibles = 0;
+    menu.querySelectorAll('.pq-menu-item').forEach(function(it){
+      var g = it.closest('.pq-menu-grp');
+      if (!g || !g.hidden) visibles++;
+    });
+    if (count) count.textContent = visibles + (visibles === 1 ? ' pantalla' : ' pantallas');
+    if (note) note.hidden = prendidas !== 0;
+  }
+
+  /* En mobile el menu queda debajo de las cuatro tarjetas: si no se acerca, el
+     visitante toca y no ve pasar nada, que es justo lo que veniamos a evitar.
+     Solo se mueve si quedo fuera de pantalla, para no sacudir al que ya lo ve. */
+  function acercarMenu(){
+    if (!menu.getBoundingClientRect) return;
+    var r = menu.getBoundingClientRect();
+    var alto = window.innerHeight || document.documentElement.clientHeight;
+    if (r.top >= 0 && r.bottom <= alto) return;
+    try { menu.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    catch (e) { menu.scrollIntoView(); }
+  }
+
+  picks.forEach(function(p){
+    p.addEventListener('click', function(){
+      p.classList.toggle('is-on');
+      p.classList.toggle('is-off', !p.classList.contains('is-on'));
+      render();
+      acercarMenu();
+    });
+  });
+
+  render();
 })();
 </script>
 
