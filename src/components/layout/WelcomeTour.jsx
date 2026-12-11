@@ -1,11 +1,14 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { useAuth } from '../../context/AuthContext'
+import { useData } from '../../context/DataContext'
+import { rutaActiva, moduloActivo } from '../../lib/modulos'
 
 const STEPS = [
   {
     icon: 'fa-seedling', color: '#F2762E',
     title: 'Tu negocio, en orden',
-    body: 'ANMA es el lugar donde tu operativa descansa. Ventas, cobros, stock y clientes — todo junto, sin ruido. Tomalo con calma, cada cosa tiene su lugar.',
+    body: 'ANMA es el lugar donde tu operativa descansa. Ventas, cobros y clientes — todo junto, sin ruido. Tomalo con calma, cada cosa tiene su lugar.',
+    bodyConStock: 'ANMA es el lugar donde tu operativa descansa. Ventas, cobros, stock y clientes — todo junto, sin ruido. Tomalo con calma, cada cosa tiene su lugar.',
     cta: 'Vamos',
     highlight: null,
   },
@@ -34,9 +37,30 @@ const STEPS = [
 
 export default function WelcomeTour() {
   const { user, loading } = useAuth()
+  const { config }        = useData()
   const [step, setStep]   = useState(0)
   const [show, setShow]   = useState(false)
   const [exiting, setExiting] = useState(false)
+
+  /* El tour no puede prometer pantallas que el usuario no tiene: si apagó la
+     mini app Stock, el paso del catálogo sobra y el primero no debería nombrar
+     el stock. Los pasos de la central siempre quedan. */
+  const c = config()
+  const pasos = useMemo(() => {
+    const conStock = moduloActivo(c, 'stock')
+    return STEPS
+      .filter(p => !p.highlight || rutaActiva(c, p.highlight))
+      .map((p, i, arr) => ({
+        ...p,
+        body: (conStock && p.bodyConStock) ? p.bodyConStock : p.body,
+        // El último cierra el tour, sea cual sea: si se filtró un paso del
+        // medio, el CTA tenía que seguir siendo el de cerrar.
+        cta: i === arr.length - 1 ? 'Empezar' : p.cta,
+      }))
+  }, [c])
+
+  // Si la lista se acorta con el tour abierto, el índice no puede quedar afuera.
+  const pasoIdx = Math.min(step, pasos.length - 1)
 
   useEffect(() => {
     if (loading || !user) return
@@ -52,7 +76,7 @@ export default function WelcomeTour() {
   // Highlight the matching sidebar item for the current step
   useEffect(() => {
     if (!show) return
-    const path = STEPS[step].highlight
+    const path = pasos[pasoIdx]?.highlight
     // Remove previous highlights
     document.querySelectorAll('.sb-item.tour-highlight').forEach(el => {
       el.classList.remove('tour-highlight')
@@ -70,7 +94,7 @@ export default function WelcomeTour() {
         (path === '/' && label === 'Dashboard')
       if (match) {
         el.classList.add('tour-highlight')
-        el.style.setProperty('--tour-color', STEPS[step].color)
+        el.style.setProperty('--tour-color', pasos[pasoIdx].color)
         el.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
         break
       }
@@ -81,7 +105,7 @@ export default function WelcomeTour() {
         el.style.removeProperty('--tour-color')
       })
     }
-  }, [show, step])
+  }, [show, pasoIdx, pasos])
 
   const finish = () => {
     try { localStorage.setItem(`anma_welcome_tour_done_${user?.id}`, new Date().toISOString()) } catch {}
@@ -90,14 +114,14 @@ export default function WelcomeTour() {
   }
 
   const next = () => {
-    if (step < STEPS.length - 1) setStep(s => s + 1)
+    if (pasoIdx < pasos.length - 1) setStep(pasoIdx + 1)
     else finish()
   }
-  const prev = () => { if (step > 0) setStep(s => s - 1) }
+  const prev = () => { if (pasoIdx > 0) setStep(pasoIdx - 1) }
 
-  if (!show) return null
+  if (!show || pasos.length === 0) return null
 
-  const s = STEPS[step]
+  const s = pasos[pasoIdx]
 
   return (
     <>
@@ -142,7 +166,7 @@ export default function WelcomeTour() {
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 10.5, fontWeight: 800, color: s.color, letterSpacing: '.08em', textTransform: 'uppercase', marginBottom: 4 }}>
-              Paso {step + 1} de {STEPS.length}
+              Paso {pasoIdx + 1} de {pasos.length}
             </div>
             <h3 style={{ fontSize: 17, fontWeight: 800, color: 'var(--txt, #111)', margin: 0, letterSpacing: '-.3px', lineHeight: 1.3 }}>
               {s.title}
@@ -164,17 +188,17 @@ export default function WelcomeTour() {
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'center', gap: 6, padding: '14px 24px 6px' }}>
-          {STEPS.map((_, i) => (
+          {pasos.map((_, i) => (
             <span key={i} style={{
-              width: i === step ? 22 : 6, height: 6, borderRadius: 99,
-              background: i === step ? s.color : 'var(--border, #ECE3D6)',
+              width: i === pasoIdx ? 22 : 6, height: 6, borderRadius: 99,
+              background: i === pasoIdx ? s.color : 'var(--border, #ECE3D6)',
               transition: 'width .25s, background .25s',
             }} />
           ))}
         </div>
 
         <div style={{ padding: '10px 18px 18px', display: 'flex', gap: 8, alignItems: 'center' }}>
-          {step > 0 ? (
+          {pasoIdx > 0 ? (
             <button onClick={prev} style={{
               padding: '10px 16px', borderRadius: 10,
               background: 'transparent', border: '1.5px solid var(--border, #ECE3D6)',
@@ -206,8 +230,8 @@ export default function WelcomeTour() {
             }}
           >
             {s.cta}
-            {step < STEPS.length - 1 && <i className="fa fa-arrow-right" style={{ fontSize: 11 }} />}
-            {step === STEPS.length - 1 && <i className="fa fa-rocket" style={{ fontSize: 12 }} />}
+            {pasoIdx < pasos.length - 1 && <i className="fa fa-arrow-right" style={{ fontSize: 11 }} />}
+            {pasoIdx === pasos.length - 1 && <i className="fa fa-rocket" style={{ fontSize: 12 }} />}
           </button>
         </div>
       </div>

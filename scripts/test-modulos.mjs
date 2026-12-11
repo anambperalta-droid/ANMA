@@ -94,6 +94,33 @@ eq('gate: default prendido', moduloActivo({}, 'stock'), true)
 eq('gate: apagado explicito', moduloActivo({ modulos: ['compras'] }, 'stock'), false)
 eq('gate: la central nunca se apaga', moduloActivo({ modulos: [] }, moduloDeRuta('/pedido')), true)
 
+/* ── Ids usados en el codigo ──
+   Este assert nace de un bug real: al pasar de cinco modulos a tres, Config.jsx
+   quedo con `activos.has('entregas')`, un id que ya no existia. No rompia el
+   build ni tiraba error: la lista de modalidades de entrega simplemente no se
+   dibujaba nunca. Un id mal escrito es siempre `false`, asi que falla callado.
+   Por eso se chequea contra el fuente. */
+const SRC = new URL('../src/', import.meta.url)
+const idsValidos = new Set([...MODULO_IDS, 'central'])
+const usos = []
+const recorrer = async (dir) => {
+  const { readdir, readFile } = await import('node:fs/promises')
+  for (const ent of await readdir(dir, { withFileTypes: true })) {
+    const hijo = new URL(ent.name + (ent.isDirectory() ? '/' : ''), dir)
+    if (ent.isDirectory()) { await recorrer(hijo); continue }
+    if (!/\.jsx?$/.test(ent.name)) continue
+    if (hijo.pathname.endsWith('/lib/modulos.js')) continue
+    const txt = await readFile(hijo, 'utf8')
+    const re = /(?:activos\.has|moduloActivo\s*\([^,]+,|hasModulo)\s*\(?\s*'([a-z-]+)'/g
+    let m
+    while ((m = re.exec(txt))) usos.push({ archivo: ent.name, id: m[1] })
+  }
+}
+await recorrer(SRC)
+eq('todos los ids usados en el codigo existen',
+  usos.filter(u => !idsValidos.has(u.id)).map(u => `${u.archivo}: '${u.id}'`), [])
+eq('el chequeo encontro usos reales', usos.length > 0, true)
+
 const fallas = res.filter(r => !r.ok)
 for (const r of fallas) {
   console.error(`FALLA  ${r.nombre}\n   esperaba: ${JSON.stringify(r.want)}\n   dio:      ${JSON.stringify(r.got)}`)

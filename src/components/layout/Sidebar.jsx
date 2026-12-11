@@ -21,8 +21,9 @@ function readTheme() {
 
 // `perm` define quién ve cada entrada (owner ve todo, operator solo los que coincidan).
 // `ownerOnly: true` = oculto para operator siempre.
-// Qué mini app cubre cada entrada no se declara acá: sale de la ruta vía
-// moduloDeRuta(), así la lista de rutas vive en un solo lugar (lib/modulos.js).
+// `modulo` en el grupo dice de qué mini app es. El filtro real igual se hace
+// por entrada con moduloDeRuta(), así la lista de rutas vive en un solo lugar
+// (lib/modulos.js) y un grupo mal etiquetado no deja una pantalla colada.
 const NAV_GROUPS = [
   {
     id: 'ventas', label: 'Ventas', collapsible: false,
@@ -32,17 +33,27 @@ const NAV_GROUPS = [
       { path: '/clientes', icon: 'fa-users', label: 'Clientes', chipKey: 'clients', perm: 'cliente.view' },
     ],
   },
+  /* Un grupo por mini app, con el mismo nombre. Antes "Inventario" mezclaba
+     Stock y Compras, así que prender Compras hacía aparecer dos pantallas
+     adentro de un grupo que el usuario no había pedido: el nombre de la mini
+     app que prendió no estaba en ningún lado. Ahora la barra lateral muestra
+     cuáles tiene prendidas sin que haya que ir a Configuración. */
   {
-    id: 'inventario', label: 'Inventario', collapsible: true, defaultOpen: true,
+    id: 'stock', label: 'Stock', modulo: 'stock', collapsible: true, defaultOpen: true,
     items: [
       { path: '/catalogo', icon: 'fa-cube', label: 'Productos', chipKey: 'products', perm: 'catalogo.view' },
       { path: '/insumos', icon: 'fa-boxes-stacked', label: 'Insumos', chipKey: 'insumos', perm: 'insumo.view' },
+    ],
+  },
+  {
+    id: 'compras', label: 'Compras', modulo: 'compras', collapsible: true, defaultOpen: true,
+    items: [
       { path: '/proveedores', icon: 'fa-industry', label: 'Proveedores', chipKey: 'suppliers', perm: 'proveedor.view' },
       { path: '/compras', icon: 'fa-cart-shopping', label: 'Compras', chipKey: 'compras', perm: 'proveedor.view' },
     ],
   },
   {
-    id: 'operaciones', label: 'Operaciones', collapsible: true, defaultOpen: false,
+    id: 'seguimiento', label: 'Seguimiento', modulo: 'seguimiento', collapsible: true, defaultOpen: false,
     items: [
       { path: '/logistica', icon: 'fa-truck-fast', label: 'Logística', perm: 'logistica.view' },
       { path: '/mensajes', icon: 'fa-brands fa-whatsapp', label: 'Mensajes WA', perm: 'mensajes.view' },
@@ -148,6 +159,8 @@ export default function Sidebar({ open, onClose, collapsed }) {
       <nav className="sb-nav">
         {NAV_GROUPS.map(group => {
           if (group.ownerOnly && role === 'operator') return null
+          // Mini app apagada: no se dibuja el grupo ni su título.
+          if (group.modulo && !activos.has(group.modulo)) return null
           const isOpen = !group.collapsible || sections[group.id]
           const visibleItems = group.items.filter(item => {
             if (role === 'operator' && item.ownerOnly) return null

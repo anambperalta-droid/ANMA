@@ -372,3 +372,73 @@ Un script de edición dejó un acento **descompuesto** en `Config.jsx` (una `a`
 más una tilde combinante U+0301 en lugar de `á`). Se ve igual en pantalla pero
 no matchea en una búsqueda de texto. Si una edición por script falla sin
 motivo aparente, normalizar a NFC antes de buscar.
+
+---
+
+## 10. Lo que faltaba para que el reparto se note
+
+Repartir las rutas no alcanzaba: quedaban tres lugares donde la app seguía
+hablando como si tuviera las trece pantallas.
+
+### 10.1 La barra lateral ahora muestra las mini apps
+
+Antes los grupos eran **Ventas · Inventario · Operaciones · Herramientas**, y
+"Inventario" mezclaba Stock (Productos, Insumos) con Compras (Proveedores,
+Compras). O sea: prendías **Compras** y aparecían dos pantallas adentro de un
+grupo llamado **Inventario**. El nombre de lo que acababas de prender no estaba
+en ninguna parte.
+
+Ahora hay **un grupo por mini app, con el mismo nombre**:
+
+| Grupo | Qué es | Abierto por defecto |
+|---|---|---|
+| Ventas | central | sí (no se pliega) |
+| **Stock** | mini app | sí |
+| **Compras** | mini app | sí |
+| **Seguimiento** | mini app (era "Operaciones") | no |
+| Herramientas | central | no |
+
+El grupo entero no se dibuja si su mini app está apagada — ni las entradas ni el
+título. Así la barra lateral **es** la lista de lo que tenés prendido, sin ir a
+Configuración a mirar.
+
+Detalle menor: el plegado se guarda en `localStorage` por id de grupo, y los ids
+cambiaron (`inventario`, `operaciones` ya no existen). Las claves viejas quedan
+huérfanas y se ignoran; cada grupo nuevo arranca con su `defaultOpen`. No hay
+que migrar nada.
+
+### 10.2 El tour de bienvenida no promete lo que no hay
+
+Tenía cuatro pasos fijos, y el tercero era *"Tu catálogo, siempre al día"*
+apuntando a Productos. Con Stock apagado ese paso le mostraba a alguien una
+pantalla que no tiene, y el resaltado no encontraba el botón en la barra: se
+quedaba señalando la nada.
+
+Ahora los pasos se filtran por mini app activa. Además el primero decía
+*"Ventas, cobros, stock y clientes"*: con Stock apagado dice **"Ventas, cobros y
+clientes"**. El CTA de cierre se recalcula, así que el último paso siempre dice
+"Empezar" aunque se haya filtrado uno del medio, y los puntitos del progreso
+cuentan los pasos reales.
+
+Verificado: sin `cfg` da 4 pasos, con Stock apagado da 3.
+
+### 10.3 La Guía de uso queda completa, a propósito
+
+`Guia.jsx` es un iframe de `public/recursos/guia.html`, el mismo archivo que ve
+el público sin loguearse. **No se filtra**: es documentación del producto, no
+una pantalla de la app. Leer sobre Logística sin tenerla prendida no es una
+promesa rota — es enterarse de que existe, que es justo lo que queremos cuando
+el comercio crezca. Lo que se bloquea son pantallas, no lo que se puede leer.
+
+### 10.4 El bug que dejó el refactor, y el assert que lo cuida
+
+Al pasar de cinco módulos a tres, `Config.jsx` quedó con
+`activos.has('entregas')` — un id que había dejado de existir. No rompía el
+build ni tiraba error: **la lista de "Modalidades de entrega" simplemente no se
+dibujaba nunca**, porque un id mal escrito da siempre `false`. Falla callado,
+que es la peor forma de fallar.
+
+Corregido a `'seguimiento'`, y agregado un assert que **lee el fuente** y
+verifica que todo id literal usado en `activos.has(...)` o `moduloActivo(...)`
+exista de verdad. Son 49 asserts ahora. Si mañana se renombra una mini app, el
+test canta dónde quedó el nombre viejo.
