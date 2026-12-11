@@ -392,7 +392,7 @@ export function DataProvider({ children }) {
      Lee todos los stores una vez, aplica todos los cambios en memoria, escribe todo
      junto. Minimiza el riesgo de estado parcial si el proceso se interrumpe. */
   const deductStockForOrder = useCallback((items, dispatchInsumos = [], budgetRef = '') => {
-    /* Compuerta del módulo Stock. El acoplamiento Ventas <-> Stock vive en el
+    /* Compuerta de la mini app Stock. El acoplamiento Ventas <-> Stock vive en el
        Dashboard: cambiar el estado de un pedido o registrar un pago llama acá.
        Si el usuario apagó Stock, no ve Productos ni Insumos, y mover en silencio
        un stock invisible dejaría números que no puede revisar ni corregir.

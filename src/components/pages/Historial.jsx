@@ -1133,7 +1133,7 @@ export default function Historial() {
       return !yaEnVencidos.has(b.id)
     })
 
-    /* Con la sección Stock apagada el usuario no ve Productos ni Insumos: una
+    /* Con la mini app Stock apagada el usuario no ve Productos ni Insumos: una
        señal de stock crítico apuntaría a una pantalla que no está, y sumaría al
        contador de "Hoy importa" un item que no se puede abrir. */
     let stockCriticoCount = 0

@@ -1,88 +1,111 @@
 /**
- * modulos.js — Los módulos de ANMA Hub, repartidos por necesidad del usuario
+ * modulos.js — ANMA Hub desglosado en una central y tres mini apps
  *
- * Eje NECESIDAD (qué usás), que no es el eje PRECIO (cuánto pagás). Un comercio
- * que solo quiere controlar stock no tiene por qué ver Logística y Mensajes WA
- * el primer día. Apagar un módulo esconde la puerta, nunca borra el cuarto: los
- * datos quedan intactos y al reencenderlo está todo.
+ * Acá se juntan los dos ejes que venían separados:
+ *
+ *   - Eje NECESIDAD (qué usás): la central viene siempre, las tres mini apps se
+ *     prenden y apagan. Un comercio que solo quiere controlar stock no ve
+ *     Compras ni Logística el primer día.
+ *   - Eje PRECIO (cuánto pagás): hoy hay un solo precio, así que ninguna mini
+ *     app se cobra aparte. El campo `tier` queda escrito para cuando exista, y
+ *     el reparto no se rehace: es el mismo corte que proponía el árbol de tiers
+ *     de octubre, dicho en términos de necesidad en lugar de plata.
+ *
+ * El reparto cubre las 15 rutas de la app. Ninguna sección queda afuera:
+ * lo que no es mini app es central, y la central no se apaga.
  *
  * Reglas que este archivo sostiene:
  *   - Compatibilidad: si `cfg.modulos` no existe (todos los workspaces de hoy),
- *     TODOS los módulos están activos. Nadie pierde pantallas por deployar esto.
- *   - La base no se apaga nunca y no figura como módulo.
- *   - Un módulo apagado no es un candado: no hay nada que comprar. Es una puerta.
+ *     las tres mini apps están activas. Nadie pierde pantallas por deployar.
+ *   - Una mini app apagada no lleva candado: no hay nada que comprar. Lleva
+ *     puerta, y los datos que hubiera quedan intactos.
  *
  * Fuente de verdad usada por:
  *   - Sidebar.jsx      (qué entradas se dibujan)
- *   - AppShell.jsx     (la puerta de activar en vez de NoAccess)
+ *   - AppShell.jsx     (la puerta de activar, y la hoja "Más opciones")
+ *   - BottomNav.jsx    (las pestañas de mobile)
+ *   - CommandPalette   (qué se ofrece al buscar)
  *   - Config.jsx       (panel para prender y apagar)
- *   - DataContext.jsx  (compuerta del stock)
+ *   - Onboarding.jsx   (con cuál arranca)
+ *   - Importador.jsx   (qué entidades se pueden importar)
+ *   - DataContext.jsx  (la compuerta del stock)
  */
 
-/** Los cinco módulos, en el orden en que se ofrecen. */
+/**
+ * La central. No es un módulo: no tiene toggle y no se apaga.
+ *
+ * Es lo que en el árbol de tiers de octubre era el nivel de arranque, "salgo
+ * del cuaderno": vender, cobrar y tener la agenda de clientes. Sin esto ANMA no
+ * es nada, y cargar un pedido es cómo se prueba en la primera sesión.
+ */
+export const CENTRAL = {
+  id: 'central',
+  label: 'Central',
+  fa: 'fa-file-invoice-dollar',
+  tone: 'var(--feria-naranja)',
+  pregunta: 'Vender, cobrar y tener la agenda de clientes',
+  desc: 'Pedidos y presupuestos en PDF, el seguimiento del cobro, los clientes y el Dashboard con la plata del mes.',
+  pantallas: ['Dashboard', 'Nuevo pedido', 'Clientes', 'Importador', 'Configuración', 'Guía de uso'],
+  rutas: [
+    '/', '/pedido', '/presupuesto', '/clientes',
+    '/importador', '/config', '/guia', '/mi-cuenta',
+  ],
+}
+
+/**
+ * Las tres mini apps, en el orden en que se ofrecen.
+ *
+ * `tier` no se usa todavía: es el campo dormido del eje precio. Si algún día
+ * hay niveles, se lee de acá y el reparto de pantallas no cambia.
+ */
 export const MODULOS = [
-  {
-    id: 'ventas',
-    label: 'Ventas',
-    fa: 'fa-file-invoice-dollar',
-    tone: 'var(--feria-naranja)',
-    // La frase del usuario, no el nombre de la feature.
-    pregunta: 'Armar pedidos y cobrar',
-    desc: 'Pedidos, presupuestos en PDF y el seguimiento del cobro.',
-    pantallas: ['Nuevo pedido'],
-    rutas: ['/pedido', '/presupuesto'],
-  },
   {
     id: 'stock',
     label: 'Stock',
     fa: 'fa-cube',
     tone: 'var(--feria-verde)',
     pregunta: 'Saber qué tengo',
-    desc: 'Productos con precios y stock, insumos, y el descuento automático al vender.',
+    desc: 'Productos con precios y stock, insumos, y el descuento automático de unidades al vender.',
     pantallas: ['Productos', 'Insumos'],
     rutas: ['/catalogo', '/insumos'],
+    tier: 'inter',
   },
   {
     id: 'compras',
     label: 'Compras',
     fa: 'fa-cart-shopping',
     tone: 'var(--feria-azul)',
-    pregunta: 'Saber a quién le compro y a cuánto',
-    desc: 'Proveedores, compras cargadas y la ganancia real contra el gasto.',
+    pregunta: 'Saber a cuánto compro y si gano',
+    desc: 'Proveedores, compras cargadas por mes, y la ganancia real contra el gasto en el Dashboard.',
     pantallas: ['Proveedores', 'Compras'],
     rutas: ['/proveedores', '/compras'],
-  },
-  {
-    id: 'entregas',
-    label: 'Entregas',
-    fa: 'fa-truck-fast',
-    tone: 'var(--feria-magenta)',
-    pregunta: 'Saber qué despaché',
-    desc: 'Envíos, zonas con tarifas y los que están demorados.',
-    pantallas: ['Logística'],
-    rutas: ['/logistica'],
+    tier: 'inter',
   },
   {
     id: 'seguimiento',
     label: 'Seguimiento',
-    fa: 'fa-comment-dots',
-    tone: 'var(--feria-ink, #2A2118)',
-    pregunta: 'No perder el contacto',
-    desc: 'Plantillas de WhatsApp y envío por tanda. Los botones de WhatsApp en cada pedido andan igual sin esto.',
-    pantallas: ['Mensajes WA'],
-    rutas: ['/mensajes'],
+    fa: 'fa-truck-fast',
+    tone: 'var(--feria-magenta)',
+    pregunta: 'Seguir el pedido después de venderlo',
+    desc: 'Envíos con zonas y tarifas, los que están demorados, y las plantillas de WhatsApp para avisar y cobrar.',
+    pantallas: ['Logística', 'Mensajes WA'],
+    rutas: ['/logistica', '/mensajes'],
+    tier: 'premium',
   },
 ]
 
 export const MODULO_IDS = MODULOS.map(m => m.id)
 
-/** Mapa id → módulo, para no recorrer el array en cada render. */
+/** La central más las tres mini apps, para las vistas que muestran el reparto. */
+export const TODO = [CENTRAL, ...MODULOS]
+
+/** Mapa id → mini app, para no recorrer el array en cada render. */
 const BY_ID = new Map(MODULOS.map(m => [m.id, m]))
 export const getModulo = (id) => BY_ID.get(id) || null
 
 /**
- * A qué módulo pertenece una ruta. `null` = base (siempre accesible).
- * Compara por prefijo para que /pedido/42 caiga en el mismo módulo que /pedido.
+ * A qué mini app pertenece una ruta. `null` = central (siempre accesible).
+ * Compara por prefijo para que /pedido/42 caiga donde /pedido.
  */
 export function moduloDeRuta(path) {
   if (!path) return null
@@ -96,18 +119,19 @@ export function moduloDeRuta(path) {
 }
 
 /**
- * Los módulos activos de un workspace.
- * Si `cfg.modulos` no es un array, están todos: es el caso de todos los
+ * Las mini apps activas de un workspace.
+ * Si `cfg.modulos` no es un array están las tres: es el caso de todos los
  * workspaces creados antes de que esto existiera, y no se les saca nada.
+ * Los ids que ya no existan se filtran, así un reparto viejo guardado
+ * (por ejemplo con 'ventas', que ahora es central) no deja basura.
  */
 export function modulosActivos(cfg) {
   const guardados = cfg?.modulos
   if (!Array.isArray(guardados)) return new Set(MODULO_IDS)
-  // Filtra ids que ya no existan (un módulo renombrado no deja basura).
   return new Set(guardados.filter(id => BY_ID.has(id)))
 }
 
-/** ¿Está activo este módulo? La base (id vacío o desconocido) siempre sí. */
+/** ¿Está activa esta mini app? La central (id vacío o desconocido) siempre sí. */
 export function moduloActivo(cfg, id) {
   if (!id) return true
   if (!BY_ID.has(id)) return true
@@ -120,67 +144,68 @@ export function rutaActiva(cfg, path) {
 }
 
 /**
- * Orden sugerido para la pregunta del onboarding.
+ * Orden en que se ofrecen las tres mini apps.
  *
  * El rubro y el tipo de venta NO deciden: un mayorista de indumentaria despacha
  * y un almacén minorista no. Lo único que hacen es poner primero lo que más
- * probablemente necesite, y marcar uno como sugerido. El usuario elige.
+ * probablemente necesite. Se mueve en dos casos y nada más, porque es lo que el
+ * dato aguanta sostener:
+ *   - almacén: su pregunta de todos los días es a cuánto compró, no cuánto
+ *     tiene. Es el único rubro donde Compras le gana a Stock.
+ *   - mayorista o ambos canales: vender a otros comercios casi siempre
+ *     significa despachar, así que Seguimiento sube.
  */
 export function ordenSugerido(rubro, tipoVenta) {
-  const peso = { ventas: 100, stock: 90, compras: 50, entregas: 20, seguimiento: 10 }
-  // Un almacén vive de reponer: la pregunta de todos los días es a cuánto
-  // compró, no cuánto tiene. Es el único rubro donde Compras le gana a Stock.
+  const peso = { stock: 90, compras: 50, seguimiento: 20 }
   if (rubro === 'almacen') peso.compras = 95
   else if (rubro === 'tecnologia') peso.compras = 80
-  // Vender a otros comercios casi siempre significa despachar.
-  if (tipoVenta === 'mayorista' || tipoVenta === 'ambos') peso.entregas = 85
+  if (tipoVenta === 'mayorista' || tipoVenta === 'ambos') peso.seguimiento = 85
   return [...MODULOS].sort((a, b) => peso[b.id] - peso[a.id])
 }
 
-/** El módulo que se marca por default en la pregunta del onboarding. */
-export function moduloSugerido(rubro, tipoVenta) {
-  return ordenSugerido(rubro, tipoVenta)[0]?.id || 'ventas'
-}
-
 /**
- * La pregunta del onboarding: con qué arranca, además de pedidos y cobros.
+ * La pregunta del onboarding: con cuál arranca, además de la central.
  *
- * Ventas queda afuera de la elección a propósito. En los doce casos de rubro por
- * tipo de venta daba encendido, y cargar un pedido es cómo ANMA se prueba en la
- * primera sesión: ofrecerlo como opción es ofrecer apagar la columna. Se puede
- * apagar igual más tarde desde Configuración, que es donde esa decisión se toma
- * a conciencia y no de apuro.
- *
- * Es ELECCIÓN ÚNICA. Cinco casillas para tildar reproducen el problema que
+ * Es ELECCIÓN ÚNICA. Tres casillas para tildar reproducen el problema que
  * venimos a resolver: la primera pantalla vuelve a pedir que entiendas todo
- * junto. Una sola decisión de tres segundos, y el resto son puertas.
+ * junto. Una decisión de tres segundos, y las otras dos quedan como puertas.
  */
-export function opcionesFoco(rubro, tipoVenta) {
-  return ordenSugerido(rubro, tipoVenta).filter(m => m.id !== 'ventas')
-}
+export const opcionesFoco = ordenSugerido
 
-/** Cuál viene marcado. `null` si todavía no eligió rubro. */
+/** Cuál viene marcada. `null` si todavía no eligió rubro. */
 export function focoSugerido(rubro, tipoVenta) {
   if (!rubro) return null
-  return opcionesFoco(rubro, tipoVenta)[0]?.id || 'stock'
+  return ordenSugerido(rubro, tipoVenta)[0]?.id || 'stock'
 }
 
 /** Lo que se guarda en `cfg.modulos` a partir del foco elegido. */
 export function modulosDesdeFoco(foco) {
-  // 'solo-ventas' es una opción explícita: arranca con lo mínimo.
-  if (!foco || foco === 'solo-ventas') return normalizarModulos(['ventas'])
-  return normalizarModulos(['ventas', foco])
+  // 'solo-central' es una opción explícita: arranca con lo mínimo.
+  if (!foco || foco === 'solo-central') return []
+  return normalizarModulos([foco])
 }
 
 /**
  * Normaliza lo que se va a guardar en `cfg.modulos`.
  * Siempre devuelve un array (nunca undefined), así queda explícito que el
- * usuario ya eligió y no se cae al default de "todos activos".
+ * usuario ya eligió y no se cae al default de "las tres activas". Un array
+ * vacío es un estado válido: solo la central.
  */
 export function normalizarModulos(ids) {
   const limpios = (Array.isArray(ids) ? ids : []).filter(id => BY_ID.has(id))
-  // Sin ningún módulo la app es solo el Dashboard y Clientes: es un estado
-  // válido (alguien que solo quiere su agenda de clientes), pero el orden se
-  // mantiene canónico para que la sidebar no baile.
+  // Orden canónico, para que la sidebar no baile según cómo se guardó.
   return MODULO_IDS.filter(id => limpios.includes(id))
+}
+
+/**
+ * Chequeo de cobertura: toda ruta de la app cae en la central o en una mini
+ * app, y ninguna cae en las dos. Lo usa el assert de la suite; si alguien
+ * agrega una pantalla y se olvida de repartirla, esto lo canta.
+ */
+export function rutasSinRepartir(rutasDeLaApp) {
+  return (rutasDeLaApp || []).filter(p => {
+    const enModulo = moduloDeRuta(p) !== null
+    const enCentral = CENTRAL.rutas.some(r => p === r || p.startsWith(r + '/'))
+    return !enModulo && !enCentral
+  })
 }

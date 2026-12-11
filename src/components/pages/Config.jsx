@@ -510,7 +510,7 @@ export default function Config() {
     })
   }
 
-  // Secciones activas: sin `cfg.modulos` están todas (workspaces previos).
+  // Mini apps activas: sin `cfg.modulos` están las tres (workspaces previos).
   const activos = modulosActivos(c)
   const userName = (c.email || '').split('@')[0] || 'Administrador'
 
@@ -529,7 +529,7 @@ export default function Config() {
     { id: 'identidad',     icon: 'fa-building',        label: 'Identidad y contacto', short: 'Marca' },
     { id: 'comercial',     icon: 'fa-dollar-sign',     label: 'Comercial',            short: 'Ventas' },
     { id: 'listas',        icon: 'fa-list',            label: 'Listas',               short: 'Listas' },
-    { id: 'secciones',     icon: 'fa-table-cells-large', label: 'Secciones',          short: 'Secciones' },
+    { id: 'secciones',     icon: 'fa-table-cells-large', label: 'Mini apps',          short: 'Mini apps' },
     /* Era 'Módulos'. Se renombró a 'Opciones' porque son feature flags, no
        secciones de la app: con el nombre viejo había dos cosas distintas
        llamándose igual en la misma pantalla. */
@@ -854,7 +854,7 @@ export default function Config() {
           <p>Cargá las <b>categorías y modalidades que usás</b>. Después las elegís con un clic — menos escribir, más vender.</p>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 16 }}>
-          {/* Las listas de una sección apagada no se editan acá: serían opciones
+          {/* Las listas de una mini app apagada no se editan acá: serían opciones
               para pantallas que el usuario no tiene. */}
           {activos.has('stock') && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -915,7 +915,7 @@ export default function Config() {
       {tab === 'secciones' && (<>
         <div className="cfg-coach" style={{ maxWidth: 900 }}>
           <i className="fa fa-lightbulb" />
-          <p>Dejá prendido <b>solo lo que usás</b>. Lo que apagues sale de la barra lateral; los datos que ya cargaste no se tocan y al volver a prenderlo está todo donde estaba.</p>
+          <p>Tres mini apps sobre una misma central: <b>dejá prendida solo la que usás</b>. Comparten tu cuenta y tus datos — no son instalaciones aparte. Lo que apagues sale de la barra lateral, y al volver a prenderlo está todo donde estaba.</p>
         </div>
         <div style={{ maxWidth: 900 }}>
           <div className="feat-grid">
@@ -976,9 +976,9 @@ export default function Config() {
             </div>
           )}
           {activos.size === 0 && (
-            <div style={{ marginTop: 14, padding: '12px 16px', background: 'var(--red-lt)', border: '1px solid rgba(220,38,38,.3)', borderRadius: 12, fontSize: 12.5, color: 'var(--txt2)', display: 'flex', gap: 10, lineHeight: 1.55 }}>
-              <i className="fa fa-triangle-exclamation" style={{ color: 'var(--red)', fontSize: 15, flexShrink: 0, marginTop: 2 }} />
-              <span>Sin ninguna sección prendida te queda el Dashboard y Clientes. Es válido si usás ANMA solo como agenda, pero no vas a poder cargar pedidos.</span>
+            <div style={{ marginTop: 14, padding: '12px 16px', background: 'var(--surface2)', border: '1px solid var(--border2)', borderRadius: 12, fontSize: 12.5, color: 'var(--txt2)', display: 'flex', gap: 10, lineHeight: 1.55 }}>
+              <i className="fa fa-circle-info" style={{ color: 'var(--txt3)', fontSize: 15, flexShrink: 0, marginTop: 2 }} />
+              <span>Con las tres apagadas te queda la central: pedidos, cobros, clientes y el Dashboard. Es un estado válido — muchos comercios no necesitan más que eso.</span>
             </div>
           )}
         </div>

@@ -21,7 +21,7 @@ function readTheme() {
 
 // `perm` define quién ve cada entrada (owner ve todo, operator solo los que coincidan).
 // `ownerOnly: true` = oculto para operator siempre.
-// Qué módulo cubre cada entrada no se declara acá: sale de la ruta vía
+// Qué mini app cubre cada entrada no se declara acá: sale de la ruta vía
 // moduloDeRuta(), así la lista de rutas vive en un solo lugar (lib/modulos.js).
 const NAV_GROUPS = [
   {
@@ -103,7 +103,7 @@ export default function Sidebar({ open, onClose, collapsed }) {
     onClose()
   }
   const c = config()
-  // Módulos activos: sin `cfg.modulos` están todos (workspaces previos).
+  // Mini apps activas: sin `cfg.modulos` están las tres (workspaces previos).
   const activos = modulosActivos(c)
   const name = c.businessName || 'ANMA'
   const sub = c.subtitle || 'Tu negocio en un solo lugar'
@@ -152,7 +152,7 @@ export default function Sidebar({ open, onClose, collapsed }) {
           const visibleItems = group.items.filter(item => {
             if (role === 'operator' && item.ownerOnly) return null
             if (role === 'operator' && item.perm && !can(item.perm)) return null
-            // Módulo apagado = la entrada no se dibuja. La ruta sigue viva: un
+            // Mini app apagada = la entrada no se dibuja. La ruta sigue viva: un
             // link externo cae en la puerta de activar, no en un error.
             const mod = moduloDeRuta(item.path)
             if (mod && !activos.has(mod)) return null
@@ -191,9 +191,9 @@ export default function Sidebar({ open, onClose, collapsed }) {
                   {/* Sin esta entrada, lo apagado solo se reencuentra entrando a
                       Configuración a buscar algo que no se sabe que existe. */}
                   {activos.size < MODULO_IDS.length && (
-                    <button type="button" className="sb-item" data-tip="Agregar secciones"
+                    <button type="button" className="sb-item" data-tip="Agregar mini app"
                       onClick={() => goTo('/config?tab=modulos')}>
-                      <i className="fa fa-plus" /><span className="sb-lbl">Agregar secciones</span>
+                      <i className="fa fa-plus" /><span className="sb-lbl">Agregar mini app</span>
                     </button>
                   )}
                 </>

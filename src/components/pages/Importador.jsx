@@ -8,7 +8,7 @@ const ENTIDADES = [
   {
     key:     'clients',
     tipo:    'clientes',
-    modulo:  null, // base: Clientes siempre está
+    modulo:  null, // central: Clientes siempre está
     label:   'Clientes',
     icon:    'fa-users',
     color:   '#F2762E',
@@ -277,9 +277,10 @@ function SeccionEntidad({ ent, existingList, onChange, resetKey }) {
 
 export default function Importador() {
   const { get, config, importarEntidades } = useData()
-  /* El Importador cruza tres secciones: clientes es base, proveedores es de
-     Compras, productos e insumos son de Stock. Ofrecer importar a una sección
-     apagada sería cargar datos en una pantalla que el usuario no puede abrir. */
+  /* El Importador vive en la central pero cruza dos mini apps: clientes es de
+     la central, proveedores es de Compras, productos e insumos son de Stock.
+     Ofrecer importar a una mini app apagada sería cargar datos en una pantalla
+     que el usuario no puede abrir. */
   const entidades = ENTIDADES.filter(e => moduloActivo(config(), e.modulo))
 
   // Estado de texto por sección (manejado internamente en cada SeccionEntidad)

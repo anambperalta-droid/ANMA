@@ -5,7 +5,7 @@ decisión de qué eje manda; todavía no hay código escrito para esto.
 
 ## 0. Los diagramas
 
-- **Árbol por necesidad (este mapeo, dibujado):** https://claude.ai/artifact/MFCLbE3MxKiEjtEL2TeT9p
+- **Las 4 mini apps (el reparto vigente, dibujado):** https://claude.ai/artifact/MFCLbE3MxKiEjtEL2TeT9p
 - Árbol de versiones por tiers, 23/10: https://claude.ai/artifact/C9hnLjK8aY7b42D3soRfxM
 - Mapa datos + features + tiers, 23/10: https://claude.ai/artifact/1boj88fPNtmhHcSb9cKAo4
 
@@ -289,3 +289,86 @@ nuevos de eslint.
   venta pasa a ser "arrancás con lo que necesitás", el demo lo contradice.
 - Las tarifas de Entregas y las plantillas de Seguimiento se editan dentro de sus
   propias pantallas, no en Configuración: no hacía falta filtrarlas.
+
+---
+
+## 9. El reparto definitivo: central + 3 mini apps
+
+Ana pidió ver **los tiers desglosados como mini apps**: las tres por separado
+más la central de siempre, sin que ninguna sección quede afuera. Eso cambia el
+reparto de cinco módulos a **una central y tres mini apps**, y de paso cierra
+los dos ejes en uno solo.
+
+### 9.1 El reparto
+
+| Unidad | Se apaga | Pantallas | `tier` (dormido) |
+|---|---|---|---|
+| **Central** | **No** | Dashboard, Nuevo pedido, Clientes, Importador, Configuración, Guía, Mi cuenta | el de arranque |
+| **Stock** | Sí | Productos, Insumos | `inter` |
+| **Compras** | Sí | Proveedores, Compras | `inter` |
+| **Seguimiento** | Sí | Logística, Mensajes WA | `premium` |
+
+Es **el mismo corte que proponía el árbol de tiers del 23/10**, dicho en
+términos de necesidad en lugar de plata: la central era "salgo del cuaderno",
+Stock y Compras eran el intermedio, Logística era el de arriba. Lo que cambia es
+que no se cobran aparte: se prenden y se apagan. El campo `tier` queda escrito
+en cada mini app para el día que haya niveles, y ese día el reparto de pantallas
+no se rehace.
+
+### 9.2 Qué cambió respecto de los cinco módulos
+
+- **Ventas dejó de ser módulo y pasó a la central.** Daba encendido en los doce
+  casos, y cargar un pedido es cómo ANMA se prueba el primer día.
+- **Entregas y Seguimiento se juntaron en una.** Logística y Mensajes WA son la
+  misma pregunta: qué pasa con el pedido después de venderlo — dónde está y
+  cómo le aviso al cliente.
+- **Un reparto viejo guardado no rompe nada.** `modulosActivos()` filtra los ids
+  que ya no existen, así que un `cfg.modulos` con `'ventas'` adentro queda
+  limpio y Ventas pasa a ser central, o sea siempre accesible.
+
+### 9.3 Cobertura
+
+Las 16 rutas reales de `AppShell.jsx` están repartidas: **10 en la central, 2 por
+cada mini app, ninguna afuera y ninguna en dos lugares.** Quedan tres sin
+repartir a propósito: `/ventas` redirige a `/`, `/admin` es del admin global de
+ANMA y no del comercio, y `*` es la pantalla de no encontrado.
+
+`rutasSinRepartir()` en `src/lib/modulos.js` lo chequea, y el assert corre en
+`npm run test:modulos`: si alguien agrega una pantalla y se olvida de
+repartirla, falla.
+
+### 9.4 Vocabulario, revisado
+
+Antes había dicho de no usar "mini apps" de cara al usuario, porque promete
+aplicaciones separadas. **Se usa igual, que es la palabra de Ana**, y la promesa
+se vuelve verificable diciendo al lado lo que comparten: el panel de
+Configuración abre con *"Tres mini apps sobre una misma central: comparten tu
+cuenta y tus datos — no son instalaciones aparte"*. Así "mini app" significa
+unidad que se prende y se apaga, que es lo que son.
+
+La pestaña de Configuración quedó **"Mini apps"** (la de feature flags sigue
+siendo **"Opciones"**).
+
+### 9.5 Lo que se construyó
+
+| Archivo | Qué |
+|---|---|
+| `src/lib/modulos.js` | Reescrito: `CENTRAL`, 3 `MODULOS` con `tier`, `TODO`, y `rutasSinRepartir()` |
+| `scripts/test-modulos.mjs` | **Nuevo.** 47 asserts, `npm run test:modulos`. Cuida sobre todo la cobertura de rutas |
+| `package.json` | El script `test:modulos` |
+| `Onboarding.jsx` | La pregunta pasa a "¿Con cuál de las mini apps querés arrancar?" · 3 opciones + "Solo la central por ahora" |
+| `Config.jsx` | Pestaña "Mini apps" con 3 toggles; la nota de "ninguna prendida" dice lo que queda, que es bastante |
+| `Sidebar.jsx` · `AppShell.jsx` · `Importador.jsx` · `DataContext.jsx` · `Historial.jsx` | Vocabulario y comentarios al día |
+
+**Verificado:** build limpio, **47/47 asserts**, cero errores nuevos de eslint
+(los 17 de esos archivos son previos), y el diagrama mirado en el navegador.
+
+**Sin verificar, igual que antes:** la UI de la app no se cliquecó con una
+sesión real.
+
+### 9.6 Un detalle que mordió y conviene recordar
+
+Un script de edición dejó un acento **descompuesto** en `Config.jsx` (una `a`
+más una tilde combinante U+0301 en lugar de `á`). Se ve igual en pantalla pero
+no matchea en una búsqueda de texto. Si una edición por script falla sin
+motivo aparente, normalizar a NFC antes de buscar.

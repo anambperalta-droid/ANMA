@@ -7,7 +7,7 @@
  *   - wa          (WhatsApp del negocio, opcional)
  *   - rubro       (indumentaria | tecnologia | decoracion | almacen)
  *   - tipoVenta   (minorista | mayorista | ambos)
- *   - foco        (con qué sección arranca, además de pedidos y cobros)
+ *   - foco        (con cuál de las 3 mini apps arranca, además de la central)
  *
  * Persistencia:
  *   - Local:  updateConfig() → cfg en localStorage (estado global de la app)
@@ -215,15 +215,16 @@ export default function Onboarding() {
           </div>
         </div>
 
-        {/* Campo 4: Con qué arranca — elección única, viene sugerida por el rubro.
-            Ventas no figura: cargar un pedido es cómo ANMA se prueba el primer
-            día, y ofrecerlo como opción sería ofrecer apagar la columna. */}
+        {/* Campo 4: con cuál de las tres mini apps arranca — elección única,
+            sugerida por el rubro. La central no figura porque no se apaga:
+            cargar un pedido es cómo ANMA se prueba el primer día. */}
         {!!rubro && (
           <div style={s.section}>
-            <label style={s.label}>¿Qué querés resolver primero?</label>
+            <label style={s.label}>¿Con cuál de las mini apps querés arrancar?</label>
             <div style={{ fontSize: 12.5, color: '#8A7F72', margin: '-4px 0 10px', lineHeight: 1.5 }}>
-              Los pedidos y el cobro vienen siempre. Elegí una sola cosa más y la app
-              arranca con eso; el resto lo prendés cuando lo necesites, sin pagar nada.
+              Pedidos, cobros, clientes y el Dashboard vienen siempre. Además hay tres
+              mini apps: elegí con cuál arrancar y las otras dos las prendés cuando las
+              necesites, sin pagar nada.
             </div>
             <div style={s.grid3}>
               {focos.map(m => (
@@ -238,10 +239,10 @@ export default function Onboarding() {
               ))}
               <SelectCard
                 fa="fa-file-invoice-dollar"
-                label="Solo pedidos y cobros por ahora"
-                sub="Nuevo pedido · Clientes · Dashboard"
-                selected={foco === 'solo-ventas'}
-                onClick={() => elegirFoco('solo-ventas')}
+                label="Solo la central por ahora"
+                sub="Pedidos · Clientes · Dashboard"
+                selected={foco === 'solo-central'}
+                onClick={() => elegirFoco('solo-central')}
               />
             </div>
           </div>
@@ -292,7 +293,7 @@ export default function Onboarding() {
 
         <div style={s.progress}>
           Podés modificar estos datos más tarde desde Configuración &gt; Identidad,
-          y prender o apagar secciones desde Configuración &gt; Secciones.
+          y prender o apagar mini apps desde Configuración &gt; Mini apps.
         </div>
       </div>
 

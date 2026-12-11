@@ -8,6 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "test:modulos": "node scripts/test-modulos.mjs",
     "indexnow": "node scripts/indexnow-ping.mjs",
     "sitemap:images": "node scripts/gen-image-sitemap.mjs",
     "prebuild": "node scripts/gen-image-sitemap.mjs"
