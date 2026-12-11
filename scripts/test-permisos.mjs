@@ -31,19 +31,27 @@ const SOLO_DUENO = {
   'config.access': 'Configuracion e Importador: tocan precios, datos fiscales y el alta masiva. El empleado opera, no configura el negocio.',
 }
 
-/* ── Declarados para el operador y todavia sin uso en el codigo ──
-   Cada uno tiene que decir por que sigue en la lista. Un permiso aca NO
-   restringe nada: la accion esta abierta para el operador porque ningun
-   `can()` la pregunta. Estan anotados para que eso sea una decision visible
-   y no una suposicion: la lista de roles promete mas de lo que aplica. */
+/* ── Declarados, y abiertos para el operador a proposito ──
+   Un permiso aca NO restringe nada: la accion esta abierta porque ningun
+   `can()` la pregunta. No es un olvido.
+
+   Se auditaron los ocho el 11/12/2026 y Ana decidio DEJARLOS ABIERTOS,
+   cobros y estados de pedido incluidos. El criterio: el empleado necesita
+   operar el dia sin pedir permiso, y el negocio es chico — quien carga el
+   pedido es quien lo cobra. Restringir le agregaria friccion a un trabajo
+   que hoy funciona.
+
+   O sea que la lista de roles describe un vocabulario, no un control. Si
+   alguna vez se decide gatear uno: se agrega el `can()` donde corresponda y
+   se saca de aca. El assert obliga a que las dos cosas pasen juntas. */
 const DECLARADOS_SIN_USO = {
   'pedido.view': 'La pantalla se cubre con pedido.create y pedido.edit.',
-  'pedido.status': 'Cambiar el estado del pedido no esta gateado: el operador puede.',
-  'pedido.payment': 'Registrar un cobro no esta gateado: el operador puede.',
-  'cliente.create': 'Alta de cliente no gateada: se cubre con cliente.view.',
-  'cliente.edit': 'Edicion de cliente no gateada: se cubre con cliente.view.',
-  'logistica.edit': 'Editar un envio no esta gateado: se cubre con logistica.view.',
-  'mensajes.send': 'Mandar por WhatsApp no esta gateado: abre wa.me, no toca datos.',
+  'pedido.status': 'Cambiar el estado del pedido: ABIERTO por decision de Ana (11/12/2026).',
+  'pedido.payment': 'Registrar un cobro: ABIERTO por decision de Ana (11/12/2026).',
+  'cliente.create': 'Alta de cliente: abierta, se cubre con cliente.view.',
+  'cliente.edit': 'Edicion de cliente: abierta, se cubre con cliente.view.',
+  'logistica.edit': 'Editar un envio: abierto, se cubre con logistica.view.',
+  'mensajes.send': 'Mandar por WhatsApp: abierto, abre wa.me y no toca datos.',
   'historial.view': 'El Dashboard se cubre con dashboard.view.',
 }
 
