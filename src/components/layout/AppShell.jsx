@@ -249,6 +249,7 @@ function NoAccess() {
    que hubiera quedan intactos. */
 function ModuloCerrado({ moduloId }) {
   const { config, updateConfig } = useData()
+  const nav = useNavigate()
   const mod = getModulo(moduloId)
   if (!mod) return null
   const activar = () => {
@@ -273,7 +274,12 @@ function ModuloCerrado({ moduloId }) {
         <i className="fa fa-plus" /> Activar {mod.label}
       </button>
       <div style={{ fontSize: 12, color: 'var(--txt3)', marginTop: 14 }}>
-        También se prende y apaga desde Configuración · Mini apps.
+        También se prende y apaga desde{' '}
+        {/* Decía a dónde ir sin llevar: ahora es el link. */}
+        <button type="button" onClick={() => nav('/config?tab=secciones')} style={{
+          background: 'none', border: 'none', padding: 0, font: 'inherit',
+          color: 'var(--txt2)', textDecoration: 'underline', cursor: 'pointer',
+        }}>Configuración · Mini apps</button>.
       </div>
     </div>
   )

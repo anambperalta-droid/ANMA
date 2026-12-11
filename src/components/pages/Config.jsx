@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useCallback } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
@@ -541,14 +541,21 @@ export default function Config() {
   ]
   const tabs = allTabs.filter(t => t.id !== 'equipo' || canManageTeam)
 
-  // Migración de IDs viejos (4-tab experiment) → nuevos separados
-  useEffect(() => {
-    const OLD_TO_NEW = {
-      negocio: 'identidad', contacto: 'identidad', ventas: 'comercial', tools: 'integraciones',
-    }
-    if (OLD_TO_NEW[tab]) setTab(OLD_TO_NEW[tab])
-    if (!canManageTeam && tab === 'equipo') setTab('identidad')
-  }, [tab, canManageTeam])
+  /* Nombres viejos de solapa → el vigente. Vienen de links guardados, de la
+     barra lateral y del experimento de 4 solapas. Igual que con las mini apps,
+     un nombre que ya no existe no puede romper nada en silencio. */
+  const ALIAS_TAB = {
+    negocio: 'identidad', contacto: 'identidad', ventas: 'comercial',
+    tools: 'integraciones',
+    modulos: 'opciones',  // 'Módulos' se renombró a 'Opciones' el 11/12/2026
+  }
+  /* Derivado, no un setState en un efecto: una solapa desconocida — un ?tab=
+     con una palabra vieja, o 'equipo' sin permiso— cae en la primera en lugar
+     de pintar la barra de solapas con el cuerpo vacío. Eso es lo que pasaba con
+     ?tab=modulos después del rename: la página quedaba en blanco sin ningún
+     error. */
+  const tabPedida = ALIAS_TAB[tab] || tab
+  const tabActiva = tabs.some(t => t.id === tabPedida) ? tabPedida : 'identidad'
 
   return (
     <div className="page active page-config" style={{ animation: 'pgIn .25s ease both' }}>
@@ -562,7 +569,7 @@ export default function Config() {
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
-              className={`cfg-tab-btn${tab === t.id ? ' active' : ''}`}
+              className={`cfg-tab-btn${tabActiva === t.id ? ' active' : ''}`}
               title={t.label}
             >
               <i className={`fa ${t.icon} cfg-tab-icon`} />
@@ -582,7 +589,7 @@ export default function Config() {
         </button>
       </div>
 
-      {tab === 'identidad' && (<>
+      {tabActiva === 'identidad' && (<>
         <div className="cfg-coach" style={{ maxWidth: 900 }}>
           <i className="fa fa-lightbulb" />
           <p>Lo que cambies acá aparece en <b>tus presupuestos, emails y portal</b>. Dedicale 2 minutos y quedan bien para siempre.</p>
@@ -712,7 +719,7 @@ export default function Config() {
         </div>
       </>)}
 
-      {tab === 'comercial' && (<>
+      {tabActiva === 'comercial' && (<>
         <div className="cfg-coach" style={{ maxWidth: 1100 }}>
           <i className="fa fa-lightbulb" />
           <p>Definí tus <b>reglas de cobro una vez</b>. ANMA las aplica sola en cada presupuesto nuevo — vos ganás tiempo.</p>
@@ -848,7 +855,7 @@ export default function Config() {
         </div>
       </>)}
 
-      {tab === 'listas' && (<>
+      {tabActiva === 'listas' && (<>
         <div className="cfg-coach" style={{ maxWidth: 900 }}>
           <i className="fa fa-lightbulb" />
           <p>Cargá las <b>categorías y modalidades que usás</b>. Después las elegís con un clic — menos escribir, más vender.</p>
@@ -912,7 +919,7 @@ export default function Config() {
         </div>
       </>)}
 
-      {tab === 'secciones' && (<>
+      {tabActiva === 'secciones' && (<>
         <div className="cfg-coach" style={{ maxWidth: 900 }}>
           <i className="fa fa-lightbulb" />
           <p>Tres mini apps sobre una misma central: <b>dejá prendida solo la que usás</b>. Comparten tu cuenta y tus datos — no son instalaciones aparte. Lo que apagues sale de la barra lateral, y al volver a prenderlo está todo donde estaba.</p>
@@ -984,7 +991,7 @@ export default function Config() {
         </div>
       </>)}
 
-      {tab === 'opciones' && (<>
+      {tabActiva === 'opciones' && (<>
         <div className="cfg-coach" style={{ maxWidth: 900 }}>
           <i className="fa fa-lightbulb" />
           <p>Activá <b>solo lo que necesitás</b>. La app se adapta a cómo trabajás vos — menos ruido, más foco.</p>
@@ -1035,7 +1042,7 @@ export default function Config() {
         </div>
       </>)}
 
-      {tab === 'pagos' && (<>
+      {tabActiva === 'pagos' && (<>
         <div className="cfg-coach" style={{ maxWidth: 780 }}>
           <i className="fa fa-lightbulb" />
           <p>Cuanto más <b>fácil sea pagarte</b>, más cobrás. Ofrecé Mercado Pago, transferencia o ambos — sin fricción para tu cliente.</p>
@@ -1163,7 +1170,7 @@ export default function Config() {
         </div>
       </>)}
 
-      {tab === 'integraciones' && (<>
+      {tabActiva === 'integraciones' && (<>
         <div className="cfg-coach" style={{ maxWidth: 820 }}>
           <i className="fa fa-lightbulb" />
           <p>Conectá ANMA con <b>lo que ya tenés</b> — tu WhatsApp, tu email personal, tu Google Sheet. Menos apps, menos tiempo perdido.</p>
@@ -1403,7 +1410,7 @@ export default function Config() {
         </div>
       </>)}
 
-      {tab === 'equipo' && (<>
+      {tabActiva === 'equipo' && (<>
         <div className="cfg-coach" style={{ maxWidth: 900 }}>
           <i className="fa fa-lightbulb" />
           <p>Sumá gente con <b>permisos claros</b>. Cada rol ve solo lo suyo — vos seguís teniendo el control total.</p>
@@ -1522,7 +1529,7 @@ export default function Config() {
         </div>
       </>)}
 
-      {tab === 'cuenta' && (<>
+      {tabActiva === 'cuenta' && (<>
         <div className="cfg-coach" style={{ maxWidth: 700 }}>
           <i className="fa fa-lightbulb" />
           <p>Tu <b>suscripción, backup y datos personales</b>. Todo tuyo, en un solo panel — con snapshots automáticos por si algo sale mal.</p>

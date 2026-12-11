@@ -205,7 +205,7 @@ export default function Sidebar({ open, onClose, collapsed }) {
                       Configuración a buscar algo que no se sabe que existe. */}
                   {activos.size < MODULO_IDS.length && (
                     <button type="button" className="sb-item" data-tip="Agregar mini app"
-                      onClick={() => goTo('/config?tab=modulos')}>
+                      onClick={() => goTo('/config?tab=secciones')}>
                       <i className="fa fa-plus" /><span className="sb-lbl">Agregar mini app</span>
                     </button>
                   )}
