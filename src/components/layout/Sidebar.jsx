@@ -31,6 +31,7 @@ const NAV_GROUPS = [
       { path: '/', icon: 'fa-chart-line', label: 'Dashboard', chipKey: 'budgets', perm: 'dashboard.view' },
       { path: '/pedido', icon: 'fa-file-invoice-dollar', label: 'Nuevo pedido', perm: 'pedido.create' },
       { path: '/clientes', icon: 'fa-users', label: 'Clientes', chipKey: 'clients', perm: 'cliente.view' },
+      { path: '/mensajes', icon: 'fa-brands fa-whatsapp', label: 'Mensajes WA', perm: 'mensajes.view' },
     ],
   },
   /* Un grupo por mini app, con el mismo nombre. Antes "Inventario" mezclaba
@@ -56,7 +57,6 @@ const NAV_GROUPS = [
     id: 'seguimiento', label: 'Seguimiento', modulo: 'seguimiento', collapsible: true, defaultOpen: false,
     items: [
       { path: '/logistica', icon: 'fa-truck-fast', label: 'Logística', perm: 'logistica.view' },
-      { path: '/mensajes', icon: 'fa-brands fa-whatsapp', label: 'Mensajes WA', perm: 'mensajes.view' },
     ],
   },
   {

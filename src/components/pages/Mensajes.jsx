@@ -4,6 +4,7 @@ import { useToast } from '../../context/ToastContext'
 import { useConfirm } from '../../context/ConfirmContext'
 import { fmt } from '../../lib/storage'
 import { getDefaultTemplates, templatesAreOutdated } from '../../lib/voice'
+import { moduloActivo } from '../../lib/modulos'
 
 /* Version de los defaults — subir cada vez que cambie el set en voice.js */
 const DEFAULTS_VERSION = 3
@@ -18,6 +19,12 @@ function formatFechaAR(iso) {
 
 /* ═══ 5 Solapas de venta ═══ */
 const STAGES = ['Captación', 'Presupuestos', 'Pagos', 'Logística', 'Post-Venta']
+
+/* La biblioteca entera es de la central: de 62 plantillas, 54 son de captar,
+   presupuestar, cobrar y post-venta. Solo la etapa Logística depende de la
+   mini app: si el comercio no despacha, esas 8 sobran y la solapa se esconde.
+   Las plantillas no se borran — vuelven si prende la mini app de nuevo. */
+const STAGE_MODULO = { 'Logística': 'seguimiento' }
 const STAGE_ICONS = {
   'Captación': 'fa-bullhorn',
   'Presupuestos': 'fa-file-invoice-dollar',
@@ -238,6 +245,12 @@ export default function Mensajes() {
   const [modal, setModal] = useState(false)
   const [editModal, setEditModal] = useState(false)
   const [form, setForm] = useState({ stage: 'Captación', title: '', text: '' })
+  const etapas = useMemo(
+    () => STAGES.filter(e => !STAGE_MODULO[e] || moduloActivo(config(), STAGE_MODULO[e])),
+    [config],
+  )
+  // Si la etapa abierta deja de estar (apagó la mini app sin salir), vuelve a la primera.
+  const etapaAbierta = etapas.includes(activeStage) ? activeStage : etapas[0]
   const [activeClient, setActiveClient] = useState(null)
 
   const clients = get('clients')
@@ -331,9 +344,9 @@ export default function Mensajes() {
     return remaining ? remaining.length : 0
   }
 
-  const stageTemplates = templates.filter(t => t.stage === activeStage)
+  const stageTemplates = templates.filter(t => t.stage === etapaAbierta)
   const setF = (k, v) => setForm(f => ({ ...f, [k]: v }))
-  const openNew = () => { setForm({ stage: activeStage, title: '', text: '' }); setModal(true) }
+  const openNew = () => { setForm({ stage: etapaAbierta, title: '', text: '' }); setModal(true) }
   const openEdit = (t) => { setForm({ ...t }); setEditModal(true) }
 
   const saveMsg = () => {
@@ -394,7 +407,7 @@ export default function Mensajes() {
         <div className="grid2">
           <div className="fg"><label>Etapa</label>
             <select value={form.stage} onChange={e => setF('stage', e.target.value)}>
-              {STAGES.map(s => <option key={s}>{s}</option>)}
+              {etapas.map(s => <option key={s}>{s}</option>)}
             </select>
           </div>
           <div className="fg"><label>Título *</label><input type="text" value={form.title} onChange={e => setF('title', e.target.value)} placeholder="Ej: Bienvenida inicial" /></div>
@@ -499,8 +512,8 @@ export default function Mensajes() {
         display: 'flex', gap: 2, background: 'var(--surface2)', border: '1px solid var(--border)',
         borderRadius: 14, padding: 4, marginBottom: 20,
       }}>
-        {STAGES.map(s => {
-          const isActive = activeStage === s
+        {etapas.map(s => {
+          const isActive = etapaAbierta === s
           const count = templates.filter(t => t.stage === s).length
           return (
             <button key={s} onClick={() => setActiveStage(s)}
@@ -621,7 +634,7 @@ export default function Mensajes() {
               <div style={{ width: 56, height: 56, borderRadius: 16, background: P.accentSoft, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 14px', fontSize: 22 }}>
                 <i className="fa-brands fa-whatsapp" style={{ color: P.accent }} />
               </div>
-              <h4 style={{ fontSize: 15, fontWeight: 700, color: P.text, marginBottom: 4 }}>Sin mensajes en "{activeStage}"</h4>
+              <h4 style={{ fontSize: 15, fontWeight: 700, color: P.text, marginBottom: 4 }}>Sin mensajes en "{etapaAbierta}"</h4>
               <p style={{ fontSize: 12, marginBottom: 14 }}>Creá un template para esta etapa</p>
               <button className="btn btn-sm" onClick={openNew}
                 style={{ background: P.accent, color: '#fff', border: 'none', borderRadius: 10 }}>

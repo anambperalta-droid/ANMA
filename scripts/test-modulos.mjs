@@ -53,7 +53,7 @@ eq('ids inventados se filtran', [...modulosActivos({ modulos: ['inventado'] })],
 /* ── Las 3 apagadas: la central queda entera ── */
 const soloCentral = { modulos: [] }
 for (const p of CENTRAL.rutas) eq(`solo central: ${p} abierta`, rutaActiva(soloCentral, p), true)
-for (const p of ['/catalogo', '/insumos', '/proveedores', '/compras', '/logistica', '/mensajes']) {
+for (const p of ['/catalogo', '/insumos', '/proveedores', '/compras', '/logistica']) {
   eq(`solo central: ${p} cerrada`, rutaActiva(soloCentral, p), false)
 }
 eq('solo central: /pedido/42 abierta (prefijo)', rutaActiva(soloCentral, '/pedido/42'), true)
@@ -65,8 +65,13 @@ eq('stock: /insumos', rutaActiva(st, '/insumos'), true)
 eq('stock: /compras cerrada', rutaActiva(st, '/compras'), false)
 eq('stock: /logistica cerrada', rutaActiva(st, '/logistica'), false)
 const sg = { modulos: ['seguimiento'] }
-eq('seguimiento junta /logistica', rutaActiva(sg, '/logistica'), true)
-eq('seguimiento junta /mensajes', rutaActiva(sg, '/mensajes'), true)
+eq('seguimiento abre /logistica', rutaActiva(sg, '/logistica'), true)
+/* Mensajes WA es de la central: la biblioteca tiene 62 plantillas y 54 son de
+   captar, presupuestar, cobrar y post-venta. Un comercio que no despacha manda
+   mensajes igual, asi que apagar Seguimiento no puede quitarsela. */
+eq('mensajes NO depende de seguimiento', moduloDeRuta('/mensajes'), null)
+eq('mensajes abierto con todo apagado', rutaActiva({ modulos: [] }, '/mensajes'), true)
+eq('logistica cerrada con todo apagado', rutaActiva({ modulos: [] }, '/logistica'), false)
 
 /* ── La sugerencia del onboarding ──
    Se mueve en dos casos y nada mas. Un almacen mayorista ordena

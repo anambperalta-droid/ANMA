@@ -442,3 +442,74 @@ Corregido a `'seguimiento'`, y agregado un assert que **lee el fuente** y
 verifica que todo id literal usado en `activos.has(...)` o `moduloActivo(...)`
 exista de verdad. Son 49 asserts ahora. Si mañana se renombra una mini app, el
 test canta dónde quedó el nombre viejo.
+
+---
+
+## 11. WhatsApp no es de ninguna mini app
+
+Ana preguntó si WhatsApp estaba en una sola sección y si no debería estar en
+más. La respuesta tiene dos partes, y la segunda es un error mío.
+
+### 11.1 El botón de WhatsApp ya está en ocho pantallas
+
+No es una sección: es una acción que vive donde estás parado.
+
+| Pantalla | Usos de `wa.me` / `buildWAMsg` |
+|---|---|
+| Ventas | 7 |
+| Clientes | 6 |
+| Presupuesto | 5 |
+| Proveedores | 5 |
+| NotificationBell | 4 |
+| Dashboard (Historial) | 3 |
+| Logística | 2 |
+| Mensajes WA | 1 |
+
+`lib/waMsg.js` — `buildWAMsg`, `openWAFor`, `sharePortalCliente` — **no lee
+`waTemplates`**: arma el mensaje solo. Así que esos botones andan aunque nunca
+se haya abierto la pantalla de plantillas, y ninguna mini app los apaga. Eso ya
+estaba bien y no se tocó.
+
+### 11.2 La pantalla de plantillas estaba en la mini app equivocada
+
+`Mensajes.jsx` es la **biblioteca**: 62 plantillas en cinco etapas.
+
+| Etapa | Plantillas |
+|---|---|
+| Captación | 12 |
+| Presupuestos | 14 |
+| **Pagos** | **20** |
+| Logística | 8 |
+| Post-Venta | 8 |
+
+**54 de 62 no tienen nada que ver con despachar.** Pagos sola es un tercio de la
+biblioteca, y cobrar es trabajo de la central. Un comercio que no hace envíos
+—el cliente se lleva la bolsa del mostrador— igual persigue cobros y manda
+presupuestos.
+
+Dejarla en Seguimiento significaba que apagar los envíos te quitaba las
+plantillas de cobro. Mal corte.
+
+**Mensajes WA pasa a la central.** Seguimiento queda con Logística sola, y su
+pregunta se afina: de *"seguir el pedido después de venderlo"* a **"saber dónde
+está el pedido después de venderlo"**.
+
+### 11.3 Lo que sí depende de la mini app
+
+Adentro de Mensajes WA, la **solapa Logística** (8 plantillas) se esconde si
+Seguimiento está apagada. Las plantillas no se borran: vuelven si la prende de
+nuevo. Si la solapa abierta era esa, la pantalla cae en la primera visible en
+lugar de quedar en blanco.
+
+### 11.4 Reparto nuevo
+
+`central: 11 · stock: 2 · compras: 2 · seguimiento: 1`, 16 rutas, ninguna
+afuera. 51 asserts.
+
+Queda una mini app de una sola pantalla. Es legítimo — la pregunta nunca fue
+cuántas pantallas trae sino si es una necesidad que tenés o no tenés — pero en
+la barra lateral se ve un grupo "Seguimiento" con una sola entrada,
+"Logística". Se dejó así por consistencia con las otras dos y porque si
+aparecen más pantallas de despacho van ahí. Si molesta, la alternativa es
+renombrar la mini app a **Entregas**, pero eso cambia el id y un `cfg` guardado
+con `'seguimiento'` se limpiaría solo: hay que hacerlo con migración, no de una.

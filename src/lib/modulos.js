@@ -11,7 +11,7 @@
  *     el reparto no se rehace: es el mismo corte que proponía el árbol de tiers
  *     de octubre, dicho en términos de necesidad en lugar de plata.
  *
- * El reparto cubre las 15 rutas de la app. Ninguna sección queda afuera:
+ * El reparto cubre las 16 rutas de la app. Ninguna sección queda afuera:
  * lo que no es mini app es central, y la central no se apaga.
  *
  * Reglas que este archivo sostiene:
@@ -44,13 +44,20 @@ export const CENTRAL = {
   fa: 'fa-file-invoice-dollar',
   tone: 'var(--feria-naranja)',
   pregunta: 'Vender, cobrar y tener la agenda de clientes',
-  desc: 'Pedidos y presupuestos en PDF, el seguimiento del cobro, los clientes y el Dashboard con la plata del mes.',
-  pantallas: ['Dashboard', 'Nuevo pedido', 'Clientes', 'Importador', 'Configuración', 'Guía de uso'],
+  desc: 'Pedidos y presupuestos en PDF, el seguimiento del cobro, los clientes, las plantillas de WhatsApp y el Dashboard con la plata del mes.',
+  pantallas: ['Dashboard', 'Nuevo pedido', 'Clientes', 'Mensajes WA', 'Importador', 'Configuración', 'Guía de uso'],
   rutas: [
-    '/', '/pedido', '/presupuesto', '/clientes',
+    '/', '/pedido', '/presupuesto', '/clientes', '/mensajes',
     '/importador', '/config', '/guia', '/mi-cuenta',
   ],
 }
+
+/*  Mensajes WA es de la central, no de Seguimiento, aunque la pantalla hable
+    de WhatsApp igual que Logística. La biblioteca tiene 62 plantillas en cinco
+    etapas — Captación 12, Presupuestos 14, Pagos 20, Logística 8, Post-Venta
+    8 — así que 54 de 62 no tienen nada que ver con despachar. Cobrar es de la
+    central, y un comercio sin envíos manda mensajes igual. La solapa de
+    Logística adentro de esa pantalla sí se esconde si la mini app está apagada.  */
 
 /**
  * Las tres mini apps, en el orden en que se ofrecen.
@@ -86,10 +93,10 @@ export const MODULOS = [
     label: 'Seguimiento',
     fa: 'fa-truck-fast',
     tone: 'var(--feria-magenta)',
-    pregunta: 'Seguir el pedido después de venderlo',
-    desc: 'Envíos con zonas y tarifas, los que están demorados, y las plantillas de WhatsApp para avisar y cobrar.',
-    pantallas: ['Logística', 'Mensajes WA'],
-    rutas: ['/logistica', '/mensajes'],
+    pregunta: 'Saber dónde está el pedido después de venderlo',
+    desc: 'Envíos con zonas y tarifas, qué salió y qué está demorado. Para el que despacha; si el cliente se lleva la bolsa, sobra.',
+    pantallas: ['Logística'],
+    rutas: ['/logistica'],
     tier: 'premium',
   },
 ]

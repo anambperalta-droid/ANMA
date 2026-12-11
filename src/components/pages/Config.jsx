@@ -978,7 +978,7 @@ export default function Config() {
           {activos.size === 0 && (
             <div style={{ marginTop: 14, padding: '12px 16px', background: 'var(--surface2)', border: '1px solid var(--border2)', borderRadius: 12, fontSize: 12.5, color: 'var(--txt2)', display: 'flex', gap: 10, lineHeight: 1.55 }}>
               <i className="fa fa-circle-info" style={{ color: 'var(--txt3)', fontSize: 15, flexShrink: 0, marginTop: 2 }} />
-              <span>Con las tres apagadas te queda la central: pedidos, cobros, clientes y el Dashboard. Es un estado válido — muchos comercios no necesitan más que eso.</span>
+              <span>Con las tres apagadas te queda la central: pedidos, cobros, clientes, las plantillas de WhatsApp y el Dashboard. Es un estado válido — muchos comercios no necesitan más que eso.</span>
             </div>
           )}
         </div>
