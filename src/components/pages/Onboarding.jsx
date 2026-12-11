@@ -7,6 +7,7 @@
  *   - wa          (WhatsApp del negocio, opcional)
  *   - rubro       (indumentaria | tecnologia | decoracion | almacen)
  *   - tipoVenta   (minorista | mayorista | ambos)
+ *   - foco        (con qué sección arranca, además de pedidos y cobros)
  *
  * Persistencia:
  *   - Local:  updateConfig() → cfg en localStorage (estado global de la app)
@@ -26,6 +27,7 @@ import { useData } from '../../context/DataContext'
 import { useToast } from '../../context/ToastContext'
 import { RUBROS, TIPOS_VENTA, getCategoriesForRubro, isGenericOrEmptyCats } from '../../lib/rubros'
 import { getSuggestedSubtitle } from '../../lib/voice'
+import { opcionesFoco, focoSugerido, modulosDesdeFoco } from '../../lib/modulos'
 import { toWaE164, formatWaDisplay, isValidWhatsApp } from '../../lib/validate'
 
 export default function Onboarding() {
@@ -38,6 +40,12 @@ export default function Onboarding() {
   const [rubro, setRubro]               = useState(c.rubro || '')
   const [tipoVenta, setTipoVenta]       = useState(c.tipoVenta || '')
   const [wa, setWa]                     = useState(c.wa || '')
+  /* El foco decide con qué sección arranca la app. Elección única: cinco
+     casillas para tildar reproducen el problema que venimos a resolver.
+     Se guarda solo lo que el usuario elige a mano; mientras no toque nada, el
+     foco se DERIVA del rubro. Así la sugerencia sigue al rubro sin un effect
+     que sincronice dos estados. */
+  const [focoElegido, setFocoElegido]   = useState('')
   const [saving, setSaving]             = useState(false)
 
   // Opcional a proposito: no entra en `ready` para no frenar el arranque.
@@ -46,6 +54,10 @@ export default function Onboarding() {
     () => (isValidWhatsApp(wa) ? formatWaDisplay(toWaE164(wa)) : ''),
     [wa],
   )
+
+  const focos = useMemo(() => opcionesFoco(rubro, tipoVenta), [rubro, tipoVenta])
+  const foco = focoElegido || focoSugerido(rubro, tipoVenta) || ''
+  const elegirFoco = (id) => setFocoElegido(id)
 
   const ready = useMemo(() => !!businessName.trim() && !!rubro && !!tipoVenta, [businessName, rubro, tipoVenta])
 
@@ -62,6 +74,9 @@ export default function Onboarding() {
         tipoVenta,
         onboardingCompleted: true,
         onboardingCompletedAt: new Date().toISOString(),
+        // Deja `cfg.modulos` escrito: desde acá el workspace tiene secciones
+        // elegidas y ya no cae en el default de "todas activas".
+        modulos: modulosDesdeFoco(foco),
       }
       // cfg.wa es la clave que la app ya usa para el WhatsApp del negocio.
       // sync.js la empuja a business_profiles.whatsapp.
@@ -200,6 +215,38 @@ export default function Onboarding() {
           </div>
         </div>
 
+        {/* Campo 4: Con qué arranca — elección única, viene sugerida por el rubro.
+            Ventas no figura: cargar un pedido es cómo ANMA se prueba el primer
+            día, y ofrecerlo como opción sería ofrecer apagar la columna. */}
+        {!!rubro && (
+          <div style={s.section}>
+            <label style={s.label}>¿Qué querés resolver primero?</label>
+            <div style={{ fontSize: 12.5, color: '#8A7F72', margin: '-4px 0 10px', lineHeight: 1.5 }}>
+              Los pedidos y el cobro vienen siempre. Elegí una sola cosa más y la app
+              arranca con eso; el resto lo prendés cuando lo necesites, sin pagar nada.
+            </div>
+            <div style={s.grid3}>
+              {focos.map(m => (
+                <SelectCard
+                  key={m.id}
+                  fa={m.fa}
+                  label={m.pregunta}
+                  sub={m.pantallas.join(' · ')}
+                  selected={foco === m.id}
+                  onClick={() => elegirFoco(m.id)}
+                />
+              ))}
+              <SelectCard
+                fa="fa-file-invoice-dollar"
+                label="Solo pedidos y cobros por ahora"
+                sub="Nuevo pedido · Clientes · Dashboard"
+                selected={foco === 'solo-ventas'}
+                onClick={() => elegirFoco('solo-ventas')}
+              />
+            </div>
+          </div>
+        )}
+
         {/* Campo 4: WhatsApp del negocio (opcional) */}
         <div style={s.section}>
           <label style={s.label}>
@@ -244,7 +291,8 @@ export default function Onboarding() {
         </button>
 
         <div style={s.progress}>
-          Podés modificar estos datos más tarde desde Configuración &gt; Identidad.
+          Podés modificar estos datos más tarde desde Configuración &gt; Identidad,
+          y prender o apagar secciones desde Configuración &gt; Secciones.
         </div>
       </div>
 

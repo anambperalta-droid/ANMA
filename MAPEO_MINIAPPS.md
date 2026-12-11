@@ -253,7 +253,39 @@ quedan en esos archivos son previos).
 con usuario — así que la pestaña Secciones, la puerta y la sidebar filtrada no se
 vieron funcionando.
 
-**Pendiente de este frente:** la pregunta del onboarding, las pestañas del
-Importador filtradas, las secciones de Configuración que pertenecen a un módulo
-(tarifas de Entregas, plantillas de Seguimiento), y el demo de la landing, que
-muestra las trece pantallas.
+### 8.1 Segunda vuelta, el mismo día
+
+| Archivo | Qué |
+|---|---|
+| `src/lib/modulos.js` | `opcionesFoco()`, `focoSugerido()`, `modulosDesdeFoco()` para la pregunta del onboarding |
+| `src/components/pages/Onboarding.jsx` | La pregunta **¿Qué querés resolver primero?**: elección única entre Stock / Compras / Entregas / Seguimiento, más "Solo pedidos y cobros por ahora". Deja `cfg.modulos` escrito |
+| `src/components/pages/Importador.jsx` | Cada entidad declara su `modulo`; las de una sección apagada no se ofrecen |
+| `src/components/pages/Config.jsx` | En Listas: categorías de productos, de insumos y unidades solo con Stock; modalidades de entrega solo con Entregas |
+
+**Dos decisiones de diseño que vale dejar escritas:**
+
+1. **Ventas no figura entre las opciones del foco.** En los doce casos daba
+   encendido, y cargar un pedido es cómo ANMA se prueba en la primera sesión:
+   ofrecerlo como opción es ofrecer apagar la columna. Se puede apagar igual
+   desde Configuración, que es donde esa decisión se toma a conciencia.
+2. **Elección única, no cinco casillas.** Cinco checkboxes reproducen el
+   problema que vinimos a resolver: la primera pantalla vuelve a pedir que
+   entiendas todo junto. Una decisión de tres segundos, y el resto son puertas.
+
+El rubro mueve la sugerencia de verdad en un solo caso: **almacén sugiere
+Compras** (su pregunta diaria es a cuánto compró, no cuánto tiene); los otros
+tres rubros sugieren Stock. El tipo de venta mueve el **orden**: mayorista o
+ambos canales suben Entregas al segundo puesto. No se inventó más variedad que
+la que el dato permite sostener.
+
+**Verificado en la segunda vuelta:** build limpio, 19 asserts en el navegador
+(uno falló por una expectativa mal escrita mía, no por el código: almacén
+mayorista ordena compras > stock > entregas, que es lo correcto), y cero errores
+nuevos de eslint.
+
+**Pendiente de este frente:**
+- La UI no se cliquecó con sesión real en ninguna de las dos vueltas.
+- `public/demo.html` de la landing muestra las trece pantallas: si el mensaje de
+  venta pasa a ser "arrancás con lo que necesitás", el demo lo contradice.
+- Las tarifas de Entregas y las plantillas de Seguimiento se editan dentro de sus
+  propias pantallas, no en Configuración: no hacía falta filtrarlas.

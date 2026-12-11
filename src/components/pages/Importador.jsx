@@ -1,12 +1,14 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
 import { useData }         from '../../context/DataContext'
 import { parseText, markDuplicates, detectTipo } from '../../lib/importParser'
+import { moduloActivo } from '../../lib/modulos'
 
 // ── Constantes de entidades para ANMA Hub ────────────────────────────
 const ENTIDADES = [
   {
     key:     'clients',
     tipo:    'clientes',
+    modulo:  null, // base: Clientes siempre está
     label:   'Clientes',
     icon:    'fa-users',
     color:   '#F2762E',
@@ -18,6 +20,7 @@ const ENTIDADES = [
   {
     key:     'suppliers',
     tipo:    'proveedores',
+    modulo:  'compras',
     label:   'Proveedores',
     icon:    'fa-industry',
     color:   '#0891B2',
@@ -29,6 +32,7 @@ const ENTIDADES = [
   {
     key:     'products',
     tipo:    'productos',
+    modulo:  'stock',
     label:   'Catálogo',
     icon:    'fa-box-open',
     color:   '#059669',
@@ -40,6 +44,7 @@ const ENTIDADES = [
   {
     key:     'insumos',
     tipo:    'insumos',
+    modulo:  'stock',
     label:   'Insumos',
     icon:    'fa-cubes',
     color:   '#D97706',
@@ -271,7 +276,11 @@ function SeccionEntidad({ ent, existingList, onChange, resetKey }) {
 // ── Componente principal ──────────────────────────────────────────────
 
 export default function Importador() {
-  const { get, importarEntidades } = useData()
+  const { get, config, importarEntidades } = useData()
+  /* El Importador cruza tres secciones: clientes es base, proveedores es de
+     Compras, productos e insumos son de Stock. Ofrecer importar a una sección
+     apagada sería cargar datos en una pantalla que el usuario no puede abrir. */
+  const entidades = ENTIDADES.filter(e => moduloActivo(config(), e.modulo))
 
   // Estado de texto por sección (manejado internamente en cada SeccionEntidad)
   // El padre solo necesita el texto para computar totales globales
@@ -381,7 +390,7 @@ export default function Importador() {
 
       {/* Secciones por entidad */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-        {ENTIDADES.map(ent => (
+        {entidades.map(ent => (
           <SeccionEntidad
             key={ent.key}
             ent={ent}

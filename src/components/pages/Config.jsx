@@ -854,6 +854,9 @@ export default function Config() {
           <p>Cargá las <b>categorías y modalidades que usás</b>. Después las elegís con un clic — menos escribir, más vender.</p>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 16 }}>
+          {/* Las listas de una sección apagada no se editan acá: serían opciones
+              para pantallas que el usuario no tiene. */}
+          {activos.has('stock') && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <ListEditor label="Categorías de productos" icon="fa-tag" accentColor="#F2762E"
               items={c.productCats || []} onAdd={v => handleListAdd('productCats', v)} onRemove={i => handleListRemove('productCats', i)} />
@@ -882,12 +885,19 @@ export default function Config() {
               )
             })()}
           </div>
-          <ListEditor label="Categorías de insumos" icon="fa-boxes-stacking" accentColor="#0891B2"
-            items={c.insumoCats || []} onAdd={v => handleListAdd('insumoCats', v)} onRemove={i => handleListRemove('insumoCats', i)} />
-          <ListEditor label="Unidades de medida" icon="fa-ruler" accentColor="#059669"
-            items={c.units || []} onAdd={v => handleListAdd('units', v)} onRemove={i => handleListRemove('units', i)} />
-          <ListEditor label="Modalidades de entrega" icon="fa-truck" accentColor="#D97706"
-            items={c.deliveryModes || []} onAdd={v => handleListAdd('deliveryModes', v)} onRemove={i => handleListRemove('deliveryModes', i)} />
+          )}
+          {activos.has('stock') && (
+            <ListEditor label="Categorías de insumos" icon="fa-boxes-stacking" accentColor="#0891B2"
+              items={c.insumoCats || []} onAdd={v => handleListAdd('insumoCats', v)} onRemove={i => handleListRemove('insumoCats', i)} />
+          )}
+          {activos.has('stock') && (
+            <ListEditor label="Unidades de medida" icon="fa-ruler" accentColor="#059669"
+              items={c.units || []} onAdd={v => handleListAdd('units', v)} onRemove={i => handleListRemove('units', i)} />
+          )}
+          {activos.has('entregas') && (
+            <ListEditor label="Modalidades de entrega" icon="fa-truck" accentColor="#D97706"
+              items={c.deliveryModes || []} onAdd={v => handleListAdd('deliveryModes', v)} onRemove={i => handleListRemove('deliveryModes', i)} />
+          )}
           {(c.customLists || []).map((cl, idx) => {
             const COLORS = ['#E0458A','#F2994A','#06B6D4','#F59E0B','#10B981','#EF4444']
             return (

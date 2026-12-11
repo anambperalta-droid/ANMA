@@ -128,16 +128,48 @@ export function rutaActiva(cfg, path) {
  */
 export function ordenSugerido(rubro, tipoVenta) {
   const peso = { ventas: 100, stock: 90, compras: 50, entregas: 20, seguimiento: 10 }
-  // Quien revende o repone todo el tiempo vive en Compras.
-  if (rubro === 'almacen' || rubro === 'tecnologia') peso.compras = 80
+  // Un almacén vive de reponer: la pregunta de todos los días es a cuánto
+  // compró, no cuánto tiene. Es el único rubro donde Compras le gana a Stock.
+  if (rubro === 'almacen') peso.compras = 95
+  else if (rubro === 'tecnologia') peso.compras = 80
   // Vender a otros comercios casi siempre significa despachar.
-  if (tipoVenta === 'mayorista' || tipoVenta === 'ambos') peso.entregas = 70
+  if (tipoVenta === 'mayorista' || tipoVenta === 'ambos') peso.entregas = 85
   return [...MODULOS].sort((a, b) => peso[b.id] - peso[a.id])
 }
 
 /** El módulo que se marca por default en la pregunta del onboarding. */
 export function moduloSugerido(rubro, tipoVenta) {
   return ordenSugerido(rubro, tipoVenta)[0]?.id || 'ventas'
+}
+
+/**
+ * La pregunta del onboarding: con qué arranca, además de pedidos y cobros.
+ *
+ * Ventas queda afuera de la elección a propósito. En los doce casos de rubro por
+ * tipo de venta daba encendido, y cargar un pedido es cómo ANMA se prueba en la
+ * primera sesión: ofrecerlo como opción es ofrecer apagar la columna. Se puede
+ * apagar igual más tarde desde Configuración, que es donde esa decisión se toma
+ * a conciencia y no de apuro.
+ *
+ * Es ELECCIÓN ÚNICA. Cinco casillas para tildar reproducen el problema que
+ * venimos a resolver: la primera pantalla vuelve a pedir que entiendas todo
+ * junto. Una sola decisión de tres segundos, y el resto son puertas.
+ */
+export function opcionesFoco(rubro, tipoVenta) {
+  return ordenSugerido(rubro, tipoVenta).filter(m => m.id !== 'ventas')
+}
+
+/** Cuál viene marcado. `null` si todavía no eligió rubro. */
+export function focoSugerido(rubro, tipoVenta) {
+  if (!rubro) return null
+  return opcionesFoco(rubro, tipoVenta)[0]?.id || 'stock'
+}
+
+/** Lo que se guarda en `cfg.modulos` a partir del foco elegido. */
+export function modulosDesdeFoco(foco) {
+  // 'solo-ventas' es una opción explícita: arranca con lo mínimo.
+  if (!foco || foco === 'solo-ventas') return normalizarModulos(['ventas'])
+  return normalizarModulos(['ventas', foco])
 }
 
 /**
