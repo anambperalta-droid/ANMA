@@ -47,6 +47,27 @@ Infra compartida: **un solo proyecto Supabase** (`paxsvjdimqlfxnlipplx`) — Aut
 3. **`MP_ACCESS_TOKEN`** vive solo en env vars de Vercel (server-side). Nunca en el cliente ni en `.env` versionado.
 4. **`service_role` key** de Supabase: solo en funciones serverless (`api/`), nunca en el cliente.
 5. **`stockDeducted: true`** es el patrón correcto para idempotencia — el flag persiste en el presupuesto. NO usar la comparación de transición `wasQualifying` (no previene doble deducción en ciclos draft→qualifying→draft→qualifying).
+6. **Un permiso mal escrito no se nota desde la cuenta del dueño.** `can()` le devuelve `true` a `owner` sin mirar la lista, así que `'catalogo.vew'` abre todo igual para Ana y le cierra la pantalla al empleado, sin error. Correr `npm run test:permisos` después de tocar permisos: chequea el vocabulario contra el fuente en los dos sentidos.
+7. **Ojo con el rol `operator`: hoy promete más de lo que aplica.** De los 17 permisos declarados en `OPERATOR_PERMS`, **8 no gatean nada** porque ningún `can()` los pregunta — cambiar el estado de un pedido, registrar un cobro, crear y editar clientes, editar envíos, mandar WhatsApp. El operador puede hacer todo eso. Están listados con su motivo en `DECLARADOS_SIN_USO` de `scripts/test-permisos.mjs`. Si se decide restringir alguno, se gatea con `can()` y se saca de esa lista.
+
+---
+
+## Tests
+
+No hay runner de tests en el proyecto; son dos scripts de Node que corren solos
+y salen con código 1 si algo falla.
+
+```
+npm test              # los dos
+npm run test:modulos  # reparto central + mini apps (57 asserts)
+npm run test:permisos # vocabulario de permisos (6 asserts)
+```
+
+Los dos leen **el código fuente**, no una copia de la configuración. Existen
+por un modo de fallar que ya apareció varias veces acá: un identificador que
+deja de coincidir — el id de una mini app, el de una solapa, el de un permiso —
+y algo desaparece de la pantalla sin error, sin build roto y sin forma de
+notarlo salvo mirando.
 
 ---
 
