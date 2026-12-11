@@ -4,6 +4,7 @@ import { Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-
 import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
 import { applyThemeColors } from '../../lib/theme'
+import { moduloDeRuta, getModulo, moduloActivo, normalizarModulos, modulosActivos, rutaActiva } from '../../lib/modulos'
 import { TaskFabProvider, useTaskFab } from '../../context/TaskFabContext'
 import { PrivacyProvider } from '../../context/PrivacyContext'
 import Sidebar from './Sidebar'
@@ -243,9 +244,52 @@ function NoAccess() {
   )
 }
 
+/* Puerta de módulo apagado. NO es un candado: en el eje necesidad no hay nada
+   que comprar, así que prometer "pagá y se abre" sería mentir. Se activa acá
+   mismo y los datos que hubiera quedan intactos. */
+function ModuloCerrado({ moduloId }) {
+  const { config, updateConfig } = useData()
+  const mod = getModulo(moduloId)
+  if (!mod) return null
+  const activar = () => {
+    const actuales = [...modulosActivos(config())]
+    updateConfig({ modulos: normalizarModulos([...actuales, moduloId]) })
+  }
+  return (
+    <div style={{ maxWidth: 480, margin: '48px auto', padding: '0 20px', textAlign: 'center' }}>
+      <div style={{
+        width: 56, height: 56, borderRadius: 16, margin: '0 auto 16px',
+        background: mod.tone, color: '#fff',
+        display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24,
+      }}><i className={`fa ${mod.fa}`} /></div>
+      <div style={{ fontSize: 19, fontWeight: 700, color: 'var(--txt)', marginBottom: 8 }}>
+        {mod.label} está apagado
+      </div>
+      <div style={{ fontSize: 13.5, color: 'var(--txt2)', lineHeight: 1.6, marginBottom: 20 }}>
+        {mod.desc} Lo activás ahora y, si ya habías cargado datos acá, siguen todos
+        donde estaban.
+      </div>
+      <button className="btn btn-primary" onClick={activar}>
+        <i className="fa fa-plus" /> Activar {mod.label}
+      </button>
+      <div style={{ fontSize: 12, color: 'var(--txt3)', marginTop: 14 }}>
+        También se prende y apaga desde Configuración · Secciones.
+      </div>
+    </div>
+  )
+}
+
 function Guard({ perm, children }) {
   const { can } = useAuth()
-  return can(perm) ? children : <NoAccess />
+  const { config } = useData()
+  const loc = useLocation()
+  if (!can(perm)) return <NoAccess />
+  /* Las rutas de los módulos no se desmontan: un link de WhatsApp o del Portal
+     del Cliente a una pantalla apagada tiene que caer en la puerta, no en 404
+     ni en "acceso restringido", que diría algo falso sobre el permiso. */
+  const mod = moduloDeRuta(loc.pathname)
+  if (mod && !moduloActivo(config(), mod)) return <ModuloCerrado moduloId={mod} />
+  return children
 }
 
 function AdminGuard({ children }) {
@@ -380,6 +424,9 @@ function AppShellInner() {
   }, [])
 
   const goSheet = (path) => { setMoreSheet(false); nav(path) }
+  /* Mismo criterio que la sidebar: una sección apagada no se ofrece desde la
+     hoja de más opciones. La ruta sigue existiendo para los links externos. */
+  const rutaOk = (path) => rutaActiva(config(), path)
 
   return (
     <div style={{ display: 'flex', width: '100vw', height: '100vh', overflow: 'clip' }}>
@@ -430,19 +477,19 @@ function AppShellInner() {
       {focusMode && <FocusOverlay />}
       <BottomNav onMore={() => setMoreSheet(true)} />
       <BottomSheet open={moreSheet} onClose={() => setMoreSheet(false)} title="Más opciones">
-        {can('insumo.view') && (
+        {can('insumo.view') && rutaOk('/insumos') && (
           <BottomSheetItem icon="fa-cubes" label="Insumos" sub="Materias primas y componentes" onClick={() => goSheet('/insumos')} />
         )}
-        {can('proveedor.view') && (
+        {can('proveedor.view') && rutaOk('/proveedores') && (
           <BottomSheetItem icon="fa-industry" label="Proveedores" sub="Gestión de proveedores" onClick={() => goSheet('/proveedores')} />
         )}
-        {can('proveedor.view') && (
+        {can('proveedor.view') && rutaOk('/compras') && (
           <BottomSheetItem icon="fa-cart-shopping" label="Compras" sub="Gastos a proveedores por mes" onClick={() => goSheet('/compras')} />
         )}
-        {can('logistica.view') && (
+        {can('logistica.view') && rutaOk('/logistica') && (
           <BottomSheetItem icon="fa-truck-fast" label="Logística" sub="Envíos y entregas" onClick={() => goSheet('/logistica')} />
         )}
-        {can('mensajes.view') && (
+        {can('mensajes.view') && rutaOk('/mensajes') && (
           <BottomSheetItem icon="fa-brands fa-whatsapp" label="Mensajes WA" sub="Plantillas y envíos" onClick={() => goSheet('/mensajes')} iconBg="#DCFCE7" iconColor="#16A34A" />
         )}
         {can('config.access') && (

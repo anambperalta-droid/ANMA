@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
@@ -12,6 +12,7 @@ import { SITES, CURRENT_SITE, sendInvite } from '../../lib/invites'
 import { flushSync } from '../../lib/sync'
 import { TIPOS_VENTA, RUBROS, getCategoriesForRubro, catsMatchAnyRubroPreset, isGenericOrEmptyCats } from '../../lib/rubros'
 import { getSuggestedSubtitle } from '../../lib/voice'
+import { MODULOS, MODULO_IDS, modulosActivos, normalizarModulos } from '../../lib/modulos'
 
 /* ── Modal de confirmación destructiva ── */
 function DeleteConfirmModal({ title, message, onConfirm, onClose }) {
@@ -164,7 +165,10 @@ export default function Config() {
   const toast   = useToast()
   const confirm = useConfirm()
   const nav     = useNavigate()
-  const [tab, setTab] = useState('identidad')
+  /* ?tab=secciones permite linkear derecho desde la sidebar y desde la puerta
+     de un módulo apagado, sin que el usuario tenga que buscar la pestaña. */
+  const [searchParams] = useSearchParams()
+  const [tab, setTab] = useState(() => searchParams.get('tab') || 'identidad')
   const c = config()
 
   const [bname, setBname] = useState(c.businessName || '')
@@ -506,6 +510,8 @@ export default function Config() {
     })
   }
 
+  // Secciones activas: sin `cfg.modulos` están todas (workspaces previos).
+  const activos = modulosActivos(c)
   const userName = (c.email || '').split('@')[0] || 'Administrador'
 
   const canManageTeam = isGlobalAdmin || role === 'owner'
@@ -523,7 +529,11 @@ export default function Config() {
     { id: 'identidad',     icon: 'fa-building',        label: 'Identidad y contacto', short: 'Marca' },
     { id: 'comercial',     icon: 'fa-dollar-sign',     label: 'Comercial',            short: 'Ventas' },
     { id: 'listas',        icon: 'fa-list',            label: 'Listas',               short: 'Listas' },
-    { id: 'modulos',       icon: 'fa-sliders',         label: 'Módulos',              short: 'Extras' },
+    { id: 'secciones',     icon: 'fa-table-cells-large', label: 'Secciones',          short: 'Secciones' },
+    /* Era 'Módulos'. Se renombró a 'Opciones' porque son feature flags, no
+       secciones de la app: con el nombre viejo había dos cosas distintas
+       llamándose igual en la misma pantalla. */
+    { id: 'opciones',      icon: 'fa-sliders',         label: 'Opciones',             short: 'Opciones' },
     { id: 'pagos',         icon: 'fa-credit-card',     label: 'Pagos',                short: 'Pagos' },
     { id: 'integraciones', icon: 'fa-plug',            label: 'Integraciones',        short: 'Conex.' },
     { id: 'equipo',        icon: 'fa-user-plus',       label: 'Equipo',               short: 'Equipo' },
@@ -892,7 +902,79 @@ export default function Config() {
         </div>
       </>)}
 
-      {tab === 'modulos' && (<>
+      {tab === 'secciones' && (<>
+        <div className="cfg-coach" style={{ maxWidth: 900 }}>
+          <i className="fa fa-lightbulb" />
+          <p>Dejá prendido <b>solo lo que usás</b>. Lo que apagues sale de la barra lateral; los datos que ya cargaste no se tocan y al volver a prenderlo está todo donde estaba.</p>
+        </div>
+        <div style={{ maxWidth: 900 }}>
+          <div className="feat-grid">
+          {MODULOS.map(m => {
+            const active = activos.has(m.id)
+            const toggle = () => {
+              const next = active
+                ? [...activos].filter(x => x !== m.id)
+                : [...activos, m.id]
+              updateConfig({ modulos: normalizarModulos(next) }); flushSync()
+            }
+            return (
+              <div key={m.id} onClick={toggle} style={{
+                display: 'flex', alignItems: 'center', gap: 14, cursor: 'pointer',
+                padding: '14px 18px', background: 'var(--surface)',
+                border: `1.5px solid ${active ? 'var(--border2)' : 'var(--border)'}`,
+                borderRadius: 13, transition: 'border-color .2s', userSelect: 'none',
+              }}>
+                <div style={{
+                  width: 40, height: 40, borderRadius: 11, flexShrink: 0,
+                  background: active ? m.tone : 'var(--surface2)',
+                  color: active ? '#fff' : 'var(--txt4)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16,
+                  transition: 'background .2s, color .2s',
+                }}>
+                  <i className={`fa ${m.fa}`} />
+                </div>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontWeight: 700, fontSize: 13.5, color: 'var(--txt)' }}>{m.label}</div>
+                  <div style={{ fontSize: 11.5, color: 'var(--txt3)', marginTop: 3, lineHeight: 1.4 }}>{m.desc}</div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 7 }}>
+                    {m.pantallas.map(pn => (
+                      <span key={pn} style={{
+                        fontSize: 10.5, color: 'var(--txt2)', background: 'var(--surface2)',
+                        border: '1px solid var(--border2)', borderRadius: 6, padding: '1px 7px',
+                      }}>{pn}</span>
+                    ))}
+                  </div>
+                </div>
+                <div style={{
+                  width: 46, height: 26, borderRadius: 13, flexShrink: 0, position: 'relative',
+                  background: active ? m.tone : 'var(--border2)', transition: 'background .22s',
+                }}>
+                  <span style={{
+                    position: 'absolute', top: 4, left: active ? 24 : 4,
+                    width: 18, height: 18, borderRadius: '50%', background: '#fff',
+                    transition: 'left .22s', boxShadow: '0 1px 3px rgba(0,0,0,.2)',
+                  }} />
+                </div>
+              </div>
+            )
+          })}
+          </div>
+          {!activos.has('stock') && (
+            <div style={{ marginTop: 14, padding: '12px 16px', background: 'var(--surface2)', border: '1px solid var(--border2)', borderRadius: 12, fontSize: 12.5, color: 'var(--txt2)', display: 'flex', gap: 10, lineHeight: 1.55 }}>
+              <i className="fa fa-circle-info" style={{ color: 'var(--txt3)', fontSize: 15, flexShrink: 0, marginTop: 2 }} />
+              <span>Con <b>Stock</b> apagado, marcar un pedido como entregado ya no descuenta unidades. Los pedidos se cargan igual, escribiendo el detalle a mano.</span>
+            </div>
+          )}
+          {activos.size === 0 && (
+            <div style={{ marginTop: 14, padding: '12px 16px', background: 'var(--red-lt)', border: '1px solid rgba(220,38,38,.3)', borderRadius: 12, fontSize: 12.5, color: 'var(--txt2)', display: 'flex', gap: 10, lineHeight: 1.55 }}>
+              <i className="fa fa-triangle-exclamation" style={{ color: 'var(--red)', fontSize: 15, flexShrink: 0, marginTop: 2 }} />
+              <span>Sin ninguna sección prendida te queda el Dashboard y Clientes. Es válido si usás ANMA solo como agenda, pero no vas a poder cargar pedidos.</span>
+            </div>
+          )}
+        </div>
+      </>)}
+
+      {tab === 'opciones' && (<>
         <div className="cfg-coach" style={{ maxWidth: 900 }}>
           <i className="fa fa-lightbulb" />
           <p>Activá <b>solo lo que necesitás</b>. La app se adapta a cómo trabajás vos — menos ruido, más foco.</p>

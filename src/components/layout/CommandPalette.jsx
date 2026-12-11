@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useData } from '../../context/DataContext'
+import { rutaActiva } from '../../lib/modulos'
 import { fmt, fmtDate, STATUS_MAP } from '../../lib/storage'
 
 export default function CommandPalette({ onClose }) {
@@ -8,7 +9,7 @@ export default function CommandPalette({ onClose }) {
   const [sel, setSel] = useState(0)
   const inputRef = useRef()
   const nav = useNavigate()
-  const { get } = useData()
+  const { get, config } = useData()
 
   useEffect(() => { inputRef.current?.focus() }, [])
 
@@ -43,7 +44,12 @@ export default function CommandPalette({ onClose }) {
     path: `/pedido/${b.id}`,
   }))
 
-  const all = [...pages, ...clients, ...prods, ...budgets]
+  /* Las secciones apagadas no se ofrecen acá tampoco: buscar "Logística" y que
+     te lleve a una puerta cerrada es peor que no encontrarla. Los resultados de
+     datos (clientes, productos, pedidos) se filtran por su ruta destino. */
+  const cfgActual = config()
+  const visible = (x) => !x.path || rutaActiva(cfgActual, x.path)
+  const all = [...pages, ...clients, ...prods, ...budgets].filter(visible)
   const lq = q.toLowerCase()
   const results = q
     ? all.filter(i => i.label.toLowerCase().includes(lq) || (i.sub || '').toLowerCase().includes(lq)).slice(0, 12)

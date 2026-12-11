@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useData } from '../../context/DataContext'
 import { useAuth } from '../../context/AuthContext'
+import { moduloActivo } from '../../lib/modulos'
 import { useToast } from '../../context/ToastContext'
 import { useConfirm } from '../../context/ConfirmContext'
 import { fmt, fmtDate, MONTHS, STATUS_MAP, STATUS_CLS, PAY_STATUS_MAP, PAY_STATUS_CLS, db, dbW } from '../../lib/storage'
@@ -1132,16 +1133,20 @@ export default function Historial() {
       return !yaEnVencidos.has(b.id)
     })
 
+    /* Con la sección Stock apagada el usuario no ve Productos ni Insumos: una
+       señal de stock crítico apuntaría a una pantalla que no está, y sumaría al
+       contador de "Hoy importa" un item que no se puede abrir. */
     let stockCriticoCount = 0
-    ;(products || []).forEach(p => {
+    const stockOn = moduloActivo(c, 'stock')
+    ;(stockOn ? (products || []) : []).forEach(p => {
       if (p.variants?.length) {
         p.variants.forEach(v => { if ((Number(v.minStock) || 0) > 0 && (Number(v.stock) || 0) <= (Number(v.minStock) || 0)) stockCriticoCount++ })
       } else if ((p.minStock || 0) > 0 && (p.stock || 0) <= p.minStock) stockCriticoCount++
     })
-    ;(insumos || []).forEach(i => { if (i.minStock > 0 && (i.stock || 0) <= i.minStock) stockCriticoCount++ })
+    ;(stockOn ? (insumos || []) : []).forEach(i => { if (i.minStock > 0 && (i.stock || 0) <= i.minStock) stockCriticoCount++ })
 
     return { proximasEntregas, sinCobrar7d, stockCriticoCount }
-  }, [budgets, products, insumos, cobrosVencidos])
+  }, [budgets, products, insumos, cobrosVencidos, c])
 
   /* "Hoy importa" contaba la suma de las cinco listas, y un mismo pedido podia
      estar en varias: el numero salia mas alto que la cantidad real de pedidos

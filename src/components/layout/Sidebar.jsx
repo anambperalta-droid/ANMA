@@ -6,6 +6,7 @@ import { useData } from '../../context/DataContext'
 import { useTaskFab } from '../../context/TaskFabContext'
 import { usePrivacy } from '../../context/PrivacyContext'
 import { prefetchRoute } from '../../lib/routes'
+import { modulosActivos, moduloDeRuta, MODULO_IDS } from '../../lib/modulos'
 import InstallButton from './InstallButton'
 
 // Theme helpers — comparten localStorage con Topbar (misma clave 'anma_theme').
@@ -20,6 +21,8 @@ function readTheme() {
 
 // `perm` define quién ve cada entrada (owner ve todo, operator solo los que coincidan).
 // `ownerOnly: true` = oculto para operator siempre.
+// Qué módulo cubre cada entrada no se declara acá: sale de la ruta vía
+// moduloDeRuta(), así la lista de rutas vive en un solo lugar (lib/modulos.js).
 const NAV_GROUPS = [
   {
     id: 'ventas', label: 'Ventas', collapsible: false,
@@ -100,6 +103,8 @@ export default function Sidebar({ open, onClose, collapsed }) {
     onClose()
   }
   const c = config()
+  // Módulos activos: sin `cfg.modulos` están todos (workspaces previos).
+  const activos = modulosActivos(c)
   const name = c.businessName || 'ANMA'
   const sub = c.subtitle || 'Tu negocio en un solo lugar'
   const email = c.email || ''
@@ -147,6 +152,10 @@ export default function Sidebar({ open, onClose, collapsed }) {
           const visibleItems = group.items.filter(item => {
             if (role === 'operator' && item.ownerOnly) return null
             if (role === 'operator' && item.perm && !can(item.perm)) return null
+            // Módulo apagado = la entrada no se dibuja. La ruta sigue viva: un
+            // link externo cae en la puerta de activar, no en un error.
+            const mod = moduloDeRuta(item.path)
+            if (mod && !activos.has(mod)) return null
             return true
           })
           if (visibleItems.length === 0) return null
@@ -179,6 +188,14 @@ export default function Sidebar({ open, onClose, collapsed }) {
                   <button type="button" className="sb-item" data-tip="Backup" onClick={doBackup}>
                     <i className="fa fa-cloud-arrow-down" /><span className="sb-lbl">Backup de datos</span>
                   </button>
+                  {/* Sin esta entrada, lo apagado solo se reencuentra entrando a
+                      Configuración a buscar algo que no se sabe que existe. */}
+                  {activos.size < MODULO_IDS.length && (
+                    <button type="button" className="sb-item" data-tip="Agregar secciones"
+                      onClick={() => goTo('/config?tab=modulos')}>
+                      <i className="fa fa-plus" /><span className="sb-lbl">Agregar secciones</span>
+                    </button>
+                  )}
                 </>
               )}
             </div>

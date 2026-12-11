@@ -1,0 +1,259 @@
+# Mapeo de mini apps por necesidad · 11/12/2026
+
+Derivado del código en `main` (`9337281`), no de memoria. Es el insumo para la
+decisión de qué eje manda; todavía no hay código escrito para esto.
+
+## 0. Los diagramas
+
+- **Árbol por necesidad (este mapeo, dibujado):** https://claude.ai/artifact/MFCLbE3MxKiEjtEL2TeT9p
+- Árbol de versiones por tiers, 23/10: https://claude.ai/artifact/C9hnLjK8aY7b42D3soRfxM
+- Mapa datos + features + tiers, 23/10: https://claude.ai/artifact/1boj88fPNtmhHcSb9cKAo4
+
+Los dos del 23/10 están sobre el **eje precio** y sus precios quedaron viejos
+(proponían Basic gratis / Inter $8.900 / Premium $18.900; hoy la landing vende un
+solo precio de $120.000 + $30.000 por mes). Lo que sigue valiendo de ahí es la
+raíz: el inventario de lo ya construido.
+
+---
+
+## 1. Las 15 rutas de hoy
+
+`src/components/layout/AppShell.jsx:403-422`. Trece pantallas en la sidebar más
+`/mi-cuenta`, `/admin` y los redirects de compatibilidad.
+
+| Ruta | Pantalla | Lee de | Módulo propuesto |
+|---|---|---|---|
+| `/` | Dashboard (`Historial.jsx`) | budgets, clients, products, insumos, compras | **Base** |
+| `/clientes` | Clientes | clients, budgets | **Base** |
+| `/config` | Configuración | todo | **Base** |
+| `/guia` | Guía de uso | — | **Base** |
+| `/mi-cuenta` | Mi cuenta | — | **Base** |
+| `/importador` | Importador | clientes, proveedores, productos, insumos | **Base** (pestañas filtradas) |
+| `/pedido`, `/presupuesto` | Nuevo pedido | budgets, clients, products | **Ventas** |
+| `/catalogo` | Productos | products, suppliers | **Stock** |
+| `/insumos` | Insumos | insumos | **Stock** |
+| `/proveedores` | Proveedores | suppliers, compras, budgets, products | **Compras** |
+| `/compras` | Compras | compras, suppliers, products | **Compras** |
+| `/logistica` | Logística | shipments, tariffs, budgets, clients | **Entregas** |
+| `/mensajes` | Mensajes WA | waTemplates, budgets, clients | **Seguimiento** |
+| `/admin` | Admin global | — | fuera (solo global admin) |
+
+Base = 6 rutas. El comercio que solo quiere controlar stock queda con 8
+(base + Stock) en lugar de 15.
+
+---
+
+## 2. Los cinco módulos
+
+| Módulo | La frase del usuario | Pantallas | Entidades propias |
+|---|---|---|---|
+| **Ventas** | "Quiero armar pedidos y cobrar" | Nuevo pedido | budgets |
+| **Stock** | "Quiero saber qué tengo" | Productos, Insumos | products, insumos, stockMoves |
+| **Compras** | "Quiero saber a quién le compro y a cuánto" | Proveedores, Compras | suppliers, compras |
+| **Entregas** | "Quiero saber qué despaché" | Logística | shipments, tariffs |
+| **Seguimiento** | "No quiero perder el contacto" | Mensajes WA | waTemplates |
+
+Nota sobre Seguimiento: los botones de WhatsApp dentro de un pedido y en la
+ficha del cliente viven en el Dashboard y en Clientes, o sea en la base. El
+módulo es la pantalla de **plantillas y envío**, que es otra cosa y es de la
+segunda semana, no del primer día.
+
+---
+
+## 3. Los cruces reales entre módulos
+
+Lo que encontré leyendo, ordenado de más a menos problemático.
+
+### 3.1 El descuento de stock vive en el Dashboard, no en Stock
+
+`deductStockForOrder` y `restoreStockForOrder` se llaman **diez veces desde
+`Historial.jsx`** (líneas 1394, 1400, 1427, 1449, 1490, 1514, 1543, 1549, 2998).
+Cambiar el estado de un pedido o registrar un pago toca el stock de productos y
+descuenta `dispatchInsumos`.
+
+Es decir: el acoplamiento Ventas ↔ Stock está en la **base**. Si Stock está
+apagado, marcar un pedido como entregado seguiría moviendo stock de productos
+que el usuario no ve. Las dos llamadas tienen que quedar detrás del módulo. Es
+el único acoplamiento que obliga a tocar lógica, no solo visibilidad.
+
+### 3.2 El Importador cruza tres módulos
+
+`Importador.jsx:9-42` tiene cuatro entidades: clientes (base), proveedores
+(Compras), productos e insumos (Stock). Va en la base con las pestañas
+filtradas por módulo activo, no dentro de Compras.
+
+### 3.3 Hay links que caerían en el vacío
+
+La tarjeta "Stock crítico" del Dashboard (`Historial.jsx:2017`) navega a
+`/catalogo`. Compras tiene deep-link `?prov=&new=1`. El Portal del Cliente y los
+links de WhatsApp apuntan a rutas que pueden ser de un módulo apagado.
+
+Conclusión: **las rutas siguen vivas siempre.** Una pantalla de módulo apagado
+muestra la puerta de activar, no `NoAccess`. Y las señales del Dashboard que
+apuntan a un módulo apagado no se dibujan.
+
+### 3.4 Configuración cruza todo, y el nombre "Módulos" ya está tomado
+
+`Config.jsx:523-530` tiene ocho pestañas, y una se llama ya **"Módulos"**
+(`id: 'modulos'`, short "Extras"): son los cuatro feature flags de
+`FEATURE_FLAGS` (costo interno, margen en tabla, descuento por cliente, notas
+internas). No son módulos en este sentido. Hay que renombrar esa pestaña antes
+de usar la palabra, o la Configuración va a tener dos cosas distintas con el
+mismo nombre.
+
+Además: Logística lee `tariffs` de Config, y Mensajes lee `waTemplates`. Las
+secciones de Configuración también se filtran por módulo.
+
+### 3.5 Lo que resultó más fácil de lo esperado
+
+- **Nuevo pedido no necesita el catálogo.** Los ítems aceptan texto libre;
+  `productId` es opcional en todos los usos (`Presupuesto.jsx:554`, `1618`,
+  `1702`). Ventas funciona sola.
+- **El Dashboard ya se autoprotege en parte.** "Gastos" y "Resultado operativo"
+  solo se dibujan si `totGastado > 0` (`Historial.jsx:2070-2071`), y "Stock
+  crítico" solo si el contador es mayor que cero. El problema que anticipé —
+  tarjetas en cero afirmando algo falso — es más chico de lo que dije: las
+  tarjetas aparecen por dato, no por módulo. Queda el caso del que tenía
+  Compras cargadas y apaga el módulo.
+- **Compras tolera no tener Proveedores**: `supplierId: supplier?.id || null`
+  (`Compras.jsx:579`). Igual van juntas en un módulo, porque es la misma
+  pregunta del usuario.
+
+---
+
+## 4. Defaults sugeridos por rubro y tipo de venta
+
+Pre-marcan las casillas del onboarding. **No deciden**: el usuario los ve y los
+cambia. Un mayorista de indumentaria sí despacha; un almacén minorista no.
+
+| Rubro | Minorista | Mayorista | Ambos |
+|---|---|---|---|
+| Indumentaria | Ventas, Stock | Ventas, Stock, Compras, Entregas | Ventas, Stock, Compras, Entregas |
+| Tecnología | Ventas, Stock, Compras | Ventas, Stock, Compras, Entregas | Ventas, Stock, Compras, Entregas |
+| Decoración | Ventas, Stock | Ventas, Stock, Compras, Entregas | Ventas, Stock, Compras, Entregas |
+| Almacén | Ventas, Stock, Compras | Ventas, Stock, Compras, Entregas | Ventas, Stock, Compras, Entregas |
+
+**Seguimiento queda apagado en los doce casos.** Se ofrece después del primer
+cobro registrado, que es cuando la pantalla tiene sentido.
+
+Dato existente: `cfg.rubro` y `cfg.tipoVenta` ya se guardan en el onboarding
+(localStorage + `business_profiles.rubro` / `.tipo_venta`). Hoy los consume solo
+Catálogo. El dato de entrada está, no hay que pedir nada nuevo.
+
+---
+
+## 5. Reglas que el mecanismo tiene que respetar
+
+1. **Apagar no borra.** Se apaga la puerta, no el cuarto. Al reencender está todo.
+2. **Las rutas no mueren.** Módulo apagado = puerta de activar, no error.
+3. **Candado para precio, puerta para necesidad.** El candado promete que
+   pagando se abre; en el eje necesidad no hay nada que comprar, así que un
+   candado ahí miente.
+4. **Nada en cero afirmando algo falso.** Si el número sería incorrecto, la
+   tarjeta no se dibuja.
+5. **Sin emojis**, y al sumar plata siempre `totalFinal || total`.
+
+---
+
+## 6. Lo que falta decidir
+
+- **Qué eje manda.** Recomendación: la necesidad manda la pantalla, y el precio
+  queda como un campo dormido del mismo registro de módulos. Hoy hay un solo
+  precio en la landing ($120.000 + $30.000/mes, `index.html:1737`): el eje
+  precio no está vendiendo nada todavía y no puede generar un upgrade porque no
+  hay a dónde subir.
+- **Si Ventas puede apagarse.** Las cinco de arriba son simétricas en el papel,
+  pero un ANMA sin pedidos es una planilla de stock. Mi voto: Ventas se puede
+  apagar, y si se apaga el Dashboard pasa a ser el de Stock.
+- **Dónde se reenciende.** Configuración es lo obvio. La pregunta es si además
+  va una entrada fija al pie de la sidebar ("Agregar módulos"), que es lo que
+  haría que se descubra.
+
+---
+
+## 7. Revisión estratégica del 11/12, y lo que cambió
+
+Tres cosas que no estaban bien pensadas en las secciones de arriba.
+
+### 7.1 Son dos usuarios, no uno
+
+ANMA se vende con **setup llave en mano**: los $120.000 incluyen que Ana
+configure la cuenta y cargue los datos. Entonces la elección de secciones tiene
+**dos usuarios distintos**:
+
+1. **El que prueba solo** (7 días gratis, sin tarjeta). Nadie le explica nada, y
+   es donde se abandona. Acá el valor es que vea poco.
+2. **Ana durante el setup.** Ella está en la conversación. Acá el valor es otro:
+   poder decir "esto hace lo que necesitás y nada más" y dejarlo configurado en
+   dos minutos.
+
+Consecuencia práctica: **el panel de Configuración va primero**, no la pregunta
+del onboarding. El panel sirve desde el día uno incluso con cero altas nuevas, y
+es lo que Ana puede usar caminando Avellaneda. La pregunta del onboarding sirve
+solo cuando haya trials, que hoy casi no hay.
+
+### 7.2 La tabla de 12 casos hacía muy poco trabajo
+
+Mirando los defaults de la sección 4: Ventas y Stock daban encendidos en **12 de
+12**, Seguimiento apagado en **12 de 12**. O sea que de cinco módulos, el rubro
+solo movía **dos** (Compras y Entregas). Una tabla de doce filas para decidir dos
+casillas es maquinaria de más, y además finge que el rubro sabe algo que no sabe.
+
+**Cambio:** el rubro y el tipo de venta **ordenan** las opciones y marcan una
+sugerida (`ordenSugerido()` / `moduloSugerido()` en `src/lib/modulos.js`), pero no
+deciden. La tabla de la sección 4 queda como referencia de criterio, no como
+mecanismo.
+
+### 7.3 La compuerta del stock salió barata
+
+En la sección 3.1 dije que había que tocar las nueve llamadas de `Historial.jsx`.
+Está mal: `deductStockForOrder` y `restoreStockForOrder` viven en
+`DataContext.jsx`, que ya tiene `cfg()` a mano. Son **dos salidas tempranas**, no
+nueve parches. El acoplamiento era real; el arreglo no era caro.
+
+### 7.4 Lo que esto no arregla
+
+Tráfico casi nulo. Esto es trabajo de conversión sobre un embudo sin boca: con
+cero altas, cero personas se abruman con trece pantallas. Sirve igual — sobre
+todo para la conversación de venta cara a cara — pero el cuello de botella sigue
+siendo `DIRECTORIOS_SOFTWARE.md` y salir al distrito de Avellaneda. Que las
+secciones estén listas no mueve esa aguja.
+
+### 7.5 Vocabulario
+
+De cara al usuario se dice **"secciones"**, nunca "módulos" ni "mini apps". Son
+las secciones de la barra lateral, que es lo que el usuario ve y puede
+comprobar. "Mini app" promete apps separadas que no existen. En el código el
+archivo se llama `modulos.js` y da igual.
+
+---
+
+## 8. Lo que quedó construido el 11/12
+
+| Archivo | Qué |
+|---|---|
+| `src/lib/modulos.js` | **Nuevo.** Los 5 módulos, `moduloDeRuta()`, `modulosActivos()`, `rutaActiva()`, `ordenSugerido()`, `normalizarModulos()` |
+| `src/components/pages/Config.jsx` | Pestaña **Secciones** con los cinco toggles. La pestaña vieja "Módulos" pasó a llamarse **"Opciones"** (eran feature flags). Soporta `?tab=secciones` |
+| `src/components/layout/Sidebar.jsx` | Filtra las entradas por sección activa + entrada "Agregar secciones" al pie |
+| `src/components/layout/AppShell.jsx` | `<ModuloCerrado>`: la puerta de activar. `Guard` la usa, así cubre las 8 rutas de módulo en un solo lugar. La hoja "Más opciones" también filtra |
+| `src/components/layout/BottomNav.jsx` | La pestaña de una sección apagada no se dibuja |
+| `src/components/layout/CommandPalette.jsx` | No ofrece pantallas ni resultados de secciones apagadas |
+| `src/context/DataContext.jsx` | La compuerta del stock, dos salidas tempranas |
+| `src/components/pages/Historial.jsx` | `stockCriticoCount` es 0 con Stock apagado: no se dibuja la señal **ni** se suma a "Hoy importa" |
+
+**El guardrail que hace esto seguro de deployar:** si `cfg.modulos` no existe
+— que es el caso de **todos** los workspaces de hoy — están las cinco secciones
+activas. Nadie pierde una pantalla por deployar esto.
+
+**Verificado:** build limpio, 16 de 16 asserts de `modulos.js` corriendo en el
+navegador contra el dev server, y cero errores nuevos de eslint (los 17 que
+quedan en esos archivos son previos).
+
+**Sin verificar:** la UI no se cliquecó con una sesión real — hace falta entrar
+con usuario — así que la pestaña Secciones, la puerta y la sidebar filtrada no se
+vieron funcionando.
+
+**Pendiente de este frente:** la pregunta del onboarding, las pestañas del
+Importador filtradas, las secciones de Configuración que pertenecen a un módulo
+(tarifas de Entregas, plantillas de Seguimiento), y el demo de la landing, que
+muestra las trece pantallas.

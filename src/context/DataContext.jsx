@@ -3,6 +3,7 @@ import { db, dbW, cfg, wCfg, ensureDefaults } from '../lib/storage'
 import { logAudit } from '../lib/audit'
 import { supabase } from '../lib/supabase'
 import { getSyncContext } from '../lib/sync'
+import { moduloActivo } from '../lib/modulos'
 
 const Ctx = createContext()
 
@@ -337,6 +338,8 @@ export function DataProvider({ children }) {
      Crítico para que el inventario virtual no se "evapore" cuando hay
      cancelaciones. */
   const restoreStockForOrder = useCallback((items, dispatchInsumos = [], budgetRef = '', reason = 'cancel') => {
+    // Inversa de deductStockForOrder: misma compuerta, o el stock se "evapora".
+    if (!moduloActivo(cfg(), 'stock')) return
     const today    = new Date().toISOString().slice(0, 10)
     const moves    = db('stockMoves', [])
     const products = db('products', [])
@@ -389,6 +392,12 @@ export function DataProvider({ children }) {
      Lee todos los stores una vez, aplica todos los cambios en memoria, escribe todo
      junto. Minimiza el riesgo de estado parcial si el proceso se interrumpe. */
   const deductStockForOrder = useCallback((items, dispatchInsumos = [], budgetRef = '') => {
+    /* Compuerta del módulo Stock. El acoplamiento Ventas <-> Stock vive en el
+       Dashboard: cambiar el estado de un pedido o registrar un pago llama acá.
+       Si el usuario apagó Stock, no ve Productos ni Insumos, y mover en silencio
+       un stock invisible dejaría números que no puede revisar ni corregir.
+       Se filtra en esta función y en restoreStockForOrder, no en las 9 llamadas. */
+    if (!moduloActivo(cfg(), 'stock')) return
     const today    = new Date().toISOString().slice(0, 10)
     const moves    = db('stockMoves', [])
     const products = db('products', [])

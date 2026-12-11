@@ -1,6 +1,8 @@
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { prefetchRoute } from '../../lib/routes'
+import { useData } from '../../context/DataContext'
+import { rutaActiva } from '../../lib/modulos'
 
 const TABS = [
   { path: '/',            icon: 'fa-house',    label: 'Inicio',    perm: 'dashboard.view' },
@@ -14,12 +16,17 @@ export default function BottomNav({ onMore }) {
   const loc   = useLocation()
   const nav   = useNavigate()
   const { can } = useAuth()
+  const { config } = useData()
+  const cfgActual = config()
 
   return (
     <nav className="bottom-nav" role="navigation" aria-label="Navegación principal">
       {TABS.map((t, i) => {
         // permisos
         if (t.perm && !can(t.perm) && !t.always) return null
+        // sección apagada: la pestaña no se dibuja (la barra queda con menos
+        // slots, que es honesto; "Más" siempre está por `always`)
+        if (t.path && !t.always && !rutaActiva(cfgActual, t.path)) return null
 
         const isActive = t.path
           ? (t.path === '/' ? loc.pathname === '/' : loc.pathname.startsWith(t.path))
