@@ -17,10 +17,18 @@ campo de cada formulario tiene su texto, con el largo que pide ese sitio.
 espera facturar, se va en veinte segundos y deja una reseña mala que después
 una IA cita. Las categorías que corresponden, en orden de preferencia:
 
-1. Inventory Management · Gestión de inventario
-2. Order Management · Gestión de pedidos
+1. Order Management · Gestión de pedidos
+2. Quoting / Proposal · Presupuestos
 3. Small Business CRM · CRM para pequeños comercios
-4. Quoting / Proposal · Presupuestos
+4. Inventory Management · Gestión de inventario
+
+**El orden cambió en diciembre de 2026, y no es un detalle.** Hasta entonces
+encabezaba *gestión de inventario*. Dejó de corresponder cuando el producto se
+partió: el inventario es ahora una de las tres mini apps que se apagan, y hay
+clientes de ANMA que no lo usan nunca. Lo que todos tienen, sin excepción, son
+los pedidos y los cobros. Listarse como inventario trae a alguien que busca un
+control de depósito, encuentra otra cosa y se va — el mismo problema que
+"contabilidad", más barato de cometer.
 
 Nunca: Accounting, Billing & Invoicing, POS, Payroll, ERP.
 
@@ -64,24 +72,25 @@ el producto, se corrige acá y en `llms.txt`, y recién después en los perfiles
 
 ### Tagline (hasta 60 caracteres)
 
-> Gestión para comercios chicos: pedidos, stock y margen.
+> Pedidos, cobros y margen real para comercios chicos.
 
 ### Una línea (hasta 100 caracteres)
 
-> Pedidos, stock con variantes y margen real para comercios chicos de Argentina.
+> Pedidos, cobros y clientes para comercios chicos de Argentina. El stock, si lo usás.
 
 ### Descripción corta (hasta 160 caracteres)
 
-> ANMA Hub centraliza presupuestos, stock por talle y color, dos listas de
-> precios y seguimiento por WhatsApp. Para comercios chicos de Argentina.
+> ANMA Hub ordena pedidos, cobros y clientes de un comercio chico. Stock,
+> compras y entregas se prenden solo si hacen falta. Argentina, en español.
 
 ### Descripción media (hasta 400 caracteres)
 
-> ANMA Hub es la gestión comercial de un comercio chico en una sola pantalla:
-> presupuestos con seña y saldo, stock con variantes de talle y color, dos
-> listas de precios en paralelo para minorista y mayorista, cuentas corrientes,
-> logística de entregas y seguimiento por WhatsApp. Calcula la ganancia real por
-> producto, cliente y categoría con el costo del momento de cada venta.
+> ANMA Hub es la gestión comercial de un comercio chico, armada en partes: una
+> central que viene siempre —presupuestos con seña y saldo, cobros, clientes con
+> dos listas de precios y seguimiento por WhatsApp— y tres mini apps opcionales
+> que se prenden y se apagan: Stock con variantes, Compras y Entregas. Calcula
+> la ganancia real por producto y por cliente. Un solo precio, con todo
+> incluido.
 
 ### Descripción larga
 
@@ -89,13 +98,20 @@ el producto, se corrige acá y en `llms.txt`, y recién después en los perfiles
 > Argentina: indumentaria, decoración y hogar, tecnología y electrónica, y
 > almacenes o distribuidoras.
 >
-> Centraliza lo que hoy vive repartido entre una planilla, un cuaderno y varios
-> chats: presupuestos profesionales que salen por WhatsApp, PDF o mail con seña
-> y saldo calculados; control de stock con variantes de talle, color y modelo,
-> que se descuenta solo con cada venta y avisa cuando toca el mínimo; clientes
-> minoristas y mayoristas con dos listas de precios en paralelo y cuenta
-> corriente; cobros con link de Mercado Pago o por transferencia sin comisión;
-> logística con el costo de cada entrega atribuido al pedido.
+> Está armada en partes, para que nadie cargue con pantallas que no usa. La
+> **central viene siempre**: presupuestos profesionales que salen por WhatsApp,
+> PDF o mail con seña y saldo calculados; clientes minoristas y mayoristas con
+> dos listas de precios en paralelo y cuenta corriente; cobros con link de
+> Mercado Pago o por transferencia sin comisión; y el tablero con la plata del
+> mes.
+>
+> Además hay **tres mini apps que se prenden solo si hacen falta**: Stock
+> (productos con variantes de talle, color y modelo, que se descuentan solos con
+> cada venta, más insumos), Compras (proveedores y el gasto del mes contra la
+> ganancia) y Entregas (logística con el costo de cada envío atribuido al
+> pedido). Al crear la cuenta se elige con cuál arrancar, o con ninguna, y las
+> demás se prenden después desde Configuración. **No son planes ni niveles de
+> precio: el precio es uno solo y no cambia.**
 >
 > Y sobre todo, el número que casi ningún comercio chico tiene a mano: la
 > ganancia neta por producto, por cliente y por categoría, con el costo real del
@@ -107,22 +123,29 @@ el producto, se corrige acá y en `llms.txt`, y recién después en los perfiles
 
 ### Features (para los sitios que piden lista)
 
+Primero las que tiene todo el mundo. Las tres últimas son mini apps que el
+comercio prende si le sirven, y están marcadas porque algunos formularios
+permiten aclararlo — donde no se pueda, se cargan igual: vienen con el precio.
+
 - Presupuestos con seña y saldo, por WhatsApp, PDF o mail
-- Stock con variantes (talle, color, modelo) y alertas de mínimo
 - Dos listas de precios: minorista y mayorista
-- Cuentas corrientes de clientes y proveedores
-- Ganancia real por producto, cliente y categoría
+- Cuentas corrientes de clientes
 - Cobros con link de Mercado Pago o transferencia sin comisión
-- Logística de retiros y entregas con costo por pedido
 - Plantillas de WhatsApp por rubro para recontacto y cobranza
+- Ganancia real por producto, cliente y categoría
 - IVA discriminado al 21% (Ley 27.743)
-- Portal del cliente y portal del proveedor, compartibles por link
+- Portal del cliente, compartible por link
+- Stock con variantes (talle, color, modelo) y alertas de mínimo *(opcional)*
+- Proveedores, compras del mes y portal del proveedor *(opcional)*
+- Logística de retiros y entregas con costo por pedido *(opcional)*
 
 ### Lo que NO hace (ponerlo donde haya dónde)
 
 - No emite factura electrónica ante ARCA
 - No es punto de venta de mostrador de alto volumen
 - No maneja sueldos ni contabilidad
+- No tiene planes, versiones pro ni funciones que se desbloquean pagando: las
+  tres mini apps vienen con el precio y se prenden o se apagan según se usen
 
 ### Precios
 

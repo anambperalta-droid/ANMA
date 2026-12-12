@@ -10,35 +10,63 @@ mide. Sin redes sociales, sin presupuesto y sin esperar que nadie te derive.
 ANMA Hub cubre cuatro rubros: **indumentaria, tecnología, decoración y
 almacén**, y tres tipos de venta: minorista, mayorista y ambos.
 
-**"Ambos canales" es la señal más fuerte que existe.** Un negocio que vende por
-mayor y por menor necesita las dos listas de precios, la cuenta corriente, las
-señas y los pedidos antes de la venta: cuatro funciones del sistema al mismo
-tiempo. Ese es el cliente que paga y se queda.
+> **Esto cambió en diciembre de 2026 y cambia a quién se le puede vender.**
+> ANMA dejó de ser una app entera e igual para todos. Hoy es una **central**
+> que viene siempre —vender, cobrar, clientes, WhatsApp y Dashboard— más tres
+> mini apps que se prenden solo si hacen falta: Stock, Compras y Entregas.
+> Con la central sola se trabaja, y a muchos comercios les alcanza. Antes esta
+> guía descartaba por no tener stock; **eso ya no es motivo de descarte**.
+
+### Lo que califica a cualquiera
+
+Estas cuatro señales son de la central. Con una sola alcanza para que la visita
+valga la pena, sin importar si el negocio maneja mercadería o no.
 
 | Encaja | Función que lo justifica |
 |---|---|
-| Vende **por mayor y por menor** | Dos listas de precios en paralelo |
-| Productos con **talle, color o modelo** | Stock con variantes |
 | **Toma pedidos** antes de cobrar | Presupuesto, seña y saldo |
 | **Coordina por WhatsApp** | Plantillas y seguimiento por rubro |
-| **Envía o entrega** | Logística con costo por pedido |
-| **Le compra a proveedores** seguido | Costo de reposición y margen real |
+| Le **cuesta saber quién le debe** | Cuenta corriente y estado de cobro |
 | Equipo de **1 a 3 personas** | Pensado para quien no tiene administrativo |
+
+**"Ambos canales" sigue siendo la señal más fuerte que existe.** Un negocio que
+vende por mayor y por menor necesita las dos listas de precios, la cuenta
+corriente, las señas y los pedidos antes de la venta: cuatro cosas al mismo
+tiempo. Ese es el cliente que paga y se queda.
+
+### Lo que te dice con cuál mini app arranca
+
+Esto **ya no califica ni descarta**: sirve para saber qué prenderle el primer
+día, que es la pregunta que le vas a hacer en el alta.
+
+| Lo que ves | Con qué arranca |
+|---|---|
+| Productos con **talle, color o modelo**, o se queda sin saber | **Stock** |
+| **Repone seguido** y no sabe si el margen le cierra | **Compras** |
+| **Despacha** o manda a domicilio | **Entregas** |
+| Nada de lo anterior: el cliente se lleva la bolsa | **Solo la central** |
 
 ### A quién no
 
-Descartar rápido es la mitad del trabajo.
+Descartar rápido sigue siendo la mitad del trabajo. Lo que cambió es que ahora
+se descarta por **rubro y por contexto de venta**, no por no tener stock.
 
 | No encaja | Por qué |
 |---|---|
 | Kiosco, supermercado, farmacia | Mostrador de alto volumen: necesitan caja y factura en cada venta |
-| Servicios sin stock | No hay nada que reponer ni variantes |
-| Gastronomía | Fuera de los cuatro rubros |
-| Segunda mano, vintage, piezas únicas | Sin reposición ni variantes |
+| Gastronomía | Fuera de los cuatro rubros que la app configura |
+| Servicios puros | No hay rubro para eso: el onboarding pide uno de los cuatro |
 | Distribuidores grandes (SA, SRL con depósito) | Ya tienen ERP; el ciclo de venta es de meses |
 | Locales en shopping o franquicias | El sistema lo decide la marca, no el local |
 
----
+**Los que volvieron a la lista de "sí".** Antes se descartaban por no tener
+stock ni reposición, y hoy la central les sirve igual:
+
+- **Piezas únicas, vintage, segunda mano** dentro de deco o indumentaria: no
+  reponen nada, pero presupuestan, cobran una seña y persiguen el saldo.
+- **Pedidos a encargo y a medida**: toda la plata está en el seguimiento del
+  cobro, que es central.
+- **El que vende poco volumen y caro**: pocas operaciones, cada una importante.
 
 ## 2 · Dónde está
 
@@ -116,6 +144,35 @@ ya genera. Volvés en tres días con algo hecho en la mano, no a insistir.
 > el IVA discriminado para pasarle a tu contador.
 
 Está desarrollado en `anmahub.com/recursos/sistema-de-gestion-y-facturacion`.
+
+---
+
+### La otra objeción, la que antes no tenía respuesta
+
+> **"Es mucho para mí. Yo no manejo stock / no hago envíos / es un sistema
+> muy grande para lo que vendo."**
+
+Antes era el final de la conversación, porque era cierto. Hoy es por donde se
+entra:
+
+> Y tenés razón: la mitad de eso no lo vas a usar nunca. Por eso ANMA te
+> arranca con lo que necesitás y nada más. Lo que viene siempre es cargar el
+> pedido, mandarlo por WhatsApp y saber quién te debe. Stock, compras y
+> entregas son aparte y las prendés el día que te hagan falta, sin pagar nada
+> más. Si no te hacen falta nunca, no las ves nunca.
+
+**Tres cosas que no hay que decir acá**, porque arruinan el argumento:
+
+- **"Módulos"** y **"plan"**: suenan a que después te cobran. Son *mini apps*,
+  y el precio es uno solo con todo adentro.
+- **"Desbloquear"** o **"activar la versión completa"**: no hay versión
+  completa ni incompleta, hay lo que usás y lo que no.
+- No prometerle que arranca con las tres. En el alta elige **una**, o ninguna.
+
+Si querés mostrarlo en vez de contarlo: en `anmahub.com`, la sección **"No a
+todos les hace falta lo mismo"** tiene las cuatro tarjetas y un menú al lado
+que pierde las pantallas de verdad cuando apagás una. Se ve en diez segundos
+desde el celular, parado en el mostrador.
 
 ---
 
@@ -413,7 +470,13 @@ cuando alguien busca alternativas a Excel.
 
 **La categoría importa más que el texto.** En "contabilidad" o "facturación"
 entra gente que espera facturar, se va, y deja una reseña mala. Va en **gestión
-de inventario, gestión de pedidos o CRM para pequeños comercios**.
+de pedidos, presupuestos o CRM para pequeños comercios** — en ese orden.
+
+Hasta diciembre de 2026 el primer lugar lo tenía *gestión de inventario*. Dejó
+de corresponder: el inventario es ahora una de las tres mini apps opcionales, y
+quien busca un inventario puro llega esperando otra cosa. Lo que todo cliente
+de ANMA tiene, sin excepción, son los pedidos y los cobros. El detalle está en
+`DIRECTORIOS_SOFTWARE.md`.
 
 En AlternativeTo, la alternativa que corresponde es **Excel y Google Sheets**.
 
