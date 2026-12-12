@@ -1044,27 +1044,56 @@ body{padding-bottom:76px}
 .paso-num-ch,.paso-num-g{font-size:44px;margin-bottom:2px}
 .cta-banda{padding:15px 30px;font-size:15px}
 section.pq-sec{padding:34px 16px;background:#F5EFE4;border-top:1px solid #E9E1F5}
-.pq-grid{display:grid;grid-template-columns:1fr;gap:16px;max-width:960px;margin:0 auto}
-.pq-card{background:#fff;border:1px solid #E9E1F5;border-radius:16px;padding:24px 22px}
-.pq-card-t{color:#221433;margin:0 0 8px;line-height:1.2;font-size:17px}
-.pq-card-d{color:#6E6383;margin:0;line-height:1.65;font-size:13.5px}
-/* PARA QUIEN · central + 3 mini apps. El menu de al lado cambia de verdad al
-   tocar una tarjeta: con las tres prendidas no se nota nada, asi que la
-   diferencia se muestra en vez de afirmarse. Color por funcion: las cuatro
-   tarjetas usan el mismo violeta de marca y el estado lo dice el texto, no el
-   tinte (sobre el crema los tintes claros dan 1.06:1 y no delimitan). */
+/* PARA QUIEN · central + 3 mini apps.
+
+   Dos cosas que la primera version hacia mal, y son las que desorientaban: la
+   tarjeta se titulaba con la pregunta ("Saber que tengo") mientras el menu de
+   al lado decia el nombre ("STOCK"), o sea dos vocabularios para la misma
+   cosa; y nada decia que las tarjetas se tocan. Ahora el nombre va arriba de
+   todo, como ancla para escanear, y las tres llevan un interruptor dibujado.
+   La central ocupa el ancho y las otras tres van en fila abajo: el "una
+   central y tres mini apps" se ve antes de leer una palabra.
+
+   Color por funcion: violeta de marca en todo, y el estado lo dicen el
+   interruptor, el icono y el texto, nunca un tinte claro solo (sobre el crema
+   dan 1.06:1 y no delimitan). */
 .pq-layout{display:grid;grid-template-columns:1fr;gap:18px;max-width:960px;margin:0 auto}
-.pq-card-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:12px}
-.pq-ico{width:44px;height:44px;border-radius:13px;background:#652BDF;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;box-shadow:0 8px 20px -6px rgba(100,41,209,.5)}
-.pq-card-head-txt{min-width:0}
-.pq-badge,.pq-state{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:0 0 5px;padding:2px 7px;border-radius:5px;background:#F1EBFD;color:#4718AE}
-.pq-pick.is-off .pq-state{background:#EFEAF7;color:#574A6B}
-.pq-pick.is-off .pq-ico{background:#8E85A3;box-shadow:none}
-.pq-pantallas{color:#7A6F8C;font-size:12px;margin:10px 0 0;line-height:1.5}
-.pq-pick{display:block;width:100%;text-align:left;font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;border:1px solid #E9E1F5;transition:border-color .15s,box-shadow .15s}
+.pq-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.pq-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.pq-card{background:#fff;border:1px solid #E9E1F5;border-radius:16px;padding:16px 16px 14px}
+.pq-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pq-ico{width:34px;height:34px;border-radius:10px;background:#652BDF;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+.pq-name{font-size:15px;font-weight:700;color:#221433;letter-spacing:-.01em;flex:1;min-width:0}
+.pq-q{font-size:15px;font-weight:600;color:#3B2A55;margin:0 0 8px;line-height:1.35}
+.pq-d{color:#6E6383;font-size:13px;line-height:1.55;margin:0 0 10px}
+/* Las pantallas, como fichas: se cuentan de un vistazo en vez de leerse */
+.pq-chips{display:flex;flex-wrap:wrap;gap:5px}
+.pq-pick .pq-chips{margin-top:auto}
+.pq-chips span{font-size:11.5px;color:#574A6B;background:#F5F1FC;border-radius:6px;padding:3px 8px;white-space:nowrap}
+/* La central: ocupa el ancho, no lleva interruptor y lo dice */
+.pq-card-central{border-color:#D8CBF4;background:linear-gradient(180deg,#FBF9FF,#fff 60%)}
+.pq-card-central .pq-q{font-size:17px;font-weight:700;color:#221433;margin-bottom:10px}
+.pq-always{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#4718AE;background:#F1EBFD;padding:3px 8px;border-radius:999px;flex-shrink:0}
+/* El renglon que avisa que lo de abajo se toca */
+.pq-hint{display:flex;align-items:center;gap:7px;margin:2px 0 0;font-size:12.5px;color:#574A6B;line-height:1.4}
+.pq-hint svg{color:#652BDF;flex-shrink:0}
+.pq-hint span{min-width:0}
+.pq-hint b{color:#221433;font-weight:700}
+/* Las tres que se prenden */
+.pq-pick{display:flex;flex-direction:column;width:100%;text-align:left;font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s}
 .pq-pick.is-on{border-color:#652BDF;box-shadow:0 0 0 1px #652BDF inset}
 .pq-pick:hover{border-color:#652BDF}
 .pq-pick:focus-visible{outline:3px solid #4718AE;outline-offset:2px}
+.pq-sw{width:38px;height:22px;border-radius:999px;background:#652BDF;flex-shrink:0;position:relative;transition:background .18s}
+.pq-sw i{position:absolute;top:3px;left:19px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .18s;box-shadow:0 1px 3px rgba(34,20,51,.3)}
+.pq-pick.is-off .pq-sw{background:#8E85A3}
+.pq-pick.is-off .pq-sw i{left:3px}
+.pq-pick.is-off .pq-ico{background:#E7E3EF;color:#574A6B}
+.pq-pick.is-off .pq-name{color:#574A6B}
+.pq-pick.is-off .pq-q{color:#6E6383;font-weight:500}
+.pq-pick.is-off .pq-d{color:#7A6F8C}
+.pq-pick.is-off .pq-chips span{background:#F2F0F5;color:#6E6383}
+/* El menu de la app */
 .pq-menu{background:#fff;border:1px solid #E9E1F5;border-radius:16px;padding:14px 14px 12px;align-self:start}
 .pq-menu-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 10px;border-bottom:1px solid #EFEAF7;margin-bottom:10px}
 .pq-menu-h-t{font-size:13.5px;font-weight:700;color:#221433}
@@ -1074,7 +1103,7 @@ section.pq-sec{padding:34px 16px;background:#F5EFE4;border-top:1px solid #E9E1F5
 .pq-menu-item{font-size:13px;color:#221433;padding:6px 8px;border-radius:7px;background:#F7F4FD;margin-bottom:3px}
 .pq-menu-grp[hidden]{display:none}
 .pq-menu-note{font-size:12.5px;color:#574A6B;line-height:1.6;margin:12px 4px 0;padding-top:10px;border-top:1px solid #EFEAF7}
-.pq-nota{max-width:720px;margin:20px auto 0;text-align:center;font-size:13.5px;line-height:1.7;color:#574A6B}
+.pq-nota{max-width:700px;margin:20px auto 0;text-align:center;font-size:13.5px;line-height:1.7;color:#574A6B}
 .pq-nota b{color:#221433}
 .pricing-wrap{max-width:960px;margin:0 auto;padding:0 14px}
 .pricing-card-inner{flex-direction:column}
@@ -1113,12 +1142,13 @@ section.contact-sec{padding:34px 16px;background:var(--violeta-900);text-align:c
   .paso-num-g{font-size:80px;margin-bottom:4px}
   section.pq-sec{padding:44px 24px}
   .pq-grid{gap:24px}
-  .pq-card{padding:22px;border-radius:18px}
-  .pq-card-t{font-size:20px;margin-bottom:0}
-  .pq-card-d{font-size:16px;line-height:1.75}
-  .pq-card-head{gap:16px;margin-bottom:14px}
-  .pq-ico{width:50px;height:50px;border-radius:14px}
-  .pq-pantallas{font-size:13px;margin-top:12px}
+  .pq-card{padding:18px 18px 16px;border-radius:18px}
+  .pq-name{font-size:16px}
+  .pq-q{font-size:16px}
+  .pq-card-central .pq-q{font-size:19px}
+  .pq-ico{width:38px;height:38px;border-radius:11px}
+  .pq-d{font-size:13.5px}
+  .pq-hint{font-size:13.5px}
   .pq-menu-item{font-size:13.5px}
   .pq-nota{font-size:15px}
   section.contact-sec{padding:44px 16px}
@@ -1128,11 +1158,12 @@ section.contact-sec{padding:34px 16px;background:var(--violeta-900);text-align:c
   #contact a.cta-primary-btn{width:auto;padding:15px 28px;font-size:16px}
 }
 @media(min-width:921px){
-  .pq-grid{grid-template-columns:1fr 1fr}
+  .pq-grid{grid-template-columns:repeat(3,1fr);gap:14px}
+  .pq-col{gap:14px}
 }
 @media(min-width:1024px){
   .pasos-grid-base{grid-template-columns:repeat(3,1fr)}
-  .pq-layout{grid-template-columns:minmax(0,1fr) 272px;gap:24px;max-width:1100px;align-items:start}
+  .pq-layout{grid-template-columns:minmax(0,1fr) 262px;gap:24px;max-width:1100px;align-items:start}
 }
 </style>
 <!-- Microsoft Clarity -->
@@ -1631,104 +1662,91 @@ section.contact-sec{padding:34px 16px;background:var(--violeta-900);text-align:c
       <h2 class="h2" style="text-align:center">
         No a todos les hace falta <em>lo mismo</em>
       </h2>
-      <p class="text-lg text-balance text-center" style="color:#574A6B;margin:0 auto;max-width:600px;line-height:1.5">
-        Una central que viene siempre y tres mini apps que prendés solo si te sirven — tocá las que necesitás y mirá cómo te queda el menú
+      <p class="text-lg text-balance text-center" style="color:#574A6B;margin:0 auto;max-width:560px;line-height:1.5">
+        Una central que viene siempre, y tres mini apps que prendés solo si te sirven
       </p>
     </div>
 
     <div class="pq-layout">
 
-      <div class="pq-grid" id="para-quien-grid">
+      <div class="pq-col">
 
-        <!-- Central: no se apaga, por eso no es un botón -->
+        <!-- La central: a lo ancho y sin interruptor, porque no se apaga -->
         <div class="pq-card pq-card-central">
-          <div class="pq-card-head">
-            <div class="pq-ico">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 2 L18 2 L18 22 L6 22 Z"/>
-                <path d="M9 7 L15 7"/>
-                <path d="M9 11 L15 11"/>
-                <path d="M9 15 L12 15"/>
+          <div class="pq-top">
+            <span class="pq-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2.5h12v19H6z"/><path d="M9.5 7h5"/><path d="M9.5 11h5"/><path d="M9.5 15h2.5"/>
               </svg>
-            </div>
-            <div class="pq-card-head-txt">
-              <span class="pq-badge">Viene siempre</span>
-              <h3 class="pq-card-t">Vender, cobrar y tener la agenda de clientes</h3>
-            </div>
+            </span>
+            <span class="pq-name">Central</span>
+            <span class="pq-always">Viene siempre</span>
           </div>
-          <p class="pq-card-d">
-            Pedidos y presupuestos en PDF, el seguimiento del cobro, los clientes, las plantillas de WhatsApp y el Dashboard con la plata del mes.
-          </p>
-          <p class="pq-pantallas">Dashboard · Nuevo pedido · Clientes · Mensajes WA</p>
+          <h3 class="pq-q">Vender, cobrar y tener la agenda de clientes</h3>
+          <div class="pq-chips">
+            <span>Dashboard</span><span>Nuevo pedido</span><span>Clientes</span><span>Mensajes WA</span>
+          </div>
         </div>
 
-        <!-- Stock -->
-        <button type="button" class="pq-card pq-pick is-on" data-modulo="stock" aria-pressed="true" aria-controls="pq-menu">
-          <div class="pq-card-head">
-            <div class="pq-ico">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2.5 L21 7 L21 17 L12 21.5 L3 17 L3 7 Z"/>
-                <path d="M3 7 L12 11.5 L21 7"/>
-                <path d="M12 11.5 L12 21.5"/>
-              </svg>
-            </div>
-            <div class="pq-card-head-txt">
-              <span class="pq-state">Prendida</span>
-              <h3 class="pq-card-t">Saber qué tengo</h3>
-            </div>
-          </div>
-          <p class="pq-card-d">
-            Productos con precios y stock, insumos, y las unidades que se descuentan solas con cada venta.
-          </p>
-          <p class="pq-pantallas">Productos · Insumos</p>
-        </button>
+        <p class="pq-hint">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11.5V6a1.7 1.7 0 0 1 3.4 0v5"/><path d="M12.4 11V9.2a1.7 1.7 0 0 1 3.4 0V11"/>
+            <path d="M15.8 11.2v-1a1.7 1.7 0 0 1 3.4 0V15a6 6 0 0 1-6 6h-1.6a5 5 0 0 1-3.8-1.8L5 15.6a1.7 1.7 0 0 1 2.6-2.2l1.4 1.6"/>
+          </svg>
+          <span>Y estas tres, solo si te sirven — <b>tocá para prenderlas y apagarlas</b></span>
+        </p>
 
-        <!-- Compras -->
-        <button type="button" class="pq-card pq-pick is-on" data-modulo="compras" aria-pressed="true" aria-controls="pq-menu">
-          <div class="pq-card-head">
-            <div class="pq-ico">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2.5 4 L5 4 L7.5 14.5 L19 14.5 L21 7 L6 7"/>
-                <circle cx="9" cy="19" r="1.6"/>
-                <circle cx="17.5" cy="19" r="1.6"/>
-              </svg>
-            </div>
-            <div class="pq-card-head-txt">
-              <span class="pq-state">Prendida</span>
-              <h3 class="pq-card-t">Saber a cuánto compro y si gano</h3>
-            </div>
-          </div>
-          <p class="pq-card-d">
-            Proveedores, las compras cargadas por mes, y la ganancia real contra el gasto en el Dashboard.
-          </p>
-          <p class="pq-pantallas">Proveedores · Compras</p>
-        </button>
+        <div class="pq-grid" id="para-quien-grid">
 
-        <!-- Entregas -->
-        <button type="button" class="pq-card pq-pick is-on" data-modulo="entregas" aria-pressed="true" aria-controls="pq-menu">
-          <div class="pq-card-head">
-            <div class="pq-ico">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 6 L14 6 L14 16 L2 16 Z"/>
-                <path d="M14 9.5 L18 9.5 L21 12.5 L21 16 L14 16"/>
-                <circle cx="6" cy="18.5" r="1.6"/>
-                <circle cx="17" cy="18.5" r="1.6"/>
-              </svg>
+          <button type="button" class="pq-card pq-pick is-on" data-modulo="stock" aria-pressed="true" aria-controls="pq-menu">
+            <div class="pq-top">
+              <span class="pq-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2.8 20.5 7v10L12 21.2 3.5 17V7z"/><path d="M3.5 7 12 11.3 20.5 7"/><path d="M12 11.3v9.9"/>
+                </svg>
+              </span>
+              <span class="pq-name">Stock</span>
+              <span class="pq-sw" aria-hidden="true"><i></i></span>
             </div>
-            <div class="pq-card-head-txt">
-              <span class="pq-state">Prendida</span>
-              <h3 class="pq-card-t">Saber dónde está lo que vendiste</h3>
-            </div>
-          </div>
-          <p class="pq-card-d">
-            Envíos con zonas y tarifas, qué salió y qué está demorado. Si el cliente se lleva la bolsa, sobra.
-          </p>
-          <p class="pq-pantallas">Logística</p>
-        </button>
+            <h3 class="pq-q">Saber qué tengo</h3>
+            <p class="pq-d">Productos con precios, insumos, y las unidades que se descuentan solas.</p>
+            <div class="pq-chips"><span>Productos</span><span>Insumos</span></div>
+          </button>
 
+          <button type="button" class="pq-card pq-pick is-on" data-modulo="compras" aria-pressed="true" aria-controls="pq-menu">
+            <div class="pq-top">
+              <span class="pq-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.6 4h2.6l2.4 10.2h11L20.8 7H6.2"/><circle cx="9.4" cy="19" r="1.5"/><circle cx="17.4" cy="19" r="1.5"/>
+                </svg>
+              </span>
+              <span class="pq-name">Compras</span>
+              <span class="pq-sw" aria-hidden="true"><i></i></span>
+            </div>
+            <h3 class="pq-q">Saber a cuánto compro y si gano</h3>
+            <p class="pq-d">Proveedores, el gasto del mes y la ganancia real en el Dashboard.</p>
+            <div class="pq-chips"><span>Proveedores</span><span>Compras</span></div>
+          </button>
+
+          <button type="button" class="pq-card pq-pick is-on" data-modulo="entregas" aria-pressed="true" aria-controls="pq-menu">
+            <div class="pq-top">
+              <span class="pq-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.8 6h11v10h-11z"/><path d="M13.8 9.4h3.8l3.6 3.2V16h-7.4"/><circle cx="6.6" cy="18.6" r="1.5"/><circle cx="17.4" cy="18.6" r="1.5"/>
+                </svg>
+              </span>
+              <span class="pq-name">Entregas</span>
+              <span class="pq-sw" aria-hidden="true"><i></i></span>
+            </div>
+            <h3 class="pq-q">Saber dónde está lo que vendiste</h3>
+            <p class="pq-d">Envíos con zonas y tarifas: qué salió y qué está demorado.</p>
+            <div class="pq-chips"><span>Logística</span></div>
+          </button>
+
+        </div>
       </div>
 
-      <!-- El menú de la app, que cambia de verdad al tocar las mini apps -->
+      <!-- El menú de la app, que cambia de verdad al tocar una mini app -->
       <aside class="pq-menu" id="pq-menu">
         <div class="pq-menu-h">
           <span class="pq-menu-h-t">Tu menú</span>
@@ -2362,8 +2380,6 @@ document.querySelectorAll('.demo-tab').forEach(function(tab){
       var on  = p.classList.contains('is-on');
       var grp = menu.querySelector('.pq-menu-grp[data-grupo="' + p.getAttribute('data-modulo') + '"]');
       if (grp) grp.hidden = !on;
-      var chip = p.querySelector('.pq-state');
-      if (chip) chip.textContent = on ? 'Prendida' : 'Apagada';
       p.setAttribute('aria-pressed', on ? 'true' : 'false');
       if (on) prendidas++;
     });
