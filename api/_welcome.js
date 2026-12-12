@@ -42,6 +42,8 @@ export function armarBienvenida({ businessName, bookingUrl }) {
       '',
       `Para que puedas empezar a tu ritmo sin perder tiempo buscando por dónde arrancar, te dejo acá la guía inicial paso a paso con lo esencial para configurar tu cuenta y entender cómo funciona el sistema en pocos minutos:\n${APP_URL}/recursos/primeros-pasos`,
       '',
+      'Una cosa que conviene saber desde el primer día: cuando creaste la cuenta elegiste con qué arrancar, y está bien así. Stock, compras y entregas quedan ahí y las prendés desde Configuración el día que te hagan falta, sin pagar nada más.',
+      '',
       demo,
       '',
       'Quedo atenta a cualquier consulta. Un saludo,',

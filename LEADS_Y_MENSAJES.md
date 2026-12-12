@@ -301,6 +301,11 @@ del servidor, así que llega aunque la persona haya cerrado la pestaña.
 > configurar tu cuenta y entender cómo funciona el sistema en pocos minutos:
 > anmahub.com/recursos/primeros-pasos
 >
+> Una cosa que conviene saber desde el primer día: cuando creaste la cuenta
+> elegiste con qué arrancar, y está bien así. Stock, compras y entregas quedan
+> ahí y las prendés desde Configuración el día que te hagan falta, **sin pagar
+> nada más**.
+>
 > Y si preferís que lo veamos juntos, podemos hacer una demo guiada breve de
 > 30 minutos para conocernos, ver cómo trabajás hoy y orientarte según tu
 > negocio. Si te sirve esa opción, **elegí día y horario acá**: [tu página de
@@ -310,6 +315,11 @@ del servidor, así que llega aunque la persona haya cerrado la pestaña.
 > Quedo atenta a cualquier consulta. Un saludo,
 >
 > Ana Peralta
+
+**El párrafo de las mini apps** está ahí por una razón: en el alta se elige
+una sola, y la duda que queda —*¿me perdí algo?, ¿lo demás se paga?*— nadie
+escribe para preguntarla. Se contesta antes de que exista. Va después de la
+guía y antes de la demo para no romper la escalera de compromisos.
 
 **Por qué funciona:** da dos caminos y deja elegir. El que quiere resolverlo
 solo tiene la guía y no necesita hablar con nadie; el que prefiere que lo
