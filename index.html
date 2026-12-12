@@ -377,7 +377,6 @@ p{text-wrap:pretty}
 
 /* PARA QUIEN */
 .para-quien{background:#F5EFE4}
-.pq-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .pq{background:#fff;border:1px solid #E9E1F5;border-radius:18px;padding:22px 22px;text-align:center;transition:transform .2s,border-color .2s}
 .pq:hover{transform:translateY(-3px);border-color:#652BDF}
 .pq i{font-size:26px;color:#652BDF;margin-bottom:12px}
@@ -591,12 +590,7 @@ button.adentro-frame:focus-visible{outline:2px solid #E2D2FF;outline-offset:3px}
    se instala como PWA en el celu. 3 phones side-
    by-side con las mismas capturas pero en mobile.
    ═════════════════════════════════════════════ */
-.bolsillo-carousel{position:relative;max-width:100%}
-.bolsillo-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:16px;padding:8px 20px 12px;scroll-padding:20px;margin:0 auto;align-items:flex-start;max-width:100%!important}
-.bolsillo-grid::-webkit-scrollbar{display:none}
-.bolsillo-shot{margin:0;display:flex;flex-direction:column;align-items:center;flex:0 0 calc(100% - 40px);scroll-snap-align:center;scroll-snap-stop:always}
-.bolsillo-cap{color:#574A6B;font-size:14px;line-height:1.55;padding:20px 8px 0;text-align:center;max-width:280px;font-family:'Figtree',sans-serif;font-weight:600}
-.bolsillo-cap b{color:#221433;font-weight:700}
+
 /* Chips de trust bajo el titulo — en UNA SOLA LINEA (nowrap).
    En mobile con textos cortos + font chico para que entren los 3. */
 .bolsillo-chips{display:flex;flex-wrap:nowrap;justify-content:center;gap:5px;margin:22px auto 0;max-width:100%;padding:0 4px}
@@ -623,45 +617,60 @@ button.adentro-frame:focus-visible{outline:2px solid #E2D2FF;outline-offset:3px}
   .install-note{margin-top:26px;padding:26px 30px;border-radius:24px}
   .install-note p{font-size:16.5px}
 }
-/* Controles del carrusel: solo mobile */
-.bolsillo-controls{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px}
 
 /* ═════════════════════════════════════════════
-   PANEL LAVANDA CON LAS FOTOS
-   Los celus son oscuros: para que resalten va un
-   panel claro, al reves que "Adentro", donde el
-   frame es blanco y el panel es violeta profundo.
-   Las tres fotos comparten el lavanda del panel,
-   asi que se leen como una sola escena y el borde
-   de abajo corta las mangas.
+   EL CELU · un solo telefono
+   Antes habia tres fotos de la MISMA mano con
+   distinta pantalla (salen todas de mano-base.png
+   en scripts/montar-celus.cjs), asi que se leia
+   como un error de armado y no como tres momentos.
+   Va una sola mano, quieta, y lo que cambia es la
+   pantalla — que es lo unico que hay para mirar.
+   La mano y las pantallas ahora son archivos
+   aparte; los porcentajes de .celu-pant son las
+   medidas de ese script pasadas a escala.
    ═════════════════════════════════════════════ */
-.bolsillo-stage{background:#DECDFC;border-radius:22px;max-width:1132px;margin:28px auto 0;padding:24px 14px 0;overflow:hidden}
-.bolsillo-stage .bolsillo-grid{margin-top:0!important;max-width:none;gap:10px;align-items:end}
-.bolsillo-stage .bolsillo-shot{flex-direction:column-reverse}
-.bolsillo-stage .bolsillo-cap{color:#4718AE;padding:0 6px 12px;max-width:260px}
-.bolsillo-stage .bolsillo-cap b{color:#221433}
-.bolsillo-foto{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;font-family:inherit;border-radius:14px;transition:transform .2s ease}
-.bolsillo-foto img{display:block;width:100%;height:auto}
-.bolsillo-foto:hover{transform:translateY(-4px)}
-.bolsillo-foto:focus-visible{outline:2px solid #4718AE;outline-offset:3px}
-@media(min-width:921px){
-  .bolsillo-stage{border-radius:32px;padding:30px 20px 0;margin-top:36px}
-  .bolsillo-stage .bolsillo-cap{padding-bottom:16px}
+.celu-show{max-width:1132px;margin:28px auto 0;background:#DFCEFD;border-radius:22px;padding:22px 16px 20px;display:grid;grid-template-columns:1fr;gap:18px;overflow:hidden}
+.celu-mano{position:relative;display:block;width:min(268px,72%);margin:0 auto;padding:0;border:0;background:none;font:inherit;cursor:zoom-in}
+.celu-mano > img{display:block;width:100%;height:auto}
+.celu-mano:focus-visible{outline:3px solid #4718AE;outline-offset:4px;border-radius:16px}
+.celu-pant{position:absolute;left:19.196%;top:5.771%;width:44.196%;height:60.555%;border-radius:5.05%/2.41%;overflow:hidden}
+.celu-pant img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s ease}
+.celu-pant img.is-on{opacity:1}
+.celu-lupa{position:absolute;right:7%;bottom:3.5%;width:30px;height:30px;border-radius:50%;background:rgba(34,20,51,.78);color:#fff;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.celu-mano:hover .celu-lupa,.celu-mano:focus-visible .celu-lupa{opacity:1}
+/* Los pasos son epigrafe y control a la vez: dicen que se esta viendo y lo cambian */
+.celu-pasos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;align-self:center}
+.celu-paso{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;cursor:pointer;background:rgba(255,255,255,.5);border:1px solid transparent;border-radius:13px;padding:12px 14px;overflow:hidden;transition:background .2s,border-color .2s}
+.celu-paso:hover{background:#fff}
+.celu-paso.is-on{background:#fff;border-color:#B59BF5;box-shadow:0 1px 2px rgba(34,20,51,.05),0 10px 24px -14px rgba(34,20,51,.32)}
+.celu-paso:focus-visible{outline:3px solid #4718AE;outline-offset:2px}
+.celu-paso-n{font-size:12px;font-weight:700;color:#4718AE;background:#EFE7FE;width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.celu-paso.is-on .celu-paso-n{background:#652BDF;color:#fff}
+.celu-paso-txt{min-width:0}
+.celu-paso-txt b{display:block;font-size:14.5px;font-weight:700;color:#221433;line-height:1.3}
+.celu-paso-txt span{display:block;font-size:12.5px;color:#574A6B;line-height:1.4;margin-top:1px}
+/* La barra dice cuanto falta para que pase sola a la siguiente */
+.celu-paso::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:#652BDF}
+.celu-paso.is-on::after{animation:celu-prog 5s linear forwards}
+.celu-show.en-pausa .celu-paso.is-on::after{animation-play-state:paused}
+@keyframes celu-prog{from{width:0}to{width:100%}}
+@media(prefers-reduced-motion:reduce){
+  .celu-pant img{transition:none}
+  .celu-paso.is-on::after{animation:none;width:100%}
 }
 @media(min-width:769px){
-  /* El carrusel del telefono vuelve a ser la grilla de tres columnas. */
-  .bolsillo-grid{
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    overflow-x:visible;scroll-snap-type:none;
-    gap:32px;padding:0;
-    align-items:start;
-    max-width:960px!important;
-  }
-  .bolsillo-stage .bolsillo-grid{max-width:none!important}
-  .bolsillo-shot{flex:none;scroll-snap-align:none}
-  .bolsillo-cap{font-size:13.5px;max-width:220px}
-  .bolsillo-controls{display:none}
+  /* La mano a la izquierda y los pasos al lado: la manga se corta contra el borde */
+  .celu-show{grid-template-columns:minmax(0,300px) minmax(0,430px);justify-content:center;gap:44px;align-items:center;padding:28px 34px 0}
+  .celu-mano{width:100%;align-self:end}
+  .celu-pasos{padding-bottom:28px;gap:10px}
+  .celu-paso{padding:15px 18px;border-radius:15px}
+  .celu-paso-n{width:30px;height:30px;font-size:13px}
+  .celu-paso-txt b{font-size:16px}
+  .celu-paso-txt span{font-size:13.5px}
+}
+@media(min-width:921px){
+  .celu-show{border-radius:32px;padding:34px 44px 0;gap:56px;grid-template-columns:minmax(0,336px) minmax(0,460px)}
 }
 @media(min-width:921px){
   .adentro-cap{font-size:15px;padding-top:22px}
@@ -1046,64 +1055,56 @@ body{padding-bottom:76px}
 section.pq-sec{padding:34px 16px;background:#F5EFE4;border-top:1px solid #E9E1F5}
 /* PARA QUIEN · central + 3 mini apps.
 
-   Dos cosas que la primera version hacia mal, y son las que desorientaban: la
-   tarjeta se titulaba con la pregunta ("Saber que tengo") mientras el menu de
-   al lado decia el nombre ("STOCK"), o sea dos vocabularios para la misma
-   cosa; y nada decia que las tarjetas se tocan. Ahora el nombre va arriba de
-   todo, como ancla para escanear, y las tres llevan un interruptor dibujado.
-   La central ocupa el ancho y las otras tres van en fila abajo: el "una
-   central y tres mini apps" se ve antes de leer una palabra.
+   Las dos versiones anteriores eran la misma idea con distinta pintura:
+   cuatro tarjetas iguales y, al costado, el menu de la app. Ese menu era el
+   problema de fondo — una barra de navegacion de producto pegada en una
+   pagina de venta, que es justo lo que hacia que la seccion "pareciera la
+   app". Pintarlo de otro color no lo iba a arreglar.
 
-   Color por funcion: violeta de marca en todo, y el estado lo dicen el
-   interruptor, el icono y el texto, nunca un tinte claro solo (sobre el crema
-   dan 1.06:1 y no delimitan). */
-.pq-layout{display:grid;grid-template-columns:1fr;gap:18px;max-width:960px;margin:0 auto}
-.pq-col{display:flex;flex-direction:column;gap:12px;min-width:0}
-.pq-grid{display:grid;grid-template-columns:1fr;gap:12px}
-.pq-card{background:#fff;border:1px solid #E9E1F5;border-radius:16px;padding:16px 16px 14px}
-.pq-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.pq-ico{width:34px;height:34px;border-radius:10px;background:#652BDF;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
-.pq-name{font-size:15px;font-weight:700;color:#221433;letter-spacing:-.01em;flex:1;min-width:0}
-.pq-q{font-size:15px;font-weight:600;color:#3B2A55;margin:0 0 8px;line-height:1.35}
-.pq-d{color:#6E6383;font-size:13px;line-height:1.55;margin:0 0 10px}
-/* Las pantallas, como fichas: se cuentan de un vistazo en vez de leerse */
-.pq-chips{display:flex;flex-wrap:wrap;gap:5px}
-.pq-pick .pq-chips{margin-top:auto}
-.pq-chips span{font-size:11.5px;color:#574A6B;background:#F5F1FC;border-radius:6px;padding:3px 8px;white-space:nowrap}
-/* La central: ocupa el ancho, no lleva interruptor y lo dice */
-.pq-card-central{border-color:#D8CBF4;background:linear-gradient(180deg,#FBF9FF,#fff 60%)}
-.pq-card-central .pq-q{font-size:17px;font-weight:700;color:#221433;margin-bottom:10px}
-.pq-always{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#4718AE;background:#F1EBFD;padding:3px 8px;border-radius:999px;flex-shrink:0}
-/* El renglon que avisa que lo de abajo se toca */
-.pq-hint{display:flex;align-items:center;gap:7px;margin:2px 0 0;font-size:12.5px;color:#574A6B;line-height:1.4}
-.pq-hint svg{color:#652BDF;flex-shrink:0}
-.pq-hint span{min-width:0}
-.pq-hint b{color:#221433;font-weight:700}
-/* Las tres que se prenden */
-.pq-pick{display:flex;flex-direction:column;width:100%;text-align:left;font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s}
-.pq-pick.is-on{border-color:#652BDF;box-shadow:0 0 0 1px #652BDF inset}
-.pq-pick:hover{border-color:#652BDF}
-.pq-pick:focus-visible{outline:3px solid #4718AE;outline-offset:2px}
+   Ahora no hay menu. Hay un bloque grande y oscuro con el numero de pantallas
+   en grande y las pantallas como fichas: al apagar una mini app las fichas se
+   van y el numero baja. Demuestra lo mismo, con una cuenta y un movimiento en
+   vez de con una captura de interfaz. Las tres quedan al costado, chicas,
+   porque son lo opcional. */
+.pq-bento{display:grid;grid-template-columns:1fr;gap:14px;max-width:1060px;margin:0 auto}
+
+/* El bloque de la central */
+.pq-hero{position:relative;overflow:hidden;background-color:#2B0A60;background-image:radial-gradient(760px 420px at 12% -10%,#56199F 0%,#2B0A60 68%);border-radius:24px;padding:24px 22px;box-shadow:var(--sh-float)}
+.pq-hero-tag{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#4A3A05;background:#F6DE8B;padding:5px 11px;border-radius:999px}
+.pq-hero-t{font-size:21px;font-weight:700;color:#fff;line-height:1.25;letter-spacing:-.02em;margin:15px 0 0;max-width:20ch}
+/* El numero es el dato que se mueve: es lo que hay que mirar */
+.pq-cuenta{display:flex;align-items:center;gap:13px;margin:20px 0 15px;padding-top:17px;border-top:1px solid rgba(255,255,255,.17)}
+.pq-cuenta b{font-size:50px;font-weight:700;line-height:.86;letter-spacing:-.045em;color:#fff;font-variant-numeric:tabular-nums}
+.pq-cuenta span{font-size:13px;line-height:1.28;color:#CFBFF0;font-weight:600}
+.pq-fichas{display:flex;flex-wrap:wrap;gap:6px}
+.pq-ficha{font-size:12px;color:#E2D2FF;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:4px 9px;white-space:nowrap;animation:pq-entra .28s ease both}
+.pq-ficha[hidden]{display:none}
+@keyframes pq-entra{from{opacity:0;transform:translateY(-5px) scale(.93)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){ .pq-ficha{animation:none} }
+.pq-hero-nota{font-size:12.5px;line-height:1.55;color:#CFBFF0;margin:15px 0 0;padding-top:13px;border-top:1px solid rgba(255,255,255,.17)}
+
+/* Las tres opcionales, al costado y chicas */
+.pq-minis{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pq-minis-h{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#574A6B;margin:0;padding:0 2px 2px;line-height:1.35}
+.pq-minis-h svg{color:#652BDF;flex-shrink:0}
+.pq-minis-h b{color:#221433;font-weight:700}
+.pq-mini{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;background:#fff;border:1px solid #E9E1F5;border-radius:15px;padding:14px 15px;box-shadow:var(--sh-card);transition:border-color .16s,transform .16s,box-shadow .16s}
+.pq-mini:hover{border-color:#652BDF;transform:translateY(-2px)}
+.pq-mini:focus-visible{outline:3px solid #4718AE;outline-offset:2px}
+.pq-mini.is-on{border-color:#C3ABF7}
+.pq-mini.is-off{background:#FBFAFD;box-shadow:none}
+.pq-mini-ico{width:36px;height:36px;border-radius:11px;background:#652BDF;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;transition:background .16s}
+.pq-mini.is-off .pq-mini-ico{background:#E7E3EF;color:#574A6B}
+.pq-mini-txt{flex:1;min-width:0}
+.pq-mini-txt b{display:block;font-size:15px;font-weight:700;color:#221433;line-height:1.25;letter-spacing:-.01em}
+.pq-mini-txt span{display:block;font-size:12.5px;color:#6E6383;line-height:1.35;margin-top:2px}
+.pq-mini.is-off .pq-mini-txt b{color:#574A6B}
 .pq-sw{width:38px;height:22px;border-radius:999px;background:#652BDF;flex-shrink:0;position:relative;transition:background .18s}
 .pq-sw i{position:absolute;top:3px;left:19px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .18s;box-shadow:0 1px 3px rgba(34,20,51,.3)}
-.pq-pick.is-off .pq-sw{background:#8E85A3}
-.pq-pick.is-off .pq-sw i{left:3px}
-.pq-pick.is-off .pq-ico{background:#E7E3EF;color:#574A6B}
-.pq-pick.is-off .pq-name{color:#574A6B}
-.pq-pick.is-off .pq-q{color:#6E6383;font-weight:500}
-.pq-pick.is-off .pq-d{color:#7A6F8C}
-.pq-pick.is-off .pq-chips span{background:#F2F0F5;color:#6E6383}
-/* El menu de la app */
-.pq-menu{background:#fff;border:1px solid #E9E1F5;border-radius:16px;padding:14px 14px 12px;align-self:start}
-.pq-menu-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 10px;border-bottom:1px solid #EFEAF7;margin-bottom:10px}
-.pq-menu-h-t{font-size:13.5px;font-weight:700;color:#221433}
-.pq-menu-h-c{font-size:11.5px;color:#6E6383;font-weight:600}
-.pq-menu-sec{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7A6F8C;padding:10px 4px 5px}
-.pq-menu-body > .pq-menu-sec:first-child{padding-top:0}
-.pq-menu-item{font-size:13px;color:#221433;padding:6px 8px;border-radius:7px;background:#F7F4FD;margin-bottom:3px}
-.pq-menu-grp[hidden]{display:none}
-.pq-menu-note{font-size:12.5px;color:#574A6B;line-height:1.6;margin:12px 4px 0;padding-top:10px;border-top:1px solid #EFEAF7}
-.pq-nota{max-width:700px;margin:20px auto 0;text-align:center;font-size:13.5px;line-height:1.7;color:#574A6B}
+.pq-mini.is-off .pq-sw{background:#8E85A3}
+.pq-mini.is-off .pq-sw i{left:3px}
+
+.pq-nota{max-width:720px;margin:20px auto 0;text-align:center;font-size:13.5px;line-height:1.7;color:#574A6B}
 .pq-nota b{color:#221433}
 .pricing-wrap{max-width:960px;margin:0 auto;padding:0 14px}
 .pricing-card-inner{flex-direction:column}
@@ -1141,15 +1142,15 @@ section.contact-sec{padding:34px 16px;background:var(--violeta-900);text-align:c
   .paso-num-ch{font-size:64px;margin-bottom:4px}
   .paso-num-g{font-size:80px;margin-bottom:4px}
   section.pq-sec{padding:44px 24px}
-  .pq-grid{gap:24px}
-  .pq-card{padding:18px 18px 16px;border-radius:18px}
-  .pq-name{font-size:16px}
-  .pq-q{font-size:16px}
-  .pq-card-central .pq-q{font-size:19px}
-  .pq-ico{width:38px;height:38px;border-radius:11px}
-  .pq-d{font-size:13.5px}
-  .pq-hint{font-size:13.5px}
-  .pq-menu-item{font-size:13.5px}
+  .pq-hero{padding:30px 28px;border-radius:28px}
+  .pq-hero-t{font-size:26px;margin-top:17px}
+  .pq-cuenta b{font-size:62px}
+  .pq-cuenta span{font-size:14px}
+  .pq-ficha{font-size:12.5px;padding:5px 10px}
+  .pq-minis-h{font-size:13.5px}
+  .pq-mini{padding:16px 17px;border-radius:17px}
+  .pq-mini-txt b{font-size:16px}
+  .pq-mini-txt span{font-size:13px}
   .pq-nota{font-size:15px}
   section.contact-sec{padding:44px 16px}
   .contact-lead{font-size:17px;line-height:1.6;margin-bottom:26px}
@@ -1158,12 +1159,15 @@ section.contact-sec{padding:34px 16px;background:var(--violeta-900);text-align:c
   #contact a.cta-primary-btn{width:auto;padding:15px 28px;font-size:16px}
 }
 @media(min-width:921px){
-  .pq-grid{grid-template-columns:repeat(3,1fr);gap:14px}
-  .pq-col{gap:14px}
+  .pq-bento{grid-template-columns:minmax(0,1.22fr) minmax(0,.88fr);gap:16px;align-items:stretch}
+  .pq-minis{justify-content:space-between}
 }
 @media(min-width:1024px){
   .pasos-grid-base{grid-template-columns:repeat(3,1fr)}
-  .pq-layout{grid-template-columns:minmax(0,1fr) 262px;gap:24px;max-width:1100px;align-items:start}
+  .pq-bento{gap:18px}
+  .pq-hero{padding:34px 32px}
+  .pq-hero-t{font-size:29px}
+  .pq-cuenta b{font-size:70px}
 }
 </style>
 <!-- Microsoft Clarity -->
@@ -1539,61 +1543,41 @@ section.contact-sec{padding:34px 16px;background:var(--violeta-900);text-align:c
       </div>
     </div>
 
-    <!-- Grid 3 phones en desktop / Carrusel horizontal en mobile -->
-    <div class="bolsillo-carousel" id="bolsillo-carousel">
-      <div class="bolsillo-stage">
-      <div class="bolsillo-grid" id="bolsillo-track" style="margin-top:32px" role="region" aria-label="Vistas mobile de la app" tabindex="0">
+    <!-- Un solo telefono: la mano se queda quieta y va cambiando la pantalla. -->
+    <div class="celu-show" id="celu-show">
 
-        <!-- Análisis mobile — Insights del período + métricas globales -->
-        <figure class="bolsillo-shot">
-          <button type="button" class="bolsillo-foto" data-adentro-zoom="/screens/mobile-analisis.png" data-adentro-title="Análisis · mobile" aria-label="Ver Análisis mobile en grande">
-            <img src="/screens/celu-analisis.webp" alt="Una mano sosteniendo el celular con los insights del período de ANMA Hub en pantalla" width="680" height="1039" loading="lazy" decoding="async">
+      <button type="button" class="celu-mano" id="celu-mano" data-adentro-zoom="/screens/mobile-analisis.png" data-adentro-title="Análisis · mobile" aria-label="Ver la pantalla que estás viendo, en grande">
+        <img src="/screens/mano-sola.webp" alt="Una mano sosteniendo un celular con ANMA Hub abierto" width="680" height="1039" loading="lazy" decoding="async">
+        <span class="celu-pant">
+          <img src="/screens/pant-analisis.webp" class="celu-sc is-on" alt="" aria-hidden="true" width="396" height="829" loading="lazy" decoding="async">
+          <img src="/screens/pant-pedido.webp" class="celu-sc" alt="" aria-hidden="true" width="396" height="829" loading="lazy" decoding="async">
+          <img src="/screens/pant-logistica.webp" class="celu-sc" alt="" aria-hidden="true" width="396" height="829" loading="lazy" decoding="async">
+          <span class="celu-lupa"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+        </span>
+      </button>
+
+      <ol class="celu-pasos">
+        <li>
+          <button type="button" class="celu-paso is-on" data-i="0" data-full="/screens/mobile-analisis.png" data-titulo="Análisis · mobile" aria-current="true">
+            <span class="celu-paso-n" aria-hidden="true">01</span>
+            <span class="celu-paso-txt"><b>Insights del período</b><span>crecimiento y cobros vencidos</span></span>
           </button>
-          <figcaption class="bolsillo-cap">
-            <b>Insights del período</b><br>crecimiento y cobros vencidos
-          </figcaption>
-        </figure>
-
-        <!-- Nuevo pedido mobile — uso estrella del celu -->
-        <figure class="bolsillo-shot">
-          <button type="button" class="bolsillo-foto" data-adentro-zoom="/screens/mobile-pedido.png" data-adentro-title="Nuevo pedido · mobile" aria-label="Ver Nuevo pedido mobile en grande">
-            <img src="/screens/celu-pedido.webp" alt="Una mano sosteniendo el celular con un pedido nuevo de ANMA Hub en pantalla" width="680" height="1039" loading="lazy" decoding="async">
+        </li>
+        <li>
+          <button type="button" class="celu-paso" data-i="1" data-full="/screens/mobile-pedido.png" data-titulo="Nuevo pedido · mobile">
+            <span class="celu-paso-n" aria-hidden="true">02</span>
+            <span class="celu-paso-txt"><b>Cargás un pedido</b><span>en la calle, en lo del cliente</span></span>
           </button>
-          <figcaption class="bolsillo-cap">
-            <b>Cargás un pedido</b><br>en la calle, en el cliente
-          </figcaption>
-        </figure>
-
-        <!-- Logística mobile — ciclo completo: no vendés solo, entregás -->
-        <figure class="bolsillo-shot">
-          <button type="button" class="bolsillo-foto" data-adentro-zoom="/screens/mobile-logistica.png" data-adentro-title="Logística · mobile" aria-label="Ver Logística mobile en grande">
-            <img src="/screens/celu-logistica.webp" alt="Una mano sosteniendo el celular con las entregas del día de ANMA Hub en pantalla" width="680" height="1039" loading="lazy" decoding="async">
+        </li>
+        <li>
+          <button type="button" class="celu-paso" data-i="2" data-full="/screens/mobile-logistica.png" data-titulo="Logística · mobile">
+            <span class="celu-paso-n" aria-hidden="true">03</span>
+            <span class="celu-paso-txt"><b>Seguís las entregas</b><span>del día, en la ruta</span></span>
           </button>
-          <figcaption class="bolsillo-cap">
-            <b>Seguís las entregas</b><br>del día, en la ruta
-          </figcaption>
-        </figure>
+        </li>
+      </ol>
 
-      </div>
-      </div>
-
-      <!-- Controles (solo mobile, ocultos en desktop via CSS) -->
-      <div class="bolsillo-controls">
-        <button type="button" class="adentro-arrow" id="bolsillo-prev" aria-label="Anterior">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-        <div class="adentro-dots" id="bolsillo-dots" role="tablist" aria-label="Ir a captura">
-          <button type="button" class="adentro-dot is-active" data-idx="0" role="tab" aria-label="Ir a Análisis"></button>
-          <button type="button" class="adentro-dot" data-idx="1" role="tab" aria-label="Ir a Nuevo pedido"></button>
-          <button type="button" class="adentro-dot" data-idx="2" role="tab" aria-label="Ir a Logística"></button>
-        </div>
-        <div class="adentro-counter" id="bolsillo-counter" aria-live="polite">1 · 3</div>
-        <button type="button" class="adentro-arrow" id="bolsillo-next" aria-label="Siguiente">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-      </div>
     </div>
-
     <!-- Instalación PWA -->
     <!-- Instalación en el celu — nota fluida, tono conversacional -->
     <div class="install-note">
@@ -1667,126 +1651,70 @@ section.contact-sec{padding:34px 16px;background:var(--violeta-900);text-align:c
       </p>
     </div>
 
-    <div class="pq-layout">
+    <div class="pq-bento" id="pq-bento">
 
-      <div class="pq-col">
+      <!-- La central. El numero y las fichas son la demostracion: al apagar
+           una mini app, sus pantallas se van de aca y la cuenta baja. -->
+      <div class="pq-hero">
+        <span class="pq-hero-tag">La central · viene siempre</span>
+        <h3 class="pq-hero-t">Vender, cobrar y tener la agenda de clientes</h3>
 
-        <!-- La central: a lo ancho y sin interruptor, porque no se apaga -->
-        <div class="pq-card pq-card-central">
-          <div class="pq-top">
-            <span class="pq-ico">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 2.5h12v19H6z"/><path d="M9.5 7h5"/><path d="M9.5 11h5"/><path d="M9.5 15h2.5"/>
-              </svg>
-            </span>
-            <span class="pq-name">Central</span>
-            <span class="pq-always">Viene siempre</span>
-          </div>
-          <h3 class="pq-q">Vender, cobrar y tener la agenda de clientes</h3>
-          <div class="pq-chips">
-            <span>Dashboard</span><span>Nuevo pedido</span><span>Clientes</span><span>Mensajes WA</span>
-          </div>
+        <p class="pq-cuenta">
+          <b id="pq-n" aria-live="polite">12</b>
+          <span><span id="pq-n-u">pantallas</span><br>en tu menú</span>
+        </p>
+
+        <div class="pq-fichas" id="pq-fichas">
+          <span class="pq-ficha">Dashboard</span>
+          <span class="pq-ficha">Nuevo pedido</span>
+          <span class="pq-ficha">Clientes</span>
+          <span class="pq-ficha">Mensajes WA</span>
+          <span class="pq-ficha" data-grupo="stock">Productos</span>
+          <span class="pq-ficha" data-grupo="stock">Insumos</span>
+          <span class="pq-ficha" data-grupo="compras">Proveedores</span>
+          <span class="pq-ficha" data-grupo="compras">Compras</span>
+          <span class="pq-ficha" data-grupo="entregas">Logística</span>
+          <span class="pq-ficha">Configuración</span>
+          <span class="pq-ficha">Importador</span>
+          <span class="pq-ficha">Guía de uso</span>
         </div>
 
-        <p class="pq-hint">
+        <p class="pq-hero-nota" id="pq-hero-nota" hidden>
+          Con la central sola también se trabaja: a muchos comercios les alcanza.
+        </p>
+      </div>
+
+      <!-- Las tres opcionales -->
+      <div class="pq-minis" id="pq-minis">
+        <p class="pq-minis-h">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 11.5V6a1.7 1.7 0 0 1 3.4 0v5"/><path d="M12.4 11V9.2a1.7 1.7 0 0 1 3.4 0V11"/>
             <path d="M15.8 11.2v-1a1.7 1.7 0 0 1 3.4 0V15a6 6 0 0 1-6 6h-1.6a5 5 0 0 1-3.8-1.8L5 15.6a1.7 1.7 0 0 1 2.6-2.2l1.4 1.6"/>
           </svg>
-          <span>Y estas tres, solo si te sirven — <b>tocá para prenderlas y apagarlas</b></span>
+          <span>Y estas tres, <b>solo si te sirven</b> — tocá para prenderlas y apagarlas</span>
         </p>
-
-        <div class="pq-grid" id="para-quien-grid">
-
-          <button type="button" class="pq-card pq-pick is-on" data-modulo="stock" aria-pressed="true" aria-controls="pq-menu">
-            <div class="pq-top">
-              <span class="pq-ico">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 2.8 20.5 7v10L12 21.2 3.5 17V7z"/><path d="M3.5 7 12 11.3 20.5 7"/><path d="M12 11.3v9.9"/>
-                </svg>
-              </span>
-              <span class="pq-name">Stock</span>
-              <span class="pq-sw" aria-hidden="true"><i></i></span>
-            </div>
-            <h3 class="pq-q">Saber qué tengo</h3>
-            <p class="pq-d">Productos con precios, insumos, y las unidades que se descuentan solas.</p>
-            <div class="pq-chips"><span>Productos</span><span>Insumos</span></div>
-          </button>
-
-          <button type="button" class="pq-card pq-pick is-on" data-modulo="compras" aria-pressed="true" aria-controls="pq-menu">
-            <div class="pq-top">
-              <span class="pq-ico">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M2.6 4h2.6l2.4 10.2h11L20.8 7H6.2"/><circle cx="9.4" cy="19" r="1.5"/><circle cx="17.4" cy="19" r="1.5"/>
-                </svg>
-              </span>
-              <span class="pq-name">Compras</span>
-              <span class="pq-sw" aria-hidden="true"><i></i></span>
-            </div>
-            <h3 class="pq-q">Saber a cuánto compro y si gano</h3>
-            <p class="pq-d">Proveedores, el gasto del mes y la ganancia real en el Dashboard.</p>
-            <div class="pq-chips"><span>Proveedores</span><span>Compras</span></div>
-          </button>
-
-          <button type="button" class="pq-card pq-pick is-on" data-modulo="entregas" aria-pressed="true" aria-controls="pq-menu">
-            <div class="pq-top">
-              <span class="pq-ico">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M2.8 6h11v10h-11z"/><path d="M13.8 9.4h3.8l3.6 3.2V16h-7.4"/><circle cx="6.6" cy="18.6" r="1.5"/><circle cx="17.4" cy="18.6" r="1.5"/>
-                </svg>
-              </span>
-              <span class="pq-name">Entregas</span>
-              <span class="pq-sw" aria-hidden="true"><i></i></span>
-            </div>
-            <h3 class="pq-q">Saber dónde está lo que vendiste</h3>
-            <p class="pq-d">Envíos con zonas y tarifas: qué salió y qué está demorado.</p>
-            <div class="pq-chips"><span>Logística</span></div>
-          </button>
-
-        </div>
+        <button type="button" class="pq-mini is-on" data-modulo="stock" aria-pressed="true" aria-controls="pq-fichas">
+          <span class="pq-mini-ico">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20.5 7v10L12 21.2 3.5 17V7z"/><path d="M3.5 7 12 11.3 20.5 7"/><path d="M12 11.3v9.9"/></svg>
+          </span>
+          <span class="pq-mini-txt"><b>Stock</b><span>Saber qué tengo</span></span>
+          <span class="pq-sw" aria-hidden="true"><i></i></span>
+        </button>
+        <button type="button" class="pq-mini is-on" data-modulo="compras" aria-pressed="true" aria-controls="pq-fichas">
+          <span class="pq-mini-ico">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.6l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.3a1.6 1.6 0 0 0 1.6-1.3L21 7H6"/></svg>
+          </span>
+          <span class="pq-mini-txt"><b>Compras</b><span>Saber a cuánto compro y si gano</span></span>
+          <span class="pq-sw" aria-hidden="true"><i></i></span>
+        </button>
+        <button type="button" class="pq-mini is-on" data-modulo="entregas" aria-pressed="true" aria-controls="pq-fichas">
+          <span class="pq-mini-ico">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h10v9h-10z"/><path d="M12.5 10h4l2.8 3v2.5h-6.8z"/><circle cx="7" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/></svg>
+          </span>
+          <span class="pq-mini-txt"><b>Entregas</b><span>Saber dónde está lo que vendiste</span></span>
+          <span class="pq-sw" aria-hidden="true"><i></i></span>
+        </button>
       </div>
-
-      <!-- El menú de la app, que cambia de verdad al tocar una mini app -->
-      <aside class="pq-menu" id="pq-menu">
-        <div class="pq-menu-h">
-          <span class="pq-menu-h-t">Tu menú</span>
-          <span class="pq-menu-h-c" id="pq-menu-count" aria-live="polite">12 pantallas</span>
-        </div>
-
-        <div class="pq-menu-body">
-          <div class="pq-menu-sec">Ventas</div>
-          <div class="pq-menu-item">Dashboard</div>
-          <div class="pq-menu-item">Nuevo pedido</div>
-          <div class="pq-menu-item">Clientes</div>
-          <div class="pq-menu-item">Mensajes WA</div>
-
-          <div class="pq-menu-grp" data-grupo="stock">
-            <div class="pq-menu-sec">Stock</div>
-            <div class="pq-menu-item">Productos</div>
-            <div class="pq-menu-item">Insumos</div>
-          </div>
-
-          <div class="pq-menu-grp" data-grupo="compras">
-            <div class="pq-menu-sec">Compras</div>
-            <div class="pq-menu-item">Proveedores</div>
-            <div class="pq-menu-item">Compras</div>
-          </div>
-
-          <div class="pq-menu-grp" data-grupo="entregas">
-            <div class="pq-menu-sec">Entregas</div>
-            <div class="pq-menu-item">Logística</div>
-          </div>
-
-          <div class="pq-menu-sec">Herramientas</div>
-          <div class="pq-menu-item">Configuración</div>
-          <div class="pq-menu-item">Importador</div>
-          <div class="pq-menu-item">Guía de uso</div>
-        </div>
-
-        <p class="pq-menu-note" id="pq-menu-note" hidden>
-          Con la central sola también se trabaja: a muchos comercios les alcanza.
-        </p>
-      </aside>
 
     </div>
 
@@ -1795,7 +1723,6 @@ section.contact-sec{padding:34px 16px;background:var(--violeta-900);text-align:c
       el día que las necesites. Comparten tu cuenta y tus datos: <b>no son instalaciones aparte y no
       cambian el precio</b> — es uno solo, con todo adentro.
     </p>
-
   </div>
 </section>
 
@@ -2244,63 +2171,62 @@ document.querySelectorAll('.demo-tab').forEach(function(tab){
   updateUI();
 })();
 
-// ── Carrusel #bolsillo — solo activo en mobile (<=768px) ──
+// ── El celu: una mano, y la pantalla va pasando sola ──
 (function(){
-  var track = document.getElementById('bolsillo-track');
-  if (!track) return;
-  var slides = track.querySelectorAll('.bolsillo-shot');
-  if (!slides.length) return;
-  var prev = document.getElementById('bolsillo-prev');
-  var next = document.getElementById('bolsillo-next');
-  var dotsWrap = document.getElementById('bolsillo-dots');
-  var counter = document.getElementById('bolsillo-counter');
-  var dots = dotsWrap ? dotsWrap.querySelectorAll('.adentro-dot') : [];
-  var total = slides.length;
-  var mq = window.matchMedia('(max-width: 768px)');
+  var show = document.getElementById("celu-show");
+  var mano = document.getElementById("celu-mano");
+  if (!show || !mano) return;
+  var pasos = [].slice.call(show.querySelectorAll(".celu-paso"));
+  var pants = [].slice.call(show.querySelectorAll(".celu-sc"));
+  if (pasos.length !== pants.length || !pasos.length) return;
+  var quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var i = 0, t = null, visible = false;
 
-  function currentIndex(){
-    var scrollLeft = track.scrollLeft;
-    var closest = 0, minDist = Infinity;
-    slides.forEach(function(s, i){
-      var dist = Math.abs(s.offsetLeft - scrollLeft);
-      if (dist < minDist){ minDist = dist; closest = i; }
+  function ir(n){
+    i = (n + pasos.length) % pasos.length;
+    pasos.forEach(function(p, k){
+      var on = k === i;
+      p.classList.toggle("is-on", on);
+      if (on) p.setAttribute("aria-current", "true"); else p.removeAttribute("aria-current");
     });
-    return closest;
+    pants.forEach(function(s, k){ s.classList.toggle("is-on", k === i); });
+    // El zoom abre la captura entera de la pantalla que se esta viendo.
+    mano.setAttribute("data-adentro-zoom", pasos[i].getAttribute("data-full"));
+    mano.setAttribute("data-adentro-title", pasos[i].getAttribute("data-titulo"));
   }
-  function scrollTo(idx){
-    var target = slides[Math.max(0, Math.min(total - 1, idx))];
-    if (!target) return;
-    track.scrollTo({ left: target.offsetLeft - 20, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  function correr(){
+    parar();
+    if (quieto.matches || !visible) return;
+    show.classList.remove("en-pausa");
+    t = setTimeout(function(){ ir(i + 1); correr(); }, 5000);
   }
-  function updateUI(){
-    var idx = currentIndex();
-    dots.forEach(function(d, i){ d.classList.toggle('is-active', i === idx); });
-    if (counter) counter.textContent = (idx + 1) + ' · ' + total;
-    if (prev) prev.disabled = idx === 0;
-    if (next) next.disabled = idx === total - 1;
+  function parar(){
+    if (t){ clearTimeout(t); t = null; }
+    show.classList.add("en-pausa");
   }
 
-  var scrollTimer = null;
-  track.addEventListener('scroll', function(){
-    if (scrollTimer) clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(updateUI, 80);
-  }, { passive: true });
-
-  if (prev) prev.addEventListener('click', function(){ scrollTo(currentIndex() - 1); });
-  if (next) next.addEventListener('click', function(){ scrollTo(currentIndex() + 1); });
-  dots.forEach(function(d){
-    d.addEventListener('click', function(){
-      var idx = parseInt(d.getAttribute('data-idx'), 10);
-      if (!isNaN(idx)) scrollTo(idx);
-    });
+  pasos.forEach(function(p, k){
+    p.addEventListener("click", function(){ ir(k); correr(); });
   });
-  track.addEventListener('keydown', function(e){
-    if (e.key === 'ArrowLeft'){ e.preventDefault(); scrollTo(currentIndex() - 1); }
-    else if (e.key === 'ArrowRight'){ e.preventDefault(); scrollTo(currentIndex() + 1); }
+  // Si lo estan mirando o tocando, no se mueve solo bajo el dedo.
+  show.addEventListener("mouseenter", parar);
+  show.addEventListener("mouseleave", correr);
+  show.addEventListener("focusin", parar);
+  show.addEventListener("focusout", function(e){
+    if (!show.contains(e.relatedTarget)) correr();
+  });
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) parar(); else correr();
   });
 
-  // Autoplay removed — user controls the carousel manually
-  updateUI();
+  // Y solo gira mientras la seccion esta a la vista.
+  if ("IntersectionObserver" in window){
+    new IntersectionObserver(function(entradas){
+      entradas.forEach(function(en){ visible = en.isIntersecting; visible ? correr() : parar(); });
+    }, { threshold: 0.35 }).observe(show);
+  } else { visible = true; correr(); }
+
+  ir(0);
 })();
 
 // ── Lightbox de #adentro / #bolsillo — abre cualquier captura en grande al click ──
@@ -2362,54 +2288,45 @@ document.querySelectorAll('.demo-tab').forEach(function(tab){
   });
 })();
 
-/* PARA QUIEN · prender y apagar las tres mini apps cambia el menu de al lado.
-   La central y Herramientas no se tocan: no se apagan en la app tampoco.
-   El reparto es el mismo de src/lib/modulos.js; si cambia alla, cambia aca. */
+/* PARA QUIEN · prender y apagar las tres mini apps cambia la cuenta de
+   pantallas y saca sus fichas del bloque de la central. La central y
+   Herramientas no se tocan: tampoco se apagan en la app.
+   El reparto es el de src/lib/modulos.js; si cambia alla, cambia aca. */
 (function(){
-  var grid = document.getElementById('para-quien-grid');
-  var menu = document.getElementById('pq-menu');
-  if (!grid || !menu) return;
-  var picks = grid.querySelectorAll('.pq-pick');
-  var count = document.getElementById('pq-menu-count');
-  var note  = document.getElementById('pq-menu-note');
+  var minis  = document.getElementById('pq-minis');
+  var fichas = document.getElementById('pq-fichas');
+  if (!minis || !fichas) return;
+  var picks = [].slice.call(minis.querySelectorAll('.pq-mini'));
+  var todas = [].slice.call(fichas.querySelectorAll('.pq-ficha'));
+  var n    = document.getElementById('pq-n');
+  var nU   = document.getElementById('pq-n-u');
+  var nota = document.getElementById('pq-hero-nota');
   if (!picks.length) return;
 
   function render(){
-    var prendidas = 0;
+    var prendidas = 0, apagados = {};
     picks.forEach(function(p){
-      var on  = p.classList.contains('is-on');
-      var grp = menu.querySelector('.pq-menu-grp[data-grupo="' + p.getAttribute('data-modulo') + '"]');
-      if (grp) grp.hidden = !on;
+      var on = p.classList.contains('is-on');
       p.setAttribute('aria-pressed', on ? 'true' : 'false');
-      if (on) prendidas++;
+      if (on) prendidas++; else apagados[p.getAttribute('data-modulo')] = true;
     });
     var visibles = 0;
-    menu.querySelectorAll('.pq-menu-item').forEach(function(it){
-      var g = it.closest('.pq-menu-grp');
-      if (!g || !g.hidden) visibles++;
+    todas.forEach(function(f){
+      var g = f.getAttribute('data-grupo');
+      var fuera = !!(g && apagados[g]);
+      f.hidden = fuera;
+      if (!fuera) visibles++;
     });
-    if (count) count.textContent = visibles + (visibles === 1 ? ' pantalla' : ' pantallas');
-    if (note) note.hidden = prendidas !== 0;
-  }
-
-  /* En mobile el menu queda debajo de las cuatro tarjetas: si no se acerca, el
-     visitante toca y no ve pasar nada, que es justo lo que veniamos a evitar.
-     Solo se mueve si quedo fuera de pantalla, para no sacudir al que ya lo ve. */
-  function acercarMenu(){
-    if (!menu.getBoundingClientRect) return;
-    var r = menu.getBoundingClientRect();
-    var alto = window.innerHeight || document.documentElement.clientHeight;
-    if (r.top >= 0 && r.bottom <= alto) return;
-    try { menu.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-    catch (e) { menu.scrollIntoView(); }
+    if (n)    n.textContent  = visibles;
+    if (nU)   nU.textContent = visibles === 1 ? 'pantalla' : 'pantallas';
+    if (nota) nota.hidden = prendidas !== 0;
   }
 
   picks.forEach(function(p){
     p.addEventListener('click', function(){
-      p.classList.toggle('is-on');
-      p.classList.toggle('is-off', !p.classList.contains('is-on'));
+      var on = p.classList.toggle('is-on');
+      p.classList.toggle('is-off', !on);
       render();
-      acercarMenu();
     });
   });
 
