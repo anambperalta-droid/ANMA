@@ -1,6 +1,6 @@
 # Precios — ANMA Hub
 
-Última actualización: 2026-11-18. Moneda: pesos argentinos (ARS).
+Última actualización: 2026-12-12. Moneda: pesos argentinos (ARS).
 
 ANMA Hub **no emite factura electrónica ante ARCA**: convive con el sistema de facturación que el comercio ya usa.
 
@@ -15,6 +15,7 @@ ANMA Hub **no emite factura electrónica ante ARCA**: convive con el sistema de 
 - Cuota mensual: $30.000 ARS por mes (desde el segundo mes)
 - Usuarios: el dueño + operadores invitados por email
 - Incluye: presupuestos ilimitados, gestión de clientes B2C y B2B, control de stock con variantes, dos listas de precios (público y mayorista), seguimiento por WhatsApp, cobros con link de Mercado Pago, logística de entregas, dashboard con métricas, soporte personalizado por WhatsApp
+- **Las tres mini apps (Stock, Compras y Entregas) vienen con el plan y no se cobran aparte.** El comercio prende solo las que usa, pero no hay ningún nivel de precio detrás: el precio es el mismo con una, con tres o con ninguna. No existen versiones pro, upgrades ni funciones que se desbloquean pagando
 - Sin contratos de permanencia: se cancela cuando el cliente quiera
 
 ## Qué no incluye

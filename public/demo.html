@@ -546,10 +546,10 @@ td b{color:var(--txt);font-weight:600}
       <span style="display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.8);font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:6px">
         <i class="ico" style="font-size:9px;color:#10B981" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-shop"/></svg></i> Ambos Canales
       </span>
-      <!-- El demo muestra la app con las tres mini apps prendidas. En una cuenta nueva
-           se arranca con una sola y las otras se prenden cuando hacen falta. -->
+      <!-- El demo arranca con las tres prendidas. En una cuenta nueva se elige una
+           sola y las otras se prenden cuando hacen falta: se ven en Configuracion. -->
       <span style="display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.8);font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:6px">
-        <i class="ico" style="font-size:9px;color:#A78BFA" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-cube"/></svg></i> 3 mini apps prendidas
+        <i class="ico" style="font-size:9px;color:#A78BFA" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-cube"/></svg></i> <span id="chip-modulos">3 mini apps prendidas</span>
       </span>
     </div>
   </div>
@@ -560,15 +560,23 @@ td b{color:var(--txt);font-weight:600}
     <div class="sb-item" data-sec="clientes"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-users"/></svg></i> Clientes <span class="sb-chip">6</span></div>
     <div class="sb-item" data-sec="mensajes"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg></i> Mensajes WA</div>
 
-    <div class="sb-sec">Stock</div>
-    <div class="sb-item" data-sec="productos"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-cube"/></svg></i> Productos</div>
-    <div class="sb-item" data-sec="insumos"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-boxes-stacked"/></svg></i> Insumos</div>
+    <!-- Un grupo por mini app. Se esconde entero cuando la mini app se apaga
+         desde Configuracion, igual que en la app real (src/lib/modulos.js). -->
+    <div class="sb-grp" data-grupo="stock">
+      <div class="sb-sec">Stock</div>
+      <div class="sb-item" data-sec="productos"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-cube"/></svg></i> Productos</div>
+      <div class="sb-item" data-sec="insumos"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-boxes-stacked"/></svg></i> Insumos</div>
+    </div>
 
-    <div class="sb-sec">Compras</div>
-    <div class="sb-item" data-sec="proveedores"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-industry"/></svg></i> Proveedores</div>
+    <div class="sb-grp" data-grupo="compras">
+      <div class="sb-sec">Compras</div>
+      <div class="sb-item" data-sec="proveedores"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-industry"/></svg></i> Proveedores</div>
+    </div>
 
-    <div class="sb-sec">Entregas</div>
-    <div class="sb-item" data-sec="logistica"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-truck-fast"/></svg></i> Logística</div>
+    <div class="sb-grp" data-grupo="entregas">
+      <div class="sb-sec">Entregas</div>
+      <div class="sb-item" data-sec="logistica"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-truck-fast"/></svg></i> Logística</div>
+    </div>
 
     <div class="sb-sec">Herramientas</div>
     <div class="sb-item" data-sec="config"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-gear"/></svg></i> Configuración</div>
@@ -1722,6 +1730,27 @@ Avísame cuando quieras avanzar con la seña así te lo dejamos guardado. ✨</d
           </div>
         </div>
 
+        <!-- Mini apps: el mismo panel que en la app vive en Configuracion.
+             Aca prende y apaga de verdad, porque con las tres prendidas no se
+             nota nada y afirmar que es modular no alcanza. -->
+        <div class="cfg-card">
+          <h4><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-cube"/></svg></i> Mini apps</h4>
+          <p>Prendé solo lo que usás. No cambian el precio: comparten tu cuenta y tus datos, no son instalaciones aparte</p>
+          <div class="fg">
+            <label>Siempre activa</label>
+            <div class="toggle" style="opacity:.75">
+              <span>Central · vender, cobrar y la agenda de clientes</span>
+              <span style="font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--brand);background:var(--brand-xlt);padding:2px 7px;border-radius:5px;white-space:nowrap">No se apaga</span>
+            </div>
+          </div>
+          <div class="fg">
+            <label>Las prendés cuando te hagan falta</label>
+            <div class="toggle"><span>Stock · saber qué tengo</span><div class="tg on" data-modulo="stock" role="switch" tabindex="0" aria-checked="true" aria-label="Mini app Stock"></div></div>
+            <div class="toggle"><span>Compras · saber a cuánto compro y si gano</span><div class="tg on" data-modulo="compras" role="switch" tabindex="0" aria-checked="true" aria-label="Mini app Compras"></div></div>
+            <div class="toggle"><span>Entregas · saber dónde está lo que vendiste</span><div class="tg on" data-modulo="entregas" role="switch" tabindex="0" aria-checked="true" aria-label="Mini app Entregas"></div></div>
+          </div>
+          <p style="margin:2px 0 0;font-size:11.5px;color:var(--txt3);line-height:1.6" id="cfg-modulos-nota">Tocá una y fijate cómo cambia el menú. Los datos de una mini app apagada quedan intactos.</p>
+        </div>
         <!-- Modelo comercial (config real: rubro + tipoVenta) -->
         <div class="cfg-card">
           <h4><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-sliders"/></svg></i> Modelo comercial</h4>
@@ -1842,10 +1871,49 @@ Avísame cuando quieras avanzar con la seña así te lo dejamos guardado. ✨</d
     sb.classList.remove('open'); ov.classList.remove('show');
   });
 
-  /* Toggle switches */
+  /* Toggle switches. Los que tienen data-modulo no son decorativos: prenden y
+     apagan la mini app, igual que el panel de Configuracion de la app real. */
+  var tgModulos = document.querySelectorAll('.tg[data-modulo]');
+  var chip = document.getElementById('chip-modulos');
+
+  function pintarModulos(){
+    var prendidas = 0;
+    tgModulos.forEach(function(t){
+      var on = t.classList.contains('on');
+      t.setAttribute('aria-checked', on ? 'true' : 'false');
+      var grp = document.querySelector('.sb-grp[data-grupo="' + t.getAttribute('data-modulo') + '"]');
+      if (grp) grp.hidden = !on;
+      if (on) prendidas++;
+    });
+    if (chip) chip.textContent = prendidas === 0
+      ? 'solo la central'
+      : prendidas + (prendidas === 1 ? ' mini app prendida' : ' mini apps prendidas');
+    /* Si apagaste la mini app donde estabas parado, el demo vuelve al Dashboard:
+       quedarse mirando una pantalla que ya no esta en el menu confunde mas que ayuda. */
+    var activo = document.querySelector('.sb-item.active');
+    if (activo && activo.closest('.sb-grp[hidden]')){
+      var home = document.querySelector('.sb-item[data-sec="dashboard"]');
+      if (home) home.click();
+    }
+  }
+
   document.querySelectorAll('.tg').forEach(function(t){
-    t.addEventListener('click', function(){ t.classList.toggle('on') });
+    t.addEventListener('click', function(){
+      t.classList.toggle('on');
+      if (t.hasAttribute('data-modulo')){
+        pintarModulos();
+        /* En mobile el menu esta cerrado: sin esto tocas el toggle y no ves pasar nada. */
+        if (window.innerWidth <= 960){ sb.classList.add('open'); ov.classList.add('show'); }
+      }
+    });
+    if (t.hasAttribute('data-modulo')){
+      t.addEventListener('keydown', function(e){
+        if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); t.click(); }
+      });
+    }
   });
+
+  pintarModulos();
 
   /* Tab bars */
   document.querySelectorAll('.tab-bar').forEach(function(bar){

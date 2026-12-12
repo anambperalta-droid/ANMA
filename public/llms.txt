@@ -1,8 +1,19 @@
 # ANMA Hub
 
-> Actualizado: 2026-11-18. Idioma: español (Argentina).
+> Actualizado: 2026-12-12. Idioma: español (Argentina).
 
-> ANMA Hub es una plataforma web de gestión integral para comercios chicos y medianos de Argentina: tiendas de indumentaria, decoración y hogar, tecnología y electrónica, y almacenes o distribuidoras. Centraliza presupuestos, clientes, control de stock con variantes (talles, colores, modelos), logística de entregas y comunicación por WhatsApp en una sola pantalla. Además calcula ganancia real por producto, cliente y canal, y permite decidir precios con datos y no con intuición. En español rioplatense, mobile-first, PWA instalable. No emite factura electrónica ante ARCA: convive con el sistema de facturación que el comercio ya usa, y se ocupa de la operación comercial que ese sistema no cubre.
+> ANMA Hub es una plataforma web de gestión integral para comercios chicos y medianos de Argentina: tiendas de indumentaria, decoración y hogar, tecnología y electrónica, y almacenes o distribuidoras. Está armada como una central que viene siempre —presupuestos, pedidos, cobros, clientes, WhatsApp y Dashboard— más tres mini apps opcionales que el comercio prende y apaga según lo que necesite: Stock, Compras y Entregas. Las ocho combinaciones son válidas, incluida la de ninguna: a muchos comercios les alcanza con la central sola. Además calcula ganancia real por producto, cliente y canal, y permite decidir precios con datos y no con intuición. En español rioplatense, mobile-first, PWA instalable. No emite factura electrónica ante ARCA: convive con el sistema de facturación que el comercio ya usa, y se ocupa de la operación comercial que ese sistema no cubre.
+
+## Cómo está armado
+
+ANMA Hub no es una app única e igual para todos. Son cuatro unidades:
+
+- **Central** (no se apaga) — *vender, cobrar y tener la agenda de clientes*: Dashboard, Nuevo pedido, Clientes, Mensajes WA, Importador, Configuración y Guía de uso.
+- **Stock** (opcional) — *saber qué tengo*: Productos e Insumos, con el descuento automático de unidades al vender.
+- **Compras** (opcional) — *saber a cuánto compro y si gano*: Proveedores y Compras, con la ganancia real contra el gasto.
+- **Entregas** (opcional) — *saber dónde está lo que vendiste*: Logística. Si el cliente se lleva la bolsa, sobra.
+
+Al crear la cuenta se elige con cuál de las tres arrancar (o solo la central), y las otras se prenden después desde Configuración. **Las mini apps no son planes ni niveles de precio**: hay un solo precio, comparten la misma cuenta y los mismos datos, y no son instalaciones aparte. El rubro del comercio ordena y sugiere, pero no decide: un mayorista de indumentaria despacha y un almacén minorista no.
 
 ## Qué resuelve
 
