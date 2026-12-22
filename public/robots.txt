@@ -6,6 +6,7 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /app/
+Disallow: /primeros
 
 # ---------------------------------------------------------------------------
 # Bots de IA (GEO / AEO)
@@ -23,16 +24,19 @@ User-agent: OAI-SearchBot
 Allow: /
 Disallow: /api/
 Disallow: /app/
+Disallow: /primeros
 
 User-agent: GPTBot
 Allow: /
 Disallow: /api/
 Disallow: /app/
+Disallow: /primeros
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /api/
 Disallow: /app/
+Disallow: /primeros
 
 # Anthropic — Claude
 # Claude-SearchBot indexa para los resultados de búsqueda de Claude;
@@ -42,32 +46,38 @@ User-agent: Claude-SearchBot
 Allow: /
 Disallow: /api/
 Disallow: /app/
+Disallow: /primeros
 
 User-agent: Claude-User
 Allow: /
 Disallow: /api/
 Disallow: /app/
+Disallow: /primeros
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /api/
 Disallow: /app/
+Disallow: /primeros
 
 User-agent: anthropic-ai
 Allow: /
 Disallow: /api/
 Disallow: /app/
+Disallow: /primeros
 
 # Perplexity — PerplexityBot indexa, Perplexity-User va a buscar la página.
 User-agent: PerplexityBot
 Allow: /
 Disallow: /api/
 Disallow: /app/
+Disallow: /primeros
 
 User-agent: Perplexity-User
 Allow: /
 Disallow: /api/
 Disallow: /app/
+Disallow: /primeros
 
 # Google — Googlebot (el de arriba, en "*") es el que alimenta los AI Overviews.
 # Google-Extended controla aparte si el contenido se usa en Gemini y en Vertex.
@@ -79,6 +89,7 @@ User-agent: Bingbot
 Allow: /
 Disallow: /api/
 Disallow: /app/
+Disallow: /primeros
 
 # Apple — Applebot crawlea; Applebot-Extended es solo la señal de permiso para
 # los modelos de Apple (no crawlea nada por su cuenta).
@@ -86,6 +97,7 @@ User-agent: Applebot
 Allow: /
 Disallow: /api/
 Disallow: /app/
+Disallow: /primeros
 
 User-agent: Applebot-Extended
 Allow: /
@@ -95,16 +107,19 @@ User-agent: DuckAssistBot
 Allow: /
 Disallow: /api/
 Disallow: /app/
+Disallow: /primeros
 
 User-agent: MistralAI-User
 Allow: /
 Disallow: /api/
 Disallow: /app/
+Disallow: /primeros
 
 User-agent: Meta-ExternalAgent
 Allow: /
 Disallow: /api/
 Disallow: /app/
+Disallow: /primeros
 
 Sitemap: https://anmahub.com/sitemap.xml
 Sitemap: https://anmahub.com/sitemap-images.xml

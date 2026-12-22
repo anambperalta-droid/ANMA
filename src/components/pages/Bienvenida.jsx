@@ -103,7 +103,8 @@ export default function Bienvenida() {
           referrer:            acq.referrer || null,
           landing_page:        acq.landing_page || null,
         })
-        .eq('owner_id', userId)
+        // workspaces.id ES el id del usuario: esta tabla no tiene owner_id.
+        .eq('id', userId)
         .is('acquisition_channel', null)
     } catch (e) {
       logAuth('acquisition-apply-error', e?.message)

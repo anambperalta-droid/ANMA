@@ -100,9 +100,18 @@ export function AuthProvider({ children }) {
         if (isNew && isOAuth) {
           // Usuario nuevo vía Google/OAuth: inyectar trial metadata + seed data
           const trialStart = new Date().toISOString()
+          // El canal se capturo antes de irse a Google; si vino por el
+          // programa, la prueba es de 30 dias y no de 7.
+          let trialDays = 7
+          try {
+            const raw = localStorage.getItem('anma_acquisition_oauth')
+            const acq = raw ? JSON.parse(raw) : null
+            if (acq && acq.acquisition_channel === 'programa') trialDays = 30
+          } catch { /* ignorar */ }
           supabase.auth.updateUser({
             data: {
               trial_started_at: trialStart,
+              trial_days:       trialDays,
               is_trial:         true,
               business_name:    meta.full_name || meta.name || '',
               allowed_sites:    ['hub'],

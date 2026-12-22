@@ -10,6 +10,7 @@ import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../lib/supabase'
 import { injectSeedData } from '../../lib/seedData'
 import { getAcquisitionData, persistAcquisitionAcrossOAuth, clearAcquisitionData } from '../../lib/acquisitionTracking'
+import { trialDaysForChannel } from '../../lib/trial'
 import { toWaE164, formatWaDisplay, isValidWhatsApp } from '../../lib/validate'
 
 // Limpieza NUCLEAR de estado OAuth/Supabase antes de cada intento.
@@ -250,6 +251,9 @@ export default function Registro() {
           contact_phone:    wa.trim() ? toWaE164(wa) : null,
           contact_email:    cleanEmail,
           trial_started_at: trialStart,
+          // Cuantos dias dura la prueba de ESTA cuenta. Los invitados al
+          // programa "Los primeros" entran con 30; el resto, con 7.
+          trial_days:       trialDaysForChannel(acq.acquisition_channel),
           is_trial:         true,
           allowed_sites:    ['hub'],
           // Acquisition tracking — el trigger SQL los copia al workspace.

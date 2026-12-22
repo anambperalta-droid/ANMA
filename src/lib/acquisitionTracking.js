@@ -30,6 +30,11 @@ function inferChannel({ source, medium, referrer }) {
   const m = (medium || '').toLowerCase()
   const r = (referrer || '').toLowerCase()
 
+  // Programa "Los primeros": la invitacion directa a probar 30 dias. Es el
+  // unico canal que cambia lo que recibe la persona (el trial), asi que tiene
+  // que quedar marcado aunque no venga ningun otro dato.
+  if (s === 'primeros' || m === 'programa') return 'programa'
+
   // Portales de cliente y proveedor: el presupuesto que circula es un canal propio.
   if (s.includes('portal')) return 'portal'
 
@@ -79,9 +84,13 @@ export function captureAcquisitionFromUrl() {
   const url = new URL(window.location.href)
   const params = url.searchParams
 
+  // `?p=primeros` es el atajo del programa: un link corto para dictar por
+  // telefono o pegar en un WhatsApp, equivalente a los dos utm de abajo.
+  const prog = (params.get('p') || '').toLowerCase() === 'primeros'
+
   const data = {
-    acquisition_source: params.get('utm_source') || null,
-    utm_medium:         params.get('utm_medium') || null,
+    acquisition_source: params.get('utm_source') || (prog ? 'primeros' : null),
+    utm_medium:         params.get('utm_medium') || (prog ? 'programa' : null),
     utm_campaign:       params.get('utm_campaign') || null,
     utm_content:        params.get('utm_content') || null,
     referrer:           document.referrer || null,

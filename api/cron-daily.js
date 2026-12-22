@@ -48,6 +48,17 @@ import { enviarBienvenidasPendientes } from './_welcome.js'
 
 const TRIAL_DAYS = 7
 const ONE_DAY = 86_400_000
+
+/**
+ * Cuantos dias dura el trial de ESTE usuario. Los invitados al programa
+ * "Los primeros" tienen `trial_days: 30` en su metadata; el resto no tiene
+ * nada y cae a 7, como siempre. Si esto no mirara el metadata, a un invitado
+ * le llegaria el mail de "te quedan 2 dias" en el dia 5 de una prueba de 30.
+ */
+const trialDaysOf = (meta) => {
+  const n = Number(meta?.trial_days)
+  return Number.isFinite(n) && n > 0 ? n : TRIAL_DAYS
+}
 const APP_URL = 'https://anmahub.com'
 
 /* ─────────────────────────────────────────
@@ -289,7 +300,7 @@ export default async function handler(req, res) {
 
         const started = new Date(meta.trial_started_at).getTime()
         const elapsedDays = Math.floor((now - started) / ONE_DAY)
-        const daysLeft = TRIAL_DAYS - elapsedDays
+        const daysLeft = trialDaysOf(meta) - elapsedDays
 
         let phaseKey = null
         if (daysLeft === 2)  phaseKey = 'trial_day_5'

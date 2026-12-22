@@ -21,6 +21,7 @@ import MetricsTab from './admin/MetricsTab'
 
 const SITE_KEY = 'anma-pro'
 const TRIAL_DAYS = 7
+const TRIAL_DAYS_PROGRAMA = 30
 const RECOVERY_WINDOW_DAYS = 14   // mostramos trials expirados hasta N días post-vencimiento
 
 // Mapeo plan → seats por default
@@ -41,7 +42,10 @@ const deriveTrialState = (ws) => {
   // Trial = workspace plan 'solo' + recién creado
   if (ws.plan !== 'solo') return { isTrial: false, label: ws.plan, daysLeft: null, urgency: 'paid' }
   const age = daysSince(ws.created_at)
-  const daysLeft = TRIAL_DAYS - age
+  // Los invitados por el programa prueban 30 días: el canal viene del trigger
+  // SQL que copia la adquisición al workspace.
+  const total = ws.acquisition_channel === 'programa' ? TRIAL_DAYS_PROGRAMA : TRIAL_DAYS
+  const daysLeft = total - age
   if (daysLeft >= 4) return { isTrial: true, daysLeft, urgency: 'fresh', label: `${daysLeft}d` }
   if (daysLeft >= 2) return { isTrial: true, daysLeft, urgency: 'warm', label: `${daysLeft}d` }
   if (daysLeft >= 1) return { isTrial: true, daysLeft, urgency: 'hot',  label: `${daysLeft}d` }
@@ -260,7 +264,7 @@ export default function Admin() {
       //    actividad EXCLUSIVA en otra app (ej: usuario solo de regalos).
       const { data: wss, error: e1 } = await supabase
         .from('workspaces')
-        .select('id, name, plan, seats_allowed, status, created_at, subscription_status, activated_at, next_payment_due_at, last_payment_at, lifetime_revenue, contact_email, contact_phone')
+        .select('id, name, plan, seats_allowed, status, created_at, subscription_status, activated_at, next_payment_due_at, last_payment_at, lifetime_revenue, contact_email, contact_phone, acquisition_channel')
         .order('created_at', { ascending: false })
       if (e1) throw e1
       const scopedWss = (wss || []).filter(w => {

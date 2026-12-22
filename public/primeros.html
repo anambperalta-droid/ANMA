@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Programa Los primeros — Acceso anticipado a ANMA Hub, 30 días sin cargo</title>
+<meta name="description" content="Programa por invitación para comercios: 30 días de ANMA Hub completo sin cargo, con la puesta en marcha incluida y tu catálogo cargado antes del primer ingreso.">
+<!-- Por invitación: no se indexa ni aparece en el sitemap. -->
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Programa Los primeros — Acceso anticipado a ANMA Hub">
+<meta property="og:description" content="30 días de ANMA Hub completo, sin cargo, con la puesta en marcha incluida. Programa por invitación para comercios.">
+<meta property="og:url" content="https://anmahub.com/primeros">
+<meta property="og:image" content="https://anmahub.com/og-image.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<link rel="icon" href="/favicon-32.png" type="image/png">
+<style>
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/figtree-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/figtree-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/poppins-600-anmahub.woff2) format('woff2');unicode-range:U+20,U+41,U+48,U+4D-4E,U+62,U+75}
+
+:root{
+  /* Los mismos tokens de la landing: esto tiene que leerse como la misma casa. */
+  --crema:#F5EFE4; --papel:#fff; --lila:#F1EBFD; --lila-2:#DECDFC;
+  --violeta:#652BDF; --violeta-700:#4718AE; --violeta-900:#360C72; --violeta-950:#2B0A60;
+  --violeta-50:#EFE7FE; --violeta-300:#B59BF5;
+  --amarillo:#F6DE8B;
+  --verde-700:#0B7D59; --verde-900:#095E43;
+  --txt:#221433; --txt-2:#574A6B; --txt-3:#6E6383;
+  --lila-txt:#CFBFF0; --lila-txt-2:#B59BF5;
+  --borde:#E9E1F5; --borde-2:#CFC2E8;
+  --r-card:18px; --r-pill:99px;
+  --sh-card:0 1px 2px rgba(34,20,51,.05), 0 14px 34px -16px rgba(34,20,51,.22);
+  --sh-float:0 24px 60px -24px rgba(34,20,51,.38);
+  --sans:'Figtree',-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--crema);color:var(--txt-2);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--violeta);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--violeta-700);padding:12px 18px;border-radius:0 0 12px 0;font-weight:700;z-index:99}
+.skip:focus{left:0}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+section{padding:54px 0}
+h1,h2,h3{color:var(--txt);line-height:1.1;letter-spacing:normal;text-wrap:balance}
+.h1{font-size:clamp(31px,3.8vw + 9px,49px);font-weight:800;margin:0 0 16px}
+.h1 em{font-style:normal;color:var(--violeta-700)}
+.h2{font-size:clamp(25px,2.1vw + 15px,37px);font-weight:800;margin:0 0 12px}
+.h2 em{font-style:normal;color:var(--violeta-700)}
+.h3{font-size:18px;font-weight:700;margin:0 0 6px}
+.lead{font-size:17px;line-height:1.55;color:var(--txt-2);max-width:56ch}
+.center{text-align:center;margin-left:auto;margin-right:auto}
+
+/* ── Etiquetas de sección ─────────────────────────────────────────────── */
+.ceja{display:inline-flex;align-items:center;gap:8px;background:var(--amarillo);color:#3A2E02;border-radius:var(--r-pill);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;padding:6px 13px;margin-bottom:13px}
+.ceja-clara{background:#fff;color:var(--violeta-700);border:1px solid var(--lila-2)}
+.ceja .pt{width:7px;height:7px;border-radius:50%;background:var(--verde-700)}
+
+/* ── Botones ──────────────────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:none;border-radius:14px;padding:15px 26px;font-weight:700;font-size:15.5px;cursor:pointer;text-align:center;line-height:1.2}
+.btn-go{background:var(--verde-700);color:#fff;box-shadow:0 6px 20px rgba(11,125,89,.28)}
+.btn-go:hover{background:var(--verde-900);box-shadow:0 10px 28px rgba(11,125,89,.4)}
+.btn-go svg{width:16px;height:16px;flex-shrink:0}
+.btn-linea{background:transparent;color:var(--txt);border:1.5px solid var(--borde-2)}
+.btn-linea:hover{background:#fff}
+.btn-linea-claro{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.32)}
+.btn-linea-claro:hover{background:rgba(255,255,255,.12)}
+.btn-wa{background:#0B7D59;color:#fff;width:100%}
+.btn-wa:hover{background:var(--verde-900)}
+
+/* ── Barra de arriba ──────────────────────────────────────────────────── */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--borde)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px}
+.marca{display:flex;align-items:center;gap:9px;font-family:'Poppins',sans-serif;font-weight:600;font-size:14px;color:var(--txt)}
+.marca img{width:28px;height:28px}
+.nav-links{display:none;gap:26px;font-size:14px;font-weight:500;color:var(--txt-2)}
+.nav-links a:hover{color:var(--txt)}
+.nav .btn{padding:12px 16px;font-size:13px;border-radius:11px}
+
+/* ── Arriba de todo ───────────────────────────────────────────────────── */
+.hero{background:var(--lila-2);padding:34px 0 46px;border-bottom:1px solid var(--borde)}
+.hero-grid{display:grid;gap:30px}
+.firma{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:13.5px;color:var(--txt-2)}
+.firma-ini{width:34px;height:34px;border-radius:50%;background:var(--violeta);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+.firma b{color:var(--txt);font-weight:700}
+.hero-ctas{display:flex;flex-direction:column;gap:12px;margin:22px 0 16px}
+.garantias{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;font-weight:600;color:var(--txt-2)}
+.garantias span{display:inline-flex;align-items:center;gap:6px}
+.garantias svg{width:13px;height:13px;color:var(--violeta);flex-shrink:0}
+
+/* La captura, dentro de un marco de navegador para que se lea como producto. */
+.marco{background:#fff;border:1px solid var(--borde);border-radius:16px;overflow:hidden;box-shadow:var(--sh-float)}
+.marco-barra{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#FBF8F2;border-bottom:1px solid var(--borde)}
+.marco-barra i{width:8px;height:8px;border-radius:50%;background:var(--borde-2);display:block}
+.marco-url{margin-left:8px;font-size:10.5px;color:var(--txt-3);background:#fff;border:1px solid var(--borde);border-radius:var(--r-pill);padding:3px 10px}
+.marco img{width:100%;height:auto;aspect-ratio:1877/867;object-fit:cover;object-position:left top}
+.flota{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--borde);border-radius:14px;box-shadow:var(--sh-card);padding:13px 16px;margin:-26px 12px 0;position:relative;z-index:2;max-width:330px}
+.flota-ico{width:34px;height:34px;border-radius:10px;background:#E4F6EE;color:var(--verde-700);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.flota-ico svg{width:17px;height:17px}
+.flota b{display:block;font-size:13.5px;color:var(--txt);line-height:1.3}
+.flota small{font-size:12px;color:var(--txt-3)}
+
+/* ── El trato ─────────────────────────────────────────────────────────── */
+.trato{display:grid;gap:16px;margin-top:26px}
+.col{border-radius:var(--r-card);padding:26px 22px}
+.col-a{background:#fff;border:1px solid var(--borde);box-shadow:var(--sh-card)}
+.col-b{background:var(--violeta-50);border:1px solid var(--lila-2)}
+.col h3{font-size:13px;text-transform:uppercase;letter-spacing:1.1px;color:var(--violeta-700);margin-bottom:16px}
+.col-b h3{color:var(--violeta-700)}
+.lista{list-style:none;display:flex;flex-direction:column;gap:14px}
+.lista li{display:flex;gap:11px;font-size:15px;line-height:1.5}
+.lista svg{width:19px;height:19px;flex-shrink:0;margin-top:2px;color:var(--verde-700)}
+.col-b .lista svg{color:var(--violeta)}
+.lista b{color:var(--txt)}
+.aclara{margin-top:24px;padding:16px 18px;background:#fff;border:1px solid var(--borde);border-left:3px solid var(--violeta);border-radius:12px;font-size:14.5px;line-height:1.55}
+.aclara b{color:var(--txt)}
+
+/* ── Bloques oscuros ──────────────────────────────────────────────────── */
+.oscuro{background:var(--violeta-900);color:var(--lila-txt)}
+.oscuro .h2{color:#fff}
+.oscuro .h2 em{color:var(--amarillo)}
+.oscuro .lead{color:var(--lila-txt)}
+.oscuro .lista{color:var(--lila-txt)}
+.oscuro .lista b{color:#fff}
+.oscuro .lista svg{color:var(--amarillo)}
+.pie-img{font-size:12px;color:var(--lila-txt-2);margin-top:10px;line-height:1.5}
+.dentro{display:grid;gap:26px}
+
+/* ── Prendé solo lo que usás ──────────────────────────────────────────── */
+.config{display:grid;gap:24px}
+.panel{background:#fff;border:1px solid var(--borde);border-radius:var(--r-card);overflow:hidden;box-shadow:var(--sh-card)}
+.panel-top{background:var(--violeta-950);color:#fff;padding:17px 20px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.panel-top b{font-size:15px}
+.panel-top span{font-size:11.5px;color:var(--lila-txt)}
+.fija{background:var(--violeta-50);border-bottom:1px solid var(--lila-2);padding:16px 20px}
+.fija b{display:flex;align-items:center;gap:8px;color:var(--violeta-700);font-size:14px}
+.fija b svg{width:16px;height:16px}
+.fija p{font-size:12.5px;color:var(--txt-2);margin-top:5px}
+.mini{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:16px 20px;background:#fff;border:none;border-bottom:1px solid var(--borde);cursor:pointer}
+.mini:hover{background:#FBF8F2}
+.mini-ico{width:34px;height:34px;border-radius:10px;background:var(--violeta-50);color:var(--violeta-700);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mini-ico svg{width:18px;height:18px}
+.mini-txt{flex:1;min-width:0}
+.mini-txt b{display:block;font-size:14.5px;color:var(--txt)}
+.mini-txt span{display:block;font-size:12.5px;color:var(--txt-3);line-height:1.45}
+.sw{width:40px;height:23px;border-radius:var(--r-pill);background:var(--borde-2);flex-shrink:0;position:relative;transition:background .18s;margin-top:4px}
+.sw i{position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(34,20,51,.3)}
+.mini[aria-pressed="true"] .sw{background:var(--verde-700)}
+.mini[aria-pressed="true"] .sw i{transform:translateX(17px)}
+.mini[aria-pressed="true"] .mini-ico{background:#E4F6EE;color:var(--verde-700)}
+.resumen{padding:16px 20px;background:#FBF8F2;font-size:13.5px;line-height:1.5}
+.resumen b{color:var(--txt)}
+.cuenta{display:flex;align-items:baseline;gap:9px;margin-top:4px}
+.cuenta-n{font-size:30px;font-weight:800;color:var(--violeta-700);line-height:1}
+
+/* ── Después de los 30 días ───────────────────────────────────────────── */
+.despues{background:var(--violeta-950);color:var(--lila-txt);padding:0}
+.despues .wrap{padding-top:50px;padding-bottom:50px}
+.precio-caja{display:grid;gap:12px;margin:22px 0 26px;max-width:560px}
+.precio-fila{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:14px 18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px}
+.precio-fila span{font-size:14.5px}
+.precio-fila b{font-size:19px;color:#fff;white-space:nowrap}
+
+/* ── Los tres pasos ───────────────────────────────────────────────────── */
+.pasos{display:grid;gap:16px;margin-top:26px;counter-reset:paso}
+.paso{background:#fff;border:1px solid var(--borde);border-radius:var(--r-card);padding:22px;box-shadow:var(--sh-card)}
+.paso-n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--violeta-50);color:var(--violeta-700);font-weight:800;font-size:13.5px;margin-bottom:12px}
+.paso p{font-size:14.5px;line-height:1.55}
+
+/* ── El formulario ────────────────────────────────────────────────────── */
+.inscripcion{background:var(--violeta-50);border-top:1px solid var(--lila-2);border-bottom:1px solid var(--lila-2)}
+.form-grid{display:grid;gap:26px}
+.ficha{background:#fff;border:1px solid var(--borde);border-radius:var(--r-card);box-shadow:var(--sh-float);padding:24px 20px}
+.campos{display:grid;gap:15px}
+.campo{display:flex;flex-direction:column;gap:7px}
+.campo label{font-size:12.5px;font-weight:700;color:var(--txt)}
+.campo input,.campo select,.campo textarea{border:1.5px solid var(--borde-2);border-radius:11px;background:#FDFCFA;padding:12px 13px;font-size:15px;width:100%;min-height:46px}
+.campo textarea{min-height:92px;resize:vertical;line-height:1.5}
+.campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--violeta);outline:none;box-shadow:0 0 0 3px var(--violeta-50)}
+.pista{font-size:11.5px;color:var(--txt-3);line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--borde-2);border-radius:var(--r-pill);padding:9px 14px;font-size:13px;cursor:pointer;background:#fff;color:var(--txt-2)}
+.chip input{width:15px;height:15px;accent-color:var(--violeta);margin:0;min-height:0}
+.chip:has(input:checked){background:var(--violeta-50);border-color:var(--violeta);color:var(--violeta-700);font-weight:600}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.55;color:var(--txt-2);margin-top:18px}
+.consent input{width:17px;height:17px;accent-color:var(--violeta);flex-shrink:0;margin-top:2px}
+.consent a{color:var(--violeta-700);text-decoration:underline}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.enviar{width:100%;margin-top:18px}
+.aviso{margin-top:14px;font-size:12px;color:var(--txt-3);text-align:center;line-height:1.5}
+.error{display:none;margin-top:14px;padding:13px 15px;border-radius:11px;background:#FCECEC;border:1px solid #E8B9B9;color:#8A2B2B;font-size:13.5px;line-height:1.5}
+.error.ver{display:block}
+.listo{display:none}
+.listo.ver{display:block}
+.listo-ico{width:46px;height:46px;border-radius:50%;background:#E4F6EE;color:var(--verde-700);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.listo-ico svg{width:24px;height:24px}
+.listo p{font-size:14.5px;line-height:1.6;margin-bottom:16px}
+.listo .otra{display:block;text-align:center;margin-top:14px;font-size:13.5px;color:var(--violeta-700);font-weight:600;text-decoration:underline}
+
+/* ── Preguntas ────────────────────────────────────────────────────────── */
+.faq{max-width:760px}
+.faq details{border-bottom:1px solid var(--borde-2);padding:4px 0}
+.faq summary{font-weight:700;color:var(--txt);cursor:pointer;font-size:16px;display:flex;gap:10px;align-items:flex-start;list-style:none;padding:14px 0;min-height:48px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:before{content:'+';color:var(--violeta);font-weight:800;flex-shrink:0;width:16px}
+.faq details[open] summary:before{content:'–'}
+.faq details p{font-size:15px;line-height:1.65;margin:0 0 14px;padding-left:26px}
+
+/* ── Pie ──────────────────────────────────────────────────────────────── */
+footer{background:var(--violeta-950);color:var(--lila-txt);padding:30px 0;font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer a{color:var(--lila-txt);text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:#fff}
+
+/* ── Pantallas grandes ────────────────────────────────────────────────── */
+@media(min-width:641px){
+  section{padding:66px 0}
+  .hero{padding:48px 0 60px}
+  .hero-ctas{flex-direction:row;align-items:center;flex-wrap:wrap}
+  .btn{padding:15px 30px}
+  .trato{grid-template-columns:1fr 1fr;gap:18px}
+  .col{padding:30px 28px}
+  .pasos{grid-template-columns:repeat(3,1fr)}
+  .campos{grid-template-columns:1fr 1fr}
+  .campo.ancho{grid-column:1/-1}
+  .ficha{padding:30px 28px}
+  .flota{margin-left:24px}
+}
+@media(min-width:921px){
+  .nav-links{display:flex}
+  .hero-grid{grid-template-columns:1.02fr .98fr;align-items:center;gap:44px}
+  .dentro{grid-template-columns:1.05fr .95fr;align-items:center;gap:44px}
+  .config{grid-template-columns:.92fr 1.08fr;align-items:center;gap:44px}
+  .form-grid{grid-template-columns:.85fr 1.15fr;align-items:start;gap:44px}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M8 12.4l2.7 2.7 5.3-5.5"/></symbol>
+<symbol id="i-tilde" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+<symbol id="i-mano" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5V6a1.7 1.7 0 0 1 3.4 0v5"/><path d="M12.4 11V9.2a1.7 1.7 0 0 1 3.4 0V11"/><path d="M15.8 11.2v-1a1.7 1.7 0 0 1 3.4 0V15a6 6 0 0 1-6 6h-1.6a5 5 0 0 1-3.8-1.8L5 15.6a1.7 1.7 0 0 1 2.6-2.2l1.4 1.6"/></symbol>
+<symbol id="i-caja" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 20.5 7v10L12 21.2 3.5 17V7z"/><path d="M3.5 7 12 11.3 20.5 7"/><path d="M12 11.3v9.9"/></symbol>
+<symbol id="i-carro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.6l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.3a1.6 1.6 0 0 0 1.6-1.3L21 7H6"/></symbol>
+<symbol id="i-camion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h10v9h-10z"/><path d="M12.5 10h4l2.8 3v2.5h-6.8z"/><circle cx="7" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/></symbol>
+<symbol id="i-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2.05 22l5.3-1.38a9.87 9.87 0 0 0 4.69 1.19h.01c5.45 0 9.89-4.44 9.9-9.9a9.82 9.82 0 0 0-2.9-7A9.82 9.82 0 0 0 12.04 2zm0 18.03h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.03-.2-.31a8.17 8.17 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.26.86 5.82 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.24 8.21zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.1-.5.11-.11.25-.29.37-.44.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.22-.17-.47-.29z"/></symbol>
+</defs></svg>
+
+<!-- BARRA -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="marca">
+      <img src="/logo-mark.svg" alt="" width="28" height="28">
+      ANMA Hub
+    </a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#trato">El programa</a>
+      <a href="#dentro">La app por dentro</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a href="#inscripcion" class="btn btn-go">Solicitar mi lugar</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- ARRIBA DE TODO -->
+<section id="top" class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="ceja ceja-clara"><span class="pt"></span> Los primeros · acceso por invitación</span>
+      <h1 class="h1">Tu operación ordenada en 30 días, <em>con tus datos ya cargados</em>.</h1>
+      <p class="lead">Un grupo reducido de comercios accede a ANMA Hub completo durante 30 días, sin cargo y sin tarjeta. La puesta en marcha corre por nuestra cuenta: cargamos tu catálogo y tu cartera de clientes antes del primer ingreso, para que evalúes el sistema sobre tu información real y no sobre un ejemplo. A cambio pedimos una sola cosa: tu devolución al cierre.</p>
+
+      <div class="hero-ctas">
+        <a href="#inscripcion" class="btn btn-go">Solicitar mi lugar <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+        <a href="#dentro" class="btn btn-linea">Ver la app por dentro</a>
+      </div>
+
+      <div class="garantias">
+        <span><svg aria-hidden="true"><use href="#i-check"/></svg> 30 días sin cargo</span>
+        <span><svg aria-hidden="true"><use href="#i-check"/></svg> Sin tarjeta</span>
+        <span><svg aria-hidden="true"><use href="#i-check"/></svg> Sin permanencia</span>
+      </div>
+
+      <p class="firma" style="margin-top:22px">
+        <span class="firma-ini" aria-hidden="true">AP</span>
+        <span>El programa lo lleva adelante <b>Ana Peralta</b>, que desarrolló ANMA Hub. No hay un equipo comercial de por medio: te responde ella.</span>
+      </p>
+    </div>
+
+    <div>
+      <div class="marco">
+        <div class="marco-barra">
+          <i></i><i></i><i></i>
+          <span class="marco-url">anmahub.com/app</span>
+        </div>
+        <img src="/screens/dashboard.webp" width="1877" height="867" alt="Panel de ANMA Hub: facturado, cobrado, ticket promedio, el gráfico de ingresos del mes y los últimos presupuestos." loading="eager" decoding="async">
+      </div>
+      <div class="flota">
+        <span class="flota-ico" aria-hidden="true"><svg><use href="#i-tilde"/></svg></span>
+        <span>
+          <b>Tu catálogo, no una demostración</b>
+          <small>Nos pasás la lista y la cargamos nosotros</small>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EL TRATO -->
+<section id="trato">
+  <div class="wrap">
+    <div class="center" style="max-width:660px">
+      <span class="ceja">Las condiciones</span>
+      <h2 class="h2">Qué incluye el programa y <em>qué esperamos de vos</em>.</h2>
+      <p class="lead center">Es un acuerdo entre dos partes, no una promoción. Por eso está escrito de los dos lados.</p>
+    </div>
+
+    <div class="trato">
+      <div class="col col-a">
+        <h3>Lo que incluye</h3>
+        <ul class="lista">
+          <li><svg aria-hidden="true"><use href="#i-tilde"/></svg><span><b>ANMA Hub completo, 30 días sin cargo.</b> Las mismas funciones que usa un cliente que paga: no es una versión recortada ni una demostración.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-tilde"/></svg><span><b>La puesta en marcha, hecha por nosotros.</b> Nos pasás tu lista de precios y tu cartera de clientes en el formato que tengas —planilla, PDF o fotos— y los dejamos cargados antes de tu primer ingreso.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-tilde"/></svg><span><b>Una sesión de 30 minutos</b> para configurar el sistema según cómo opera tu negocio: listas de precios, condiciones de cobro y circuito de pedidos.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-tilde"/></svg><span><b>Canal directo de consultas por WhatsApp</b> durante todo el período. Responde Ana, no un formulario de soporte.</span></li>
+        </ul>
+      </div>
+
+      <div class="col col-b">
+        <h3>Lo que esperamos</h3>
+        <ul class="lista">
+          <li><svg aria-hidden="true"><use href="#i-tilde"/></svg><span><b>Que lo uses sobre tu operación real.</b> Con tus pedidos y tus cobranzas: una evaluación hecha con datos ficticios no le sirve a ninguna de las dos partes.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-tilde"/></svg><span><b>Una devolución de 15 minutos al cierre.</b> Qué resolvió, qué te costó usar y qué faltó. Las críticas son la parte útil: son las que ordenan el desarrollo.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-tilde"/></svg><span><b>Nada más.</b> No pedimos reseñas, ni referidos, ni compromiso de continuidad al finalizar.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="aclara">
+      <b>No es una beta ni una versión preliminar.</b> ANMA Hub está en producción y es el mismo sistema que se comercializa hoy. Lo que cambia al entrar ahora es el acceso anticipado y que la implementación la hacemos nosotros.
+    </p>
+  </div>
+</section>
+
+<!-- POR DENTRO -->
+<section id="dentro" class="oscuro">
+  <div class="wrap dentro">
+    <div>
+      <span class="ceja">La app por dentro</span>
+      <h2 class="h2">El circuito completo, del presupuesto <em>a la cobranza</em>.</h2>
+      <p class="lead">Cargás el pedido, sale por WhatsApp con tu marca y queda registrado con su estado de cobranza. Sin planillas paralelas ni anotaciones en papel. Es la operación que repetís veinte veces por día.</p>
+      <ul class="lista" style="margin-top:20px">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Presupuestos y pedidos con seña, saldo y estado de cobranza.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Dos listas de precios, mayorista y minorista, sobre el mismo producto.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Cuenta corriente por cliente: quién adeuda, cuánto y desde cuándo.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Mensajes de WhatsApp redactados para cada instancia del pedido.</span></li>
+      </ul>
+      <a href="https://anmahub.com/#adentro" target="_blank" rel="noopener" class="btn btn-linea-claro" style="margin-top:24px">Ver más pantallas en el sitio</a>
+    </div>
+    <div>
+      <div class="marco">
+        <img src="/screens/presupuesto.webp" width="1915" height="872" alt="Pantalla de un presupuesto en ANMA Hub con el cliente, los productos cargados, los totales y el botón para mandarlo por WhatsApp." loading="lazy" decoding="async" style="aspect-ratio:1915/872">
+      </div>
+      <p class="pie-img">Captura real del sistema. Los importes corresponden a esa pantalla de ejemplo: no son un resultado prometido.</p>
+    </div>
+  </div>
+</section>
+
+<!-- A TU MEDIDA -->
+<section id="medida">
+  <div class="wrap config">
+    <div>
+      <span class="ceja">Se adapta a tu operación</span>
+      <h2 class="h2">Activás únicamente <em>las áreas que usás</em>.</h2>
+      <p class="lead">ANMA Hub incluye siempre la central: ventas, cobranzas, clientes y mensajería de WhatsApp. Con eso solo ya se opera, y para buena parte de los comercios es suficiente.</p>
+      <p class="lead" style="margin-top:12px">Stock, compras y entregas son tres mini apps independientes: se activan el día que las necesitás, sin costo adicional. El precio es uno solo, con todo incluido. Las que no uses, no aparecen en tu menú.</p>
+      <p class="lead" style="margin-top:12px;font-size:14.5px;color:var(--txt-3)">Probá cómo quedaría tu menú. Lo que dejes activado se envía con tu solicitud, para preparar tu configuración inicial.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-top">
+        <b>Tu configuración</b>
+        <span>Tocá para activar o desactivar</span>
+      </div>
+      <div class="fija">
+        <b><svg aria-hidden="true"><use href="#i-tilde"/></svg> La central: siempre incluida</b>
+        <p>Dashboard · Pedidos · Clientes · Cobranzas · Mensajes de WhatsApp</p>
+      </div>
+
+      <button type="button" class="mini" data-mini="stock" data-pantallas="2" aria-pressed="true">
+        <span class="mini-ico" aria-hidden="true"><svg><use href="#i-caja"/></svg></span>
+        <span class="mini-txt"><b>Stock</b><span>Existencias por talle, color y modelo</span></span>
+        <span class="sw" aria-hidden="true"><i></i></span>
+      </button>
+      <button type="button" class="mini" data-mini="compras" data-pantallas="2" aria-pressed="true">
+        <span class="mini-ico" aria-hidden="true"><svg><use href="#i-carro"/></svg></span>
+        <span class="mini-txt"><b>Compras</b><span>Costos de reposición y margen real</span></span>
+        <span class="sw" aria-hidden="true"><i></i></span>
+      </button>
+      <button type="button" class="mini" data-mini="entregas" data-pantallas="1" aria-pressed="true">
+        <span class="mini-ico" aria-hidden="true"><svg><use href="#i-camion"/></svg></span>
+        <span class="mini-txt"><b>Entregas</b><span>Estado y seguimiento de los envíos</span></span>
+        <span class="sw" aria-hidden="true"><i></i></span>
+      </button>
+
+      <div class="resumen" aria-live="polite">
+        <span class="cuenta"><span class="cuenta-n" id="cuenta-n">12</span> <span>pantallas en tu menú</span></span>
+        <p id="cuenta-txt" style="margin-top:6px">Tu configuración inicial: la central, <b>stock</b>, <b>compras</b> y <b>entregas</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESPUÉS DE LOS 30 DÍAS -->
+<section id="despues" class="despues oscuro">
+  <div class="wrap">
+    <span class="ceja">Sin letra chica</span>
+    <h2 class="h2">Qué sucede al terminar <em>los 30 días</em>.</h2>
+    <p class="lead">Nada automático. Como no cargaste ninguna tarjeta, no hay cobro ni renovación. Si decidís continuar, estos son los valores vigentes, los mismos para todos los clientes:</p>
+
+    <div class="precio-caja">
+      <div class="precio-fila"><span>Puesta en marcha, pago único</span><b>$120.000</b></div>
+      <div class="precio-fila"><span>Abono mensual</span><b>$30.000</b></div>
+    </div>
+
+    <p class="lead">Y si no continuás, alcanza con avisarlo. Tu información queda disponible 90 días por si retomás más adelante: no se elimina nada antes de ese plazo.</p>
+    <a href="#inscripcion" class="btn btn-go" style="margin-top:26px">Pedir mi lugar <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+  </div>
+</section>
+
+<!-- CÓMO ES -->
+<section id="como">
+  <div class="wrap">
+    <div class="center" style="max-width:620px">
+      <span class="ceja">El proceso</span>
+      <h2 class="h2">Tres pasos hasta <em>estar operando</em>.</h2>
+    </div>
+    <div class="pasos">
+      <div class="paso">
+        <span class="paso-n">1</span>
+        <h3 class="h3">Enviás la solicitud</h3>
+        <p>Dos minutos. Te consultamos por tu rubro y por lo que necesitás ordenar. No se solicita ningún dato de pago.</p>
+      </div>
+      <div class="paso">
+        <span class="paso-n">2</span>
+        <h3 class="h3">Coordinamos por WhatsApp</h3>
+        <p>Confirmamos tu lugar, acordamos la fecha de inicio y recibimos tu lista de precios y tu cartera de clientes. Si preferís cargarlos vos, también se puede.</p>
+      </div>
+      <div class="paso">
+        <span class="paso-n">3</span>
+        <h3 class="h3">Empezás a operar</h3>
+        <p>Ingresás con todo cargado. Treinta días a tu ritmo y, al cierre, una devolución de 15 minutos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSCRIPCIÓN -->
+<section id="inscripcion" class="inscripcion">
+  <div class="wrap form-grid">
+    <div>
+      <span class="ceja">Solicitud</span>
+      <h2 class="h2">Solicitá tu lugar <em>en el programa</em>.</h2>
+      <p class="lead">No se requieren conocimientos técnicos. Contanos qué comercializás y qué parte de tu operación necesitás ordenar primero.</p>
+      <ul class="lista" style="margin-top:22px">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Te responde Ana por WhatsApp, dentro del día hábil.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Los lugares son limitados: cada implementación se hace de forma personal.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Usamos tus datos para contactarte por el programa, y para nada más.</span></li>
+      </ul>
+    </div>
+
+    <div class="ficha">
+      <form id="form" novalidate>
+        <h3 class="h3" style="font-size:21px;margin-bottom:5px">Solicitud de acceso</h3>
+        <p style="font-size:13.5px;color:var(--txt-3);margin-bottom:20px">Cuatro datos y dos consultas.</p>
+
+        <div class="campos">
+          <div class="campo">
+            <label for="f-nombre">Nombre y apellido *</label>
+            <input id="f-nombre" name="nombre" autocomplete="name" maxlength="100" placeholder="Tu nombre" required>
+          </div>
+          <div class="campo">
+            <label for="f-negocio">Nombre del negocio</label>
+            <input id="f-negocio" name="negocio" autocomplete="organization" maxlength="100" placeholder="Tu marca o razón social">
+          </div>
+          <div class="campo">
+            <label for="f-email">Email *</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" maxlength="150" placeholder="nombre@tuempresa.com" required>
+          </div>
+          <div class="campo">
+            <label for="f-wa">Tu WhatsApp *</label>
+            <input id="f-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="11 1234 5678" required>
+            <span class="pista">Con código de área. Si incluís el 15, lo normalizamos nosotros.</span>
+          </div>
+          <div class="campo ancho">
+            <label for="f-rubro">¿Qué comercializás? *</label>
+            <select id="f-rubro" name="rubro" required>
+              <option value="">Elegí una opción</option>
+              <option value="indumentaria">Indumentaria: ropa, calzado y accesorios</option>
+              <option value="decoracion">Decoración, bazar y regalería</option>
+              <option value="almacen">Almacén, dietética o distribuidora</option>
+              <option value="tecnologia">Tecnología: celulares, electrónica e insumos</option>
+              <option value="servicios">Servicios</option>
+              <option value="otro">Otro rubro</option>
+            </select>
+          </div>
+          <div class="campo ancho">
+            <label id="lbl-org">¿Qué necesitás ordenar primero?</label>
+            <div class="chips" role="group" aria-labelledby="lbl-org">
+              <label class="chip"><input type="checkbox" name="interes" value="Pedidos y presupuestos"> Pedidos y presupuestos</label>
+              <label class="chip"><input type="checkbox" name="interes" value="Clientes y cobranzas"> Clientes y cobranzas</label>
+              <label class="chip"><input type="checkbox" name="interes" value="Mensajería de WhatsApp"> Mensajería de WhatsApp</label>
+              <label class="chip"><input type="checkbox" name="interes" value="Márgenes y rentabilidad"> Márgenes y rentabilidad</label>
+            </div>
+            <p class="pista" id="eco-minis">Según lo que dejaste activado más arriba, tu configuración inicial es la central, stock, compras y entregas.</p>
+          </div>
+          <div class="campo ancho">
+            <label for="f-desafio">¿Qué es lo que más te complica hoy?</label>
+            <textarea id="f-desafio" name="desafio" maxlength="550" placeholder="Por ejemplo: tomo los pedidos por WhatsApp y después pierdo el rastro de las señas y de los saldos pendientes."></textarea>
+          </div>
+        </div>
+
+        <div class="trampa" aria-hidden="true">
+          <label for="f-web">No completes esto</label>
+          <input id="f-web" name="web" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <label class="consent">
+          <input id="f-ok" type="checkbox" required>
+          <span>Autorizo a ANMA a utilizar estos datos para contactarme por el programa. Podés consultar la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a>. *</span>
+        </label>
+
+        <button type="submit" class="btn btn-go enviar" id="btn-enviar">Enviar solicitud</button>
+        <p class="aviso">No se solicita tarjeta ni se genera ningún cargo.</p>
+        <div class="error" id="error" role="alert"></div>
+      </form>
+
+      <div class="listo" id="listo" role="status" aria-live="polite">
+        <div class="listo-ico" aria-hidden="true"><svg><use href="#i-tilde"/></svg></div>
+        <h3 class="h3" style="font-size:21px">Recibimos tu solicitud.</h3>
+        <p id="listo-txt">Te escribimos por WhatsApp para coordinar la fecha de inicio. Si preferís adelantarte, abrí la conversación: el mensaje ya está redactado con tus datos.</p>
+        <a class="btn btn-wa" id="btn-wa" href="#" target="_blank" rel="noopener">
+          <svg aria-hidden="true" style="width:19px;height:19px"><use href="#i-wa"/></svg> Continuar por WhatsApp
+        </a>
+        <a class="otra" href="/app/registro?p=primeros">O creá tu cuenta ahora y empezá hoy mismo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREGUNTAS -->
+<section id="preguntas">
+  <div class="wrap">
+    <span class="ceja">Antes de solicitarlo</span>
+    <h2 class="h2">Las consultas <em>más frecuentes</em>.</h2>
+    <div class="faq" style="margin-top:22px">
+      <details>
+        <summary>¿El programa tiene algún costo?</summary>
+        <p>No. Durante los 30 días no hay cobro ni se solicita tarjeta, de modo que tampoco existe renovación automática. Si al finalizar decidís continuar, los valores son $120.000 de puesta en marcha, por única vez, y $30.000 de abono mensual. Lo decimos desde el principio para que no sea una sorpresa al final.</p>
+      </details>
+      <details>
+        <summary>¿Qué se espera de mi parte?</summary>
+        <p>Que uses el sistema sobre tu operación real y que al cierre dediques 15 minutos a una devolución: qué resolvió, qué te costó usar y qué faltó. Eso es todo. No pedimos reseñas, referidos ni compromiso de continuidad.</p>
+      </details>
+      <details>
+        <summary>¿Tengo que usar todas las funciones?</summary>
+        <p>No. La central —ventas, cobranzas, clientes y WhatsApp— viene siempre incluida. Stock, compras y entregas se activan solo si las necesitás, y se pueden activar o desactivar en cualquier momento desde Configuración.</p>
+      </details>
+      <details>
+        <summary>¿Por qué piden el WhatsApp?</summary>
+        <p>Es el canal por el que coordinamos el inicio y por el que podés consultar durante todo el período. No se publica en ningún sitio ni se comparte con terceros.</p>
+      </details>
+      <details>
+        <summary>No manejo stock. ¿Me sirve igual?</summary>
+        <p>Sí. El núcleo del sistema son los pedidos, los presupuestos y el seguimiento de la cobranza, y eso no depende de tener mercadería en depósito. Si trabajás a pedido, con piezas únicas o con bajo volumen y alto valor, la central es suficiente.</p>
+      </details>
+      <details>
+        <summary>¿Y si al final no me resulta útil?</summary>
+        <p>Nos lo comunicás y el programa termina ahí, sin más trámite. Esa respuesta es tan valiosa como la contraria: indica qué hay que corregir. Tu información queda disponible 90 días por si retomás.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>ANMA Hub · Programa Los primeros</span>
+    <span>
+      <a href="https://anmahub.com/" target="_blank" rel="noopener">Sitio</a> ·
+      <a href="/privacidad">Privacidad</a> ·
+      <a href="/terminos">Términos</a> ·
+      <a href="mailto:holaanmahub@gmail.com">holaanmahub@gmail.com</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  var WA = '5491169456863';
+
+  /* ── El simulador de mini apps ──────────────────────────────────────── */
+  var minis = [].slice.call(document.querySelectorAll('.mini'));
+  var cuentaN = document.getElementById('cuenta-n');
+  var cuentaTxt = document.getElementById('cuenta-txt');
+  var NOMBRES = { stock:'stock', compras:'compras', entregas:'entregas' };
+
+  var eco = document.getElementById('eco-minis');
+
+  function frase(prendidas){
+    if (!prendidas.length) return 'la central sola';
+    if (prendidas.length === 1) return 'la central y <b>' + prendidas[0] + '</b>';
+    return 'la central, <b>' + prendidas.slice(0,-1).join('</b>, <b>') + '</b> y <b>' + prendidas[prendidas.length-1] + '</b>';
+  }
+
+  function pintarCuenta(){
+    var total = 12, prendidas = [];
+    minis.forEach(function(b){
+      var on = b.getAttribute('aria-pressed') === 'true';
+      if (on) prendidas.push(NOMBRES[b.dataset.mini]);
+      else total -= Number(b.dataset.pantallas || 0);
+    });
+    cuentaN.textContent = total;
+    cuentaTxt.innerHTML = prendidas.length
+      ? 'Tu configuración inicial: ' + frase(prendidas) + '.'
+      : 'Tu configuración inicial: la central sola. Para buena parte de los comercios es suficiente.';
+    // El formulario no vuelve a preguntar lo mismo: solo refleja lo elegido.
+    eco.innerHTML = 'Según lo que dejaste activado más arriba, tu configuración inicial es ' + frase(prendidas) + '.';
+  }
+
+  minis.forEach(function(b){
+    b.addEventListener('click', function(){
+      var on = b.getAttribute('aria-pressed') === 'true';
+      b.setAttribute('aria-pressed', on ? 'false' : 'true');
+      pintarCuenta();
+    });
+  });
+  pintarCuenta();
+
+  /* ── El formulario ──────────────────────────────────────────────────── */
+  var form = document.getElementById('form');
+  var listo = document.getElementById('listo');
+  var error = document.getElementById('error');
+  var btn = document.getElementById('btn-enviar');
+  var btnWa = document.getElementById('btn-wa');
+  var listoTxt = document.getElementById('listo-txt');
+  var val = function(id){ return (document.getElementById(id).value || '').trim(); };
+  var miniapps = function(){
+    return minis.filter(function(b){ return b.getAttribute('aria-pressed') === 'true'; })
+                .map(function(b){ return NOMBRES[b.dataset.mini]; });
+  };
+
+  function fallar(msg, foco){
+    error.textContent = msg;
+    error.classList.add('ver');
+    if (foco) foco.focus();
+  }
+
+  /* Los formatos que la gente escribe de verdad: +54, el 0 de larga, el 15. */
+  function waE164(raw){
+    var d = String(raw || '').replace(/\D/g, '');
+    if (!d) return '';
+    if (d.indexOf('00') === 0) d = d.slice(2);
+    if (d.indexOf('54') === 0) d = d.slice(2);
+    if (d.indexOf('0') === 0) d = d.slice(1);
+    if (d.indexOf('9') === 0 && d.length > 10) d = d.slice(1);
+    if (d.length > 10) {
+      var cortes = [2,3,4];
+      for (var i = 0; i < cortes.length; i++) {
+        var c = cortes[i];
+        if (d.slice(c, c+2) === '15' && d.length - 2 === 10) { d = d.slice(0,c) + d.slice(c+2); break; }
+      }
+    }
+    return '549' + d;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    error.classList.remove('ver');
+
+    var nombre = val('f-nombre');
+    var negocio = val('f-negocio');
+    var email = val('f-email');
+    var rubro = document.getElementById('f-rubro').value;
+    var desafio = val('f-desafio');
+    var wa = waE164(val('f-wa'));
+    var intereses = [].slice.call(document.querySelectorAll('.chip input:checked')).map(function(i){ return i.value; });
+    var conQue = miniapps();
+
+    if (!nombre) return fallar('Indicanos tu nombre.', document.getElementById('f-nombre'));
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fallar('Revisá el email: el formato no es válido.', document.getElementById('f-email'));
+    if (wa.replace(/\D/g,'').length < 12) return fallar('Revisá el WhatsApp: incluí el código de área, por ejemplo 11 1234 5678.', document.getElementById('f-wa'));
+    if (!rubro) return fallar('Indicanos qué comercializás para preparar tu configuración.', document.getElementById('f-rubro'));
+    if (!document.getElementById('f-ok').checked) return fallar('Necesitamos tu autorización para contactarte.', document.getElementById('f-ok'));
+
+    btn.disabled = true;
+    btn.textContent = 'Enviando…';
+
+    var datos = {
+      nombre: nombre, negocio: negocio, email: email, whatsapp: wa,
+      rubro: rubro, intereses: intereses, miniapps: conQue, desafio: desafio,
+      web: val('f-web')
+    };
+
+    fetch('/api/testing-signup', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(datos)
+    }).then(function(r){
+      return r.json().catch(function(){ return { ok: r.ok }; });
+    }).then(function(res){
+      if (!res || !res.ok) throw new Error((res && res.message) || 'No se pudo');
+      mostrarListo(nombre, negocio, rubro, intereses, conQue);
+    }).catch(function(err){
+      // Que no se pierda: si el servidor falla, la persona igual puede
+      // mandar lo mismo por WhatsApp sin volver a escribir nada.
+      btn.disabled = false;
+      btn.textContent = 'Enviar solicitud';
+      fallar((err && err.message ? err.message : 'No pudimos registrar tu solicitud') + '. Probá de nuevo o enviala por WhatsApp y la tomamos por ahí.');
+      mostrarListo(nombre, negocio, rubro, intereses, conQue, true);
+    });
+  });
+
+  function mostrarListo(nombre, negocio, rubro, intereses, conQue, falló){
+    var msg = 'Hola Ana, soy ' + nombre + (negocio ? ' de ' + negocio : '') +
+              '. Quiero solicitar un lugar en el programa Los primeros de ANMA Hub.' +
+              (rubro ? ' Rubro: ' + rubro + '.' : '') +
+              (intereses.length ? ' Necesito ordenar: ' + intereses.join(', ') + '.' : '') +
+              (conQue && conQue.length ? ' Configuración inicial: central + ' + conQue.join(' + ') + '.' : ' Configuración inicial: la central sola.');
+    btnWa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+    if (falló) {
+      listoTxt.textContent = 'No pudimos registrar la solicitud, pero no se perdió nada: abrí WhatsApp y envianos el mensaje, que ya está redactado con tus datos.';
+      document.querySelector('.listo-ico').style.display = 'none';
+      document.querySelector('#listo .h3').textContent = 'Envianos la solicitud por WhatsApp';
+    } else {
+      form.style.display = 'none';
+    }
+    listo.classList.add('ver');
+    listo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+})();
+</script>
+</body>
+</html>

@@ -6,6 +6,24 @@
 ───────────────────────────────────────── */
 export const TRIAL_DAYS = 7
 
+/** Los invitados al programa "Los primeros" prueban 30 dias en vez de 7. */
+export const TRIAL_DAYS_PROGRAMA = 30
+
+/**
+ * Cuantos dias dura el trial de ESTE usuario.
+ * Lee `trial_days` del user_metadata y cae a 7 si no esta o es basura, asi
+ * que las cuentas viejas siguen exactamente igual.
+ */
+export function trialDaysOf(meta) {
+  const n = Number(meta?.trial_days)
+  return Number.isFinite(n) && n > 0 ? n : TRIAL_DAYS
+}
+
+/** Los dias que le tocan a alguien que entra por este canal de adquisicion. */
+export function trialDaysForChannel(channel) {
+  return channel === 'programa' ? TRIAL_DAYS_PROGRAMA : TRIAL_DAYS
+}
+
 /**
  * @param {object|null} user  — Supabase user object
  * @returns {{ isTrial, active, expired, daysLeft, elapsedDays }}
@@ -26,7 +44,7 @@ export function getTrialStatus(user) {
   const started     = new Date(meta.trial_started_at).getTime()
   const elapsed     = Date.now() - started
   const elapsedDays = Math.floor(elapsed / 86_400_000)
-  const daysLeft    = Math.max(0, TRIAL_DAYS - elapsedDays)
+  const daysLeft    = Math.max(0, trialDaysOf(meta) - elapsedDays)
 
   return {
     isTrial:     true,
