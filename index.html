@@ -994,10 +994,12 @@ body{padding-bottom:76px}
 .esc-antes b{color:#B42318;font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;margin-right:4px}
 .esc-antes s{color:#6E6383;text-decoration-thickness:2px;text-decoration-color:#F4CDCA}
 @media(min-width:540px){.esc-grid{grid-template-columns:1fr 1fr}}
+/* Entre 540 y 920 la grilla es de dos: la tercera escena ocupa la fila entera en vez de quedar huerfana */
+@media(min-width:540px) and (max-width:920px){.esc-grid .esc:nth-child(3){grid-column:1 / -1}}
 @media(min-width:921px){.esc-grid{grid-template-columns:repeat(3,1fr);gap:24px}}
 
 /* ── BANDA "Tu tiempo vale" · cierre centrado (temporal, sin imagen) ── */
-.why-band{max-width:960px;margin:0 auto;background:#2B0A60;border-radius:18px;padding:38px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;box-shadow:0 26px 60px -30px rgba(43,10,96,.45)}
+.why-band{max-width:960px;margin:38px auto 0;background:#2B0A60;border-radius:18px;padding:38px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;box-shadow:0 26px 60px -30px rgba(43,10,96,.45)}
 .why-eyebrow{display:inline-flex;align-items:center;gap:7px;background:#F6DE8B;color:#3A2E02;font-size:10px;font-weight:700;text-transform:uppercase;padding:5px 13px;border-radius:20px;letter-spacing:1.2px}
 .why-h{font-family:'Figtree',sans-serif;color:#fff;font-size:clamp(26px,3.6vw,36px);letter-spacing:normal;margin:0;line-height:1.1;font-weight:700;text-wrap:balance;max-width:18ch}
 .why-h em{font-style:normal;color:#C9B6F7}
@@ -1218,12 +1220,12 @@ section.contact-sec{padding:34px 16px;background:var(--violeta-900);text-align:c
       <a href="#adentro">Por dentro</a>
       <a href="#bolsillo">En el celu</a>
       <a href="#para-quien">Para quién</a>
-      <a href="#pricing">Planes</a>
+      <a href="#pricing">Precio</a>
       <a href="/recursos/">Recursos</a>
       <a href="#faq">Preguntas</a>
     </nav>
     <div class="nav-cta">
-      <a href="/app/registro" class="btn btn-primary"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-rocket"/></svg></i> Probar gratis</a>
+      <a href="/app/registro" class="btn btn-primary"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-rocket"/></svg></i> Empezar gratis</a>
       <a href="/app/login" class="btn btn-dark nav-btn-login"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-login"/></svg></i> Ingresar</a>
     </div>
   </div>
@@ -1232,7 +1234,7 @@ section.contact-sec{padding:34px 16px;background:var(--violeta-900);text-align:c
     <a href="#adentro"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg></i> Por dentro</a>
     <a href="#bolsillo"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-celu"/></svg></i> En el celu</a>
     <a href="#para-quien"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-users"/></svg></i> Para quién</a>
-    <a href="#pricing"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-tag"/></svg></i> Planes</a>
+    <a href="#pricing"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-tag"/></svg></i> Precio</a>
     <a href="/recursos/"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-libro"/></svg></i> Recursos</a>
     <a href="#faq"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-pregunta"/></svg></i> Preguntas</a>
   </div>
@@ -1249,7 +1251,7 @@ section.contact-sec{padding:34px 16px;background:var(--violeta-900);text-align:c
       <!-- CTA: foco único + enlace secundario mínimo -->
       <div class="hero-cta-row" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:22px">
         <a href="/app/registro" class="cta-primary-btn">
-          Empezar a gestionar gratis
+          Empezar gratis
         </a>
       </div>
 
@@ -1501,7 +1503,7 @@ section.contact-sec{padding:34px 16px;background:var(--violeta-900);text-align:c
     <!-- CTA final: curiosidad → registro -->
     <div style="text-align:center;margin-top:14px">
       <a href="/app/registro" class="cta-primary-btn cta-banda">
-        Probalo con tus datos
+        Empezar gratis
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
       <div class="adentro-foot">
@@ -1589,8 +1591,8 @@ section.contact-sec{padding:34px 16px;background:var(--violeta-900);text-align:c
   </div>
 </section>
 
-<!-- TESTIMONIOS -->
-<section style="background:#F5EFE4">
+<!-- TU DIA: las tres escenas y el cierre -->
+<section id="tu-dia" style="background:#F5EFE4">
   <div class="wrap">
     <div style="text-align:center;max-width:680px;margin:0 auto 28px">
       <span class="eyebrow-dark">Tu día con ANMA</span>
@@ -1627,12 +1629,15 @@ section.contact-sec{padding:34px 16px;background:var(--violeta-900);text-align:c
 
     </div>
 
-    <!-- CTA intermedio -->
-    <div style="text-align:center;margin-top:36px">
-      <a href="/app/registro" class="cta-primary-btn cta-banda">
-        Probalo gratis — sin tarjeta de crédito
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    <!-- La banda cierra el argumento de las tres escenas: es la unica puerta del tramo -->
+    <div class="why-band">
+      <span class="why-eyebrow">Tu tiempo vale</span>
+      <h3 class="why-h">Menos planillas y vueltas, <em>más tiempo para tu negocio</em></h3>
+      <a href="/app/registro" class="why-cta">
+        Empezar gratis
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
+      <p class="why-note">7 días gratis · sin tarjeta · cancelás cuando quieras</p>
     </div>
   </div>
 </section>
@@ -1726,21 +1731,6 @@ section.contact-sec{padding:34px 16px;background:var(--violeta-900);text-align:c
   </div>
 </section>
 
-<!-- ROI BLOCK -->
-<section style="background:#F5EFE4">
-  <div class="wrap">
-    <div class="why-band">
-      <span class="why-eyebrow">Tu tiempo vale</span>
-      <h3 class="why-h">Menos planillas y vueltas, <em>más tiempo para tu negocio</em></h3>
-      <a href="/app/registro" class="why-cta">
-        Empezar a gestionar gratis
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </a>
-      <p class="why-note">7 días gratis · sin tarjeta · cancelás cuando quieras</p>
-    </div>
-  </div>
-</section>
-
 <!-- INVERSIÓN / PRECIO -->
 <section id="pricing" style="background:#2B0A60">
   <div class="pricing-wrap">
@@ -1815,7 +1805,7 @@ section.contact-sec{padding:34px 16px;background:var(--violeta-900);text-align:c
           <div style="text-align:center;padding-top:8px;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap">
             <p style="color:rgba(255,255,255,.62);font-size:11.5px;margin:0">¿Querés probar antes de hablar?</p>
             <a href="/app/registro" style="display:inline-flex;align-items:center;gap:6px;color:#E2D2FF;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;min-height:24px">
-              Probá gratis 7 días sin tarjeta
+              Empezar gratis · 7 días sin tarjeta
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;stroke-width:2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
           </div>
@@ -1953,7 +1943,7 @@ section.contact-sec{padding:34px 16px;background:var(--violeta-900);text-align:c
     </p>
 
     <a href="/app/registro" class="cta-primary-btn">
-      Empezar a gestionar gratis ahora
+      Empezar gratis
     </a>
 
     <span class="block text-xs font-semibold" style="color:#B59BF5;margin-top:16px;text-transform:uppercase;letter-spacing:1.5px;font-size:11px">
@@ -1966,8 +1956,8 @@ section.contact-sec{padding:34px 16px;background:var(--violeta-900);text-align:c
 
 <!-- STICKY MOBILE CTA BAR -->
 <div class="mobile-cta-bar">
-  <a href="/app/registro" class="mb-primary">Empezar a gestionar gratis</a>
-  <a href="#pricing" class="mb-ghost">Ver planes</a>
+  <a href="/app/registro" class="mb-primary">Empezar gratis</a>
+  <a href="#pricing" class="mb-ghost">Ver el precio</a>
 </div>
 
 <!-- FOOTER -->
@@ -1983,7 +1973,7 @@ section.contact-sec{padding:34px 16px;background:var(--violeta-900);text-align:c
       </div>
       <div class="foot-col">
         <h3>Producto</h3>
-        <a href="#para-quien">Para quién</a>        <a href="#pricing">Planes</a>
+        <a href="#para-quien">Para quién</a>        <a href="#pricing">Precio</a>
         <a href="/app/login">Ingresar</a>
       </div>
       <div class="foot-col">

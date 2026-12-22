@@ -1,6 +1,6 @@
 # Handoff — Rediseño de la landing de ANMA Hub
 
-**Fecha:** 12/12/2026 · **Último commit:** `e5b7e4a` en `main`, pusheado.
+**Fecha:** 22/12/2026 · **Último commit del foco anterior:** `e5b7e4a` en `main`.
 **Foco del próximo chat:** que la landing **atraiga más**. Diseño, no contenido nuevo.
 
 ---
@@ -29,14 +29,20 @@
 | 2 | `#como-funciona` | Cómo se ve tu día con ANMA Hub | crema |
 | 3 | `#adentro` | Todo lo que necesitás en una sola pantalla | **oscuro** |
 | 4 | `#bolsillo` | La misma app, desde el celu | crema |
-| 5 | *(sin id)* | De trabajar a los saltos, a decidir con datos | crema |
+| 5 | `#tu-dia` | De trabajar a los saltos, a decidir con datos · **cierra con la banda oscura** | crema |
 | 6 | `#para-quien` | No a todos les hace falta lo mismo | crema |
-| 7 | *(sin id)* | Menos planillas y vueltas, más tiempo… | crema |
-| 8 | `#pricing` | (el precio) | **violeta 950** |
-| 9 | `#faq` | Tus dudas, resueltas | crema |
-| 10 | `#contact` | (CTA final) | **violeta 900** |
+| 7 | `#pricing` | (el precio) | **violeta 950** |
+| 8 | `#faq` | Tus dudas, resueltas | crema |
+| 9 | `#contact` | (CTA final) | **violeta 900** |
 
-### Lo que se hizo hoy (ya está arriba)
+### Lo que se hizo el 22/12
+
+- **Una sola puerta, un solo nombre.** Los 7 links a `/app/registro` dicen todos **"Empezar gratis"** (antes: 8 links con 5 textos). El único botón que dice otra cosa es el de `/app/activar`, que es otra acción: *"Activar mi plan ahora"*.
+- **"Planes" salió de la navegación.** El menú, el menú mobile, el pie y la barra mobile decían *Planes* / *Ver planes* mientras la sección se titula *Una sola inversión*. Ahora dicen **Precio**.
+- **La banda "Tu tiempo vale" dejó de ser una sección** y pasa a cerrar la sección de las escenas, que ahora tiene id (`#tu-dia`). Son 9 secciones, no 10, y el tramo crema sin cortar más largo bajó de **1.709px a 1.397px** a 1280 (−18%): la banda oscura quedó **adentro** del tramo, anclándolo, en vez de al final. La página entera pasó de 7.146 a 7.007px.
+- **La tercera escena ya no queda huérfana** entre 540 y 920px: ocupa la fila entera en vez de dejar un hueco.
+
+### Lo que se hizo el 12/12 (ya estaba arriba)
 
 - **`#bolsillo`:** eran **tres fotos de la misma mano** con distinta pantalla — se leía como un error de armado. Ahora hay **una sola mano** y la pantalla rota; los epígrafes son los controles. Pesa 126 KB contra 184 KB.
 - **`#para-quien`:** se rehízo **tres veces**. Las dos primeras eran la misma idea repintada, con el **menú de la app** al costado. Ahora: bloque oscuro con el número de pantallas en grande y las pantallas como fichas que se van al apagar una mini app (12 → 9 → 7). Sin menú.
@@ -47,12 +53,13 @@
 
 Son los candidatos reales para "más atracción". No los toqué porque exceden lo que Ana pidió hoy.
 
-1. **Ritmo monótono.** Cinco secciones de fondo crema seguidas (4 a 7, más la 9). Sólo tres bloques rompen con oscuro. La página se lee plana de arriba abajo aunque cada sección esté bien.
-2. **El CTA habla de cinco formas distintas.** Ocho botones con cinco textos: *Empezar a gestionar gratis* (×4), *Probar gratis*, *Probalo gratis — sin tarjeta de crédito*, *Probalo con tus datos*, *Ver planes*. Es el lugar donde más cuesta la inconsistencia.
-3. **El h1 describe, no engancha.** *"La app de gestión que arranca con lo que necesitás"*. Y el lead mete **dos ideas** que pelean entre sí: las mini apps y la inteligencia comercial.
-4. **No hay prueba social arriba.** Los testimonios pasaron a "escenas" en agosto. Arriba del pliegue no hay nada que diga que esto lo usa alguien.
-5. **Dos secciones sin identidad** (5 y 7): no tienen `id` ni jerarquía propia, son bandas de relleno entre piezas fuertes.
-6. **Son 10 secciones.** Puede que sobre alguna.
+1. ~~**El CTA habla de cinco formas distintas.**~~ **Cerrado el 22/12:** un solo texto para la única puerta.
+2. ~~**Dos secciones sin identidad** (5 y 7).~~ **Cerrado el 22/12:** la 7 se fusionó con la 5, que ahora es `#tu-dia`.
+3. ~~**Son 10 secciones.**~~ **Cerrado el 22/12:** son 9.
+4. **Ritmo monótono — a medias.** El tramo crema más largo bajó de 1.709 a 1.397px, pero `#bolsillo` (1.027px) y la cabecera de `#tu-dia` siguen siendo crema seguido, y `#faq` (807px) es el otro tramo largo. Medido componiendo los bloques oscuros de adentro de cada sección (`.why-band`, `.pq-hero`), no sólo el fondo de la sección.
+5. **`#adentro` y `#bolsillo` hacen el mismo trabajo seguido.** 2.142px a 1280, el 31% de la página, mostrando pantallas de la app dos veces: primero el carrusel oscuro, después el celu. Es el candidato grande que queda, y el más caro: toca el `#bolsillo` recién rehecho.
+6. **El h1 describe, no engancha.** *"La app de gestión que arranca con lo que necesitás"*. Y el lead mete **dos ideas** que pelean entre sí: las mini apps y la inteligencia comercial. **Ojo:** este h1 lo pidió Ana en diciembre (`079cb65`), así que es decisión suya, no un pendiente técnico.
+7. **No hay prueba social arriba.** Arriba del pliegue no hay nada que diga que esto lo usa alguien — y no hay con qué: no se inventan testimonios ni cantidades. Lo que sí es comprobable: que atiende quien lo hizo.
 
 **Dato medido** (palabras por 100px de alto): `#adentro` 17 · `#faq` 13 · `#top` 12,5 · `#pricing` 12,3 · `#para-quien` 9,9. Ninguna está hoy desbalanceada por texto; el problema es de **composición**, no de densidad.
 
