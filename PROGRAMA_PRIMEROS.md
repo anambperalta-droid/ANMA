@@ -103,6 +103,11 @@ reconocer a los del programa.
   pruebe algo sin cargo suena a trabajo gratis, salvo que se diga qué recibe a
   cambio. Lo que recibe es **la puesta en marcha hecha**, que responde exacto a
   la objeción de la guía de campo ("es mucho para mí").
+- **Cerrado por Ana, no volver sobre esto.** El h1 —"Tu operación ordenada en
+  30 días, con tus datos ya cargados"— y el "los lugares son limitados" de la
+  solicitud quedan como están. Los dos se revisaron el 22/12 y se dejaron a
+  propósito: el h1 promete un resultado y la escasez es escasez, pero es la
+  decisión tomada.
 - **El precio está en la página.** `$120.000` + `$30.000`, en la sección
   "Qué sucede al terminar los 30 días". Esconderlo hasta el final convierte
   mejor una vez y peor siempre: el que se entera después se siente estafado.
