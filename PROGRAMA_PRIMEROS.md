@@ -90,13 +90,21 @@ reconocer a los del programa.
   puesta en marcha, abono*. Se mantiene el voseo y la calidez, pero sin
   informalidad: nada de "te lo dejo cargado" ni "charlamos diez minutos". La
   referencia de tono es un SaaS B2B argentino que le vende a dueños de negocio.
-- **El eje es un acuerdo, no una promoción.** La sección "Qué incluye / qué
-  esperamos" está escrita de los dos lados a propósito: pedirle a alguien que
+- **Habla Ana, en primera persona.** *Cargo tu catálogo*, *te respondo yo*,
+  *la implementación la hago yo*. La primera versión usaba un "nosotros"
+  corporativo que se contradecía con la propia página, que dice que no hay un
+  equipo comercial atrás. El plural levanta el registro pero pide creer en una
+  estructura que no existe, y acá lo que no puede afirmarse no se afirma.
+  Siguen en plural solo los verbos que son de los dos: *coordinamos*,
+  *acordamos la fecha*. **Si se escribe algo nuevo para esta página, va en
+  primera persona.**
+- **El eje es un acuerdo, no una promoción.** La sección "Qué incluye / qué te
+  pido" está escrita de los dos lados a propósito: pedirle a alguien que
   pruebe algo sin cargo suena a trabajo gratis, salvo que se diga qué recibe a
   cambio. Lo que recibe es **la puesta en marcha hecha**, que responde exacto a
   la objeción de la guía de campo ("es mucho para mí").
 - **El precio está en la página.** `$120.000` + `$30.000`, en la sección
-  "Qué pasa cuando terminan los 30 días". Esconderlo hasta el final convierte
+  "Qué sucede al terminar los 30 días". Esconderlo hasta el final convierte
   mejor una vez y peor siempre: el que se entera después se siente estafado.
 - **Nada de "módulos" ni de "plan".** Son *mini apps*, y el precio es uno solo
   con todo adentro. La maqueta original decía "módulos" en seis lugares.
