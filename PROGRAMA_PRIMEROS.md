@@ -43,10 +43,44 @@ mande. Es la red de seguridad del formulario.
    Hasta que lo corras, la página funciona y los mails llegan: lo único que
    falta es la lista guardada.
 2. **Mandar el link.** `anmahub.com/primeros` a quien quieras invitar.
-3. **Cuando alguien se anota**, te llega el mail. Le escribís por WhatsApp y le
-   pasás `anmahub.com/app/registro?p=primeros` para que cree la cuenta.
+3. **Cuando alguien se anota**, te llega el mail y aparece en el panel, en la
+   pestaña **Programa**. Desde ahí le escribís y le mandás el acceso: los dos
+   mensajes ya están escritos.
 
-Para mirar la lista:
+### Una advertencia de infraestructura
+
+Vercel Hobby permite **12 funciones serverless** por deploy y con
+`api/primeros.js` quedamos en **11**. Queda un lugar. Cuando haga falta una
+función más, hay que juntar dos de las que existen en una sola (por ejemplo
+las de Mercado Pago) o subir de plan. Hay un assert que lo controla: si
+alguien agrega la número 13, `npm test` falla antes del deploy.
+
+Para mirar la lista: **Panel → pestaña Programa**. No hace falta SQL.
+
+### La bandeja del panel
+
+`/app/admin` → **Programa**. Es una cola de trabajo, no una tabla: cada
+solicitud se lee entera —el rubro, lo que quiere ordenar, con qué mini apps
+arrancaría y, sobre todo, lo que escribió con sus palabras— y se responde
+desde ahí.
+
+| Lo que hay | Para qué |
+|---|---|
+| **Primer mensaje** | Abre WhatsApp con la respuesta ya escrita y marca la solicitud como contestada. |
+| **Mandarle el acceso** | El mensaje con el link `?p=primeros`, para cuando ya le cargaste los datos. |
+| **Estado** | Sin contestar → Le escribí → Entró / No va. |
+| **Anotar** | Lo que quieras acordarte: qué te dijo, cuándo quedaron. |
+| **Copiar invitación / acceso** | Los dos links, al portapapeles. |
+
+La tabla **no se puede leer desde el navegador**: tiene RLS sin políticas y
+REVOKE para `anon` y `authenticated`, porque son datos de contacto de gente
+que todavía no es cliente. La trae `api/primeros.js`, que verifica que el JWT
+sea de un admin y recién ahí entra con service role.
+
+Si todavía no corriste el SQL, la pestaña lo dice con todas las letras en vez
+de mostrar un error rojo.
+
+Igual, si alguna vez lo querés en crudo:
 
 ```sql
 SELECT created_at::date AS dia, nombre, negocio, rubro, whatsapp, estado

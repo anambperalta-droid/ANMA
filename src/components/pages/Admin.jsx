@@ -6,6 +6,7 @@ import { useRealtimeSignups, ensureNotificationPermission, sendBrowserNotificati
 import { getBillingStatus, STATUS, MONTHLY_AMOUNT, ONBOARDING_AMOUNT, buildPaymentReminderWAMessage, fmtMoney, fmtShortDate } from '../../lib/subscription'
 import { BOOKING_URL } from '../../lib/systemEmail'
 import MetricsTab from './admin/MetricsTab'
+import ProgramaTab from './admin/ProgramaTab'
 
 /**
  * ANMA Hub — Admin global (cross-tenant)
@@ -196,7 +197,7 @@ export default function Admin() {
   const [rows, setRows] = useState([])
   const [loading, setLoading] = useState(true)
   const [err, setErr] = useState('')
-  const [tab, setTab] = useState('trials')        // 'trials' | 'paid' | 'all'
+  const [tab, setTab] = useState('trials')        // 'metrics' | 'primeros' | 'trials' | 'billing' | 'paid' | 'all'
   const [expanded, setExpanded] = useState(null)
   const [members, setMembers] = useState({})
   const [showCreateUser, setShowCreateUser] = useState(false)
@@ -1034,6 +1035,9 @@ export default function Admin() {
         <button className={`admin-tab ${tab === 'metrics' ? 'active' : ''}`} onClick={() => setTab('metrics')}>
           <i className="fa fa-chart-line" /> Métricas
         </button>
+        <button className={`admin-tab ${tab === 'primeros' ? 'active' : ''}`} onClick={() => setTab('primeros')}>
+          <i className="fa fa-envelope-open-text" /> Programa
+        </button>
         <button className={`admin-tab ${tab === 'trials' ? 'active' : ''}`} onClick={() => setTab('trials')}>
           <i className="fa fa-rocket" /> Trials <span className="chip">{rows.filter(w => w.trial.isTrial).length}</span>
         </button>
@@ -1117,9 +1121,10 @@ export default function Admin() {
 
       {/* ── Tab: Métricas (dashboard SaaS) ──────────────────────────── */}
       {tab === 'metrics' && <MetricsTab workspaces={rows} />}
+      {tab === 'primeros' && <ProgramaTab />}
 
       {/* ── Tabla (resto de tabs) ───────────────────────────────────── */}
-      {tab !== 'metrics' && (
+      {tab !== 'metrics' && tab !== 'primeros' && (
       <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
         <div className="admin-scroll-hint">
           <i className="fa fa-arrows-left-right" />

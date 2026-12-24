@@ -140,6 +140,31 @@ const largoApi = (endpoint.match(/length < (\d+)\) \{\n\s*return res[\s\S]{0,80}
 ok('los dos piden el mismo largo de telefono', largoPagina, largoApi)
 ok('y ese largo es 549 + 10 digitos', largoPagina, '13')
 
+/* ── 8. El vocabulario de la bandeja, en los tres lugares ────────────────
+   Los estados viven en el endpoint (que valida), en el panel (que los
+   muestra) y en el comentario del SQL. Si se separan, el panel ofrece un
+   estado que la API rechaza — y el error aparece recien al hacer clic. */
+const apiPrimeros = await readFile(new URL('../api/primeros.js', import.meta.url), 'utf8')
+const tab = await readFile(new URL('../src/components/pages/admin/ProgramaTab.jsx', import.meta.url), 'utf8')
+
+const estadosApi = (apiPrimeros.match(/const ESTADOS = \[([^\]]+)\]/) || [, ''])[1]
+  .split(',').map(s => s.trim().replace(/'/g, '')).filter(Boolean)
+const estadosTab = [...tab.matchAll(/\{ id: '([a-z]+)'/g)].map(m => m[1])
+ok('los estados del panel y los del endpoint coinciden',
+   [...estadosTab].sort(), [...estadosApi].sort())
+
+const rubrosTab = [...(tab.match(/const RUBROS = \{([\s\S]*?)\}/) || [, ''])[1]
+  .matchAll(/^\s*([a-z]+):/gm)].map(m => m[1])
+ok('y los rubros tambien', [...rubrosTab].sort(), [...rubrosApi].sort())
+
+/* ── 9. Vercel Hobby no deja pasar de 12 funciones ───────────────────────
+   Los archivos que empiezan con _ no cuentan: Vercel no los publica. */
+const { readdir } = await import('node:fs/promises')
+const enApi = await readdir(new URL('../api/', import.meta.url))
+const funciones = enApi.filter(f => f.endsWith('.js') && !f.startsWith('_'))
+ok(`las funciones entran en el plan (${funciones.length} de 12)`,
+   funciones.length <= 12, true)
+
 /* ── Salida ── */
 const fallas = res.filter(r => !r.ok)
 for (const f of fallas) {

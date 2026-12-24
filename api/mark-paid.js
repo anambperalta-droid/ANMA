@@ -8,8 +8,7 @@
  *   { workspaceId, amount, kind, notes? }
  *
  * Seguridad:
- *   - Requiere Authorization: Bearer <JWT del admin>
- *   - Validamos que el email del JWT sea el de admin global (hardcoded)
+ *   - Requiere Authorization: Bearer <JWT del admin> (ver api/_admin-auth.js)
  *   - Service role para insertar bypaseando RLS
  *
  * Trigger SQL `on_payment_received` actualiza workspaces automáticamente.
@@ -18,9 +17,8 @@
 import { createClient } from '@supabase/supabase-js'
 import { applyCors } from './_cors.js'
 import { notifyAdmin, paymentReceivedEmail } from './_admin-notify.js'
-import { supabaseUrl, supabaseAnonKey, supabaseServiceKey, missingSupabaseEnv } from './_env.js'
-
-const ADMIN_EMAILS = ['ana.mbperalta@gmail.com']
+import { requireAdmin } from './_admin-auth.js'
+import { supabaseUrl, supabaseServiceKey } from './_env.js'
 
 export default async function handler(req, res) {
   applyCors(req, res)
@@ -28,28 +26,8 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ ok: false, message: 'Method not allowed' })
 
   try {
-    // Validar JWT del usuario
-    const authHeader = req.headers.authorization || ''
-    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null
-    if (!token) return res.status(401).json({ ok: false, message: 'Missing auth token' })
-
-    const missing = missingSupabaseEnv()
-    if (missing) {
-      return res.status(500).json({ ok: false, message: `Vercel: faltan env vars — ${missing}` })
-    }
-
-    // Verificar el JWT con Supabase
-    const supaUser = createClient(
-      supabaseUrl(),
-      supabaseAnonKey() || '',
-      { global: { headers: { Authorization: `Bearer ${token}` } } }
-    )
-    const { data: { user }, error: uErr } = await supaUser.auth.getUser(token)
-    if (uErr || !user) return res.status(401).json({ ok: false, message: 'Invalid token' })
-
-    if (!ADMIN_EMAILS.includes(user.email)) {
-      return res.status(403).json({ ok: false, message: 'Forbidden — admin only' })
-    }
+    const user = await requireAdmin(req, res)
+    if (!user) return
 
     // Body
     const { workspaceId, amount, kind, notes } = req.body || {}

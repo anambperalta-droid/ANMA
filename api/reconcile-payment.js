@@ -7,15 +7,14 @@
  * Body:
  *   { paymentId: string, workspaceId?: string, kind?: 'onboarding'|'monthly' }
  *
- * Auth: JWT del admin (validado contra ADMIN_EMAILS)
+ * Auth: JWT del admin (ver api/_admin-auth.js)
  */
 
 import { createClient } from '@supabase/supabase-js'
 import { applyCors } from './_cors.js'
 import { notifyAdmin, paymentReceivedEmail } from './_admin-notify.js'
-import { supabaseUrl, supabaseAnonKey, supabaseServiceKey, missingSupabaseEnv } from './_env.js'
-
-const ADMIN_EMAILS = ['ana.mbperalta@gmail.com']
+import { requireAdmin } from './_admin-auth.js'
+import { supabaseUrl, supabaseServiceKey } from './_env.js'
 
 export default async function handler(req, res) {
   applyCors(req, res)
@@ -23,27 +22,11 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ ok: false, message: 'Method not allowed' })
 
   try {
-    const authHeader = req.headers.authorization || ''
-    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null
-    if (!token) return res.status(401).json({ ok: false, message: 'Missing auth token' })
+    const user = await requireAdmin(req, res)
+    if (!user) return
 
-    const missing = missingSupabaseEnv()
-    if (missing) {
-      return res.status(500).json({ ok: false, message: `Vercel: faltan env vars — ${missing}` })
-    }
     if (!process.env.MP_ACCESS_TOKEN) {
       return res.status(500).json({ ok: false, message: 'MP_ACCESS_TOKEN no configurado en Vercel' })
-    }
-
-    const supaUser = createClient(
-      supabaseUrl(),
-      supabaseAnonKey() || '',
-      { global: { headers: { Authorization: `Bearer ${token}` } } }
-    )
-    const { data: { user }, error: uErr } = await supaUser.auth.getUser(token)
-    if (uErr || !user) return res.status(401).json({ ok: false, message: 'Invalid token' })
-    if (!ADMIN_EMAILS.includes(user.email)) {
-      return res.status(403).json({ ok: false, message: 'Forbidden — admin only' })
     }
 
     const { paymentId, workspaceId: wsIdFromBody, kind: kindFromBody } = req.body || {}
