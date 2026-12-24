@@ -81,6 +81,17 @@ sea de un admin y recién ahí entra con service role.
 Si todavía no corriste el SQL, la pestaña lo dice con todas las letras en vez
 de mostrar un error rojo.
 
+### Cómo te enterás de que llegó una
+
+Además del mail, el panel te lo dice solo: si hay solicitudes sin contestar,
+aparece una tarjeta arriba de todo —**"Solicitudes sin contestar"**, con el
+número— y la pestaña Programa lleva un punto rojo con la cuenta. La tarjeta no
+aparece cuando no hay nada esperando: una tarjeta en cero es ruido.
+
+El número sale del mismo pedido que la lista (`src/lib/useProgramaInbox.js`),
+así que no pueden discrepar. Si cada uno pidiera lo suyo tendrías el chip
+diciendo 3 y la lista mostrando 4, y no sabrías a cuál creerle.
+
 ### Cargarle los datos antes de que entre
 
 Es la promesa central del programa —*"los dejo cargados antes de tu primer

@@ -13,8 +13,7 @@
  * el primer contacto y el del acceso. Escribir el mismo mensaje veinte veces
  * es como se pierde el programa.
  */
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { supabase } from '../../../lib/supabase'
+import { useMemo, useState } from 'react'
 import { parseText } from '../../../lib/importParser'
 import { useToast } from '../../../context/ToastContext'
 
@@ -93,7 +92,7 @@ function CargarDatos({ solicitud, onCerrar, onHecho, llamar }) {
       return (parseText(texto, def.tipo).filas || [])
         .filter(f => f._status !== 'empty')
         // `_raw` es la linea entera, otra vez: no hace falta mandarla.
-        .map(({ _raw, _row, ...resto }) => resto)
+        .map((f) => { const limpia = { ...f }; delete limpia._raw; delete limpia._row; return limpia })
     } catch {
       return []
     }
@@ -192,59 +191,22 @@ function CargarDatos({ solicitud, onCerrar, onHecho, llamar }) {
   )
 }
 
-export default function ProgramaTab() {
+export default function ProgramaTab({ inbox }) {
   const { toast } = useToast()
-  const [rows, setRows] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [err, setErr] = useState('')
-  const [pendiente, setPendiente] = useState(false)
+  // El estado vive en el panel (useProgramaInbox): asi el chip de "sin
+  // contestar" y esta lista son siempre el mismo numero.
+  const { rows, loading, err, pendiente, recargar, cambiar: cambiarEnInbox, llamar, cuentas } = inbox
   const [filtro, setFiltro] = useState('todos')
   const [guardando, setGuardando] = useState(null)
   const [notaAbierta, setNotaAbierta] = useState(null)
   const [notaTexto, setNotaTexto] = useState('')
   const [cargarPara, setCargarPara] = useState(null)
 
-  const llamar = useCallback(async (metodo, body) => {
-    const { data: { session } } = await supabase.auth.getSession()
-    const token = session?.access_token
-    if (!token) throw new Error('Se cerró la sesión. Volvé a entrar.')
-    const resp = await fetch('/api/primeros', {
-      method: metodo,
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-      },
-      ...(body ? { body: JSON.stringify(body) } : {}),
-    })
-    const json = await resp.json().catch(() => ({ ok: false }))
-    if (!json.ok) throw new Error(json.message || 'No se pudo.')
-    return json
-  }, [])
-
-  const cargar = useCallback(async () => {
-    setLoading(true); setErr('')
-    try {
-      const json = await llamar('GET')
-      setRows(json.rows || [])
-      setPendiente(!!json.pendiente)
-    } catch (e) {
-      setErr(e.message)
-    } finally {
-      setLoading(false)
-    }
-  }, [llamar])
-
-  useEffect(() => { cargar() }, [cargar])
-
   const cambiar = async (id, cambios) => {
     setGuardando(id)
-    // Optimista: la fila se mueve ya. Si falla, vuelve y se avisa.
-    const antes = rows
-    setRows(rs => rs.map(r => (r.id === id ? { ...r, ...cambios } : r)))
     try {
-      await llamar('POST', { id, ...cambios })
+      await cambiarEnInbox(id, cambios)
     } catch (e) {
-      setRows(antes)
       toast(e.message, 'er')
     } finally {
       setGuardando(null)
@@ -259,12 +221,6 @@ export default function ProgramaTab() {
       toast('No se pudo copiar. Copialo a mano.', 'er')
     }
   }
-
-  const cuentas = useMemo(() => {
-    const c = { nuevo: 0, contactado: 0, adentro: 0, descartado: 0 }
-    rows.forEach(r => { c[r.estado] = (c[r.estado] || 0) + 1 })
-    return c
-  }, [rows])
 
   const visibles = useMemo(() => {
     const lista = filtro === 'todos' ? rows : rows.filter(r => r.estado === filtro)
@@ -293,7 +249,7 @@ export default function ProgramaTab() {
         <button className="btn btn-secondary btn-sm" onClick={() => copiar(LINK_ACCESO, 'El link de acceso')} title="El que da los 30 días">
           <i className="fa fa-key" /> Copiar acceso
         </button>
-        <button className="btn btn-secondary btn-sm" onClick={cargar} disabled={loading}>
+        <button className="btn btn-secondary btn-sm" onClick={recargar} disabled={loading}>
           <i className={`fa fa-rotate${loading ? ' fa-spin' : ''}`} /> Actualizar
         </button>
       </div>

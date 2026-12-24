@@ -220,6 +220,29 @@ ok('el panel carga las mismas entidades que importa la app',
 ok('y el endpoint acepta exactamente esas',
    [...clavesApi].sort(), [...clavesTab].sort())
 
+/* ── 12. Un solo numero ──────────────────────────────────────────────────
+   El chip de "sin contestar" en el panel y la lista de la pestana salen del
+   mismo pedido (useProgramaInbox). Si la pestana volviera a pedir lo suyo,
+   serian dos numeros que pueden no coincidir: el chip diciendo 3 y la lista
+   mostrando 4. Estos asserts son estructurales — miran el codigo, no lo
+   ejecutan — y estan para que ese camino no se reabra sin querer. */
+const adminJsx = await readFile(new URL('../src/components/pages/Admin.jsx', import.meta.url), 'utf8')
+const hook = await readFile(new URL('../src/lib/useProgramaInbox.js', import.meta.url), 'utf8')
+
+ok('la pestana ya no pide la lista por su cuenta', /fetch\(\s*'\/api\/primeros'/.test(tab), false)
+ok('ni abre su propia sesion',                     /from '\.\.\/\.\.\/\.\.\/lib\/supabase'/.test(tab), false)
+ok('la recibe por props',                          /function ProgramaTab\(\{ inbox \}\)/.test(tab), true)
+ok('y el panel se la pasa',                        /<ProgramaTab inbox=\{programa\} \/>/.test(adminJsx), true)
+ok('el panel la pide una sola vez',
+   (adminJsx.match(/useProgramaInbox\(/g) || []).length, 1)
+ok('el chip sale de ahi',      /programa\.sinContestar > 0/.test(adminJsx), true)
+ok('la tarjeta tambien',       (adminJsx.match(/programa\.sinContestar/g) || []).length >= 3, true)
+ok('el hook cuenta los cuatro estados',
+   estadosApi.every(e => hook.includes(`${e}: 0`)), true)
+ok('y sin contestar son los nuevos', /sinContestar: cuentas\.nuevo/.test(hook), true)
+ok('si el endpoint falla, devuelve la lista vacia y el panel abre igual',
+   /setErr\(e\.message\)\s*\n\s*setRows\(\[\]\)/.test(hook), true)
+
 /* ── Salida ── */
 const fallas = res.filter(r => !r.ok)
 for (const f of fallas) {

@@ -7,6 +7,7 @@ import { getBillingStatus, STATUS, MONTHLY_AMOUNT, ONBOARDING_AMOUNT, buildPayme
 import { BOOKING_URL } from '../../lib/systemEmail'
 import MetricsTab from './admin/MetricsTab'
 import ProgramaTab from './admin/ProgramaTab'
+import { useProgramaInbox } from '../../lib/useProgramaInbox'
 
 /**
  * ANMA Hub — Admin global (cross-tenant)
@@ -199,6 +200,9 @@ export default function Admin() {
   const [err, setErr] = useState('')
   const [tab, setTab] = useState('trials')        // 'metrics' | 'primeros' | 'trials' | 'billing' | 'paid' | 'all'
   const [expanded, setExpanded] = useState(null)
+  // Las solicitudes del programa se piden una vez por carga del panel: el
+  // chip de "sin contestar" tiene que estar antes de que entre a la pestaña.
+  const programa = useProgramaInbox()
   const [members, setMembers] = useState({})
   const [showCreateUser, setShowCreateUser] = useState(false)
   const [newUserForm, setNewUserForm] = useState({ email: '', password: '', business_name: '', full_name: '' })
@@ -981,6 +985,20 @@ export default function Admin() {
             <div className="admin-mcard-lbl">Vencen en 48h</div>
           </div>
         </div>
+        {/* Solo aparece si hay algo esperando. Una tarjeta en cero es ruido. */}
+        {programa.sinContestar > 0 && (
+          <div className="admin-mcard" onClick={() => setTab('primeros')} style={{ cursor: 'pointer' }} title="Ver las solicitudes del programa">
+            <div className="admin-mcard-ico" style={{ background: 'rgba(101,43,223,.12)', color: '#652BDF' }}>
+              <i className="fa fa-envelope-open-text" />
+            </div>
+            <div>
+              <div className="admin-mcard-val">{programa.sinContestar}</div>
+              <div className="admin-mcard-lbl">
+                {programa.sinContestar === 1 ? 'Solicitud sin contestar' : 'Solicitudes sin contestar'}
+              </div>
+            </div>
+          </div>
+        )}
         <div className="admin-mcard">
           <div className="admin-mcard-ico" style={{ background: 'rgba(217,119,6,.12)', color: '#D97706' }}>
             <i className="fa fa-fire" />
@@ -1037,6 +1055,9 @@ export default function Admin() {
         </button>
         <button className={`admin-tab ${tab === 'primeros' ? 'active' : ''}`} onClick={() => setTab('primeros')}>
           <i className="fa fa-envelope-open-text" /> Programa
+          {programa.sinContestar > 0 && (
+            <span className="chip" style={{ background: '#DC2626' }}>{programa.sinContestar}</span>
+          )}
         </button>
         <button className={`admin-tab ${tab === 'trials' ? 'active' : ''}`} onClick={() => setTab('trials')}>
           <i className="fa fa-rocket" /> Trials <span className="chip">{rows.filter(w => w.trial.isTrial).length}</span>
@@ -1121,7 +1142,7 @@ export default function Admin() {
 
       {/* ── Tab: Métricas (dashboard SaaS) ──────────────────────────── */}
       {tab === 'metrics' && <MetricsTab workspaces={rows} />}
-      {tab === 'primeros' && <ProgramaTab />}
+      {tab === 'primeros' && <ProgramaTab inbox={programa} />}
 
       {/* ── Tabla (resto de tabs) ───────────────────────────────────── */}
       {tab !== 'metrics' && tab !== 'primeros' && (
