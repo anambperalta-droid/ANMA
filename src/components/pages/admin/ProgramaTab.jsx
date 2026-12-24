@@ -15,6 +15,7 @@
  */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { supabase } from '../../../lib/supabase'
+import { parseText } from '../../../lib/importParser'
 import { useToast } from '../../../context/ToastContext'
 
 const LINK_INVITACION = 'https://anmahub.com/primeros'
@@ -27,6 +28,14 @@ const ESTADOS = [
   { id: 'descartado', label: 'No va',         color: '#6B7280', fondo: '#F3F4F6' },
 ]
 const estadoDe = (id) => ESTADOS.find(e => e.id === id) || ESTADOS[0]
+
+/* Las mismas cuatro del Importador. `tipo` es lo que entiende el parser. */
+const CARGABLES = [
+  { key: 'clients',   tipo: 'clientes',    label: 'Clientes',   headers: 'Empresa, Contacto, WhatsApp, Email, Rubro, Notas' },
+  { key: 'products',  tipo: 'productos',   label: 'Catálogo',   headers: 'Nombre, Categoría, Costo, Precio B2C, Precio B2B, Stock, Stock mín, Proveedor, SKU' },
+  { key: 'suppliers', tipo: 'proveedores', label: 'Proveedores', headers: 'Nombre, Contacto, WhatsApp, Rubro, Email, Notas' },
+  { key: 'insumos',   tipo: 'insumos',     label: 'Insumos',    headers: 'Nombre, Categoría, Costo, Stock, Stock mín, Unidad, Proveedor' },
+]
 
 const RUBROS = {
   indumentaria: 'Indumentaria',
@@ -63,6 +72,126 @@ function msgAcceso(r) {
 
 const waHref = (r, texto) => `https://wa.me/${r.whatsapp}?text=${encodeURIComponent(texto)}`
 
+/**
+ * El modal de "dejarle los datos cargados". Usa el MISMO parser que el
+ * Importador de la app, asi que entiende lo mismo: pegar de Excel, CSV,
+ * separado por comas o por tabs. Y antes de escribir nada muestra que va a
+ * pasar, porque esto toca la cuenta de otra persona.
+ */
+function CargarDatos({ solicitud, onCerrar, onHecho, llamar }) {
+  const [entidad, setEntidad] = useState('products')
+  const [texto, setTexto] = useState('')
+  const [resumen, setResumen] = useState(null)
+  const [cargando, setCargando] = useState(false)
+  const [error, setError] = useState('')
+
+  const def = CARGABLES.find(c => c.key === entidad)
+
+  const filas = useMemo(() => {
+    if (!texto.trim()) return []
+    try {
+      return (parseText(texto, def.tipo).filas || [])
+        .filter(f => f._status !== 'empty')
+        // `_raw` es la linea entera, otra vez: no hace falta mandarla.
+        .map(({ _raw, _row, ...resto }) => resto)
+    } catch {
+      return []
+    }
+  }, [texto, def.tipo])
+
+  const pedir = async (dryRun) => {
+    setCargando(true); setError('')
+    try {
+      const json = await llamar('POST', {
+        accion: 'cargar-datos', id: solicitud.id, entidad, filas, dryRun,
+      })
+      if (dryRun) setResumen(json)
+      else onHecho(json)
+    } catch (e) {
+      setError(e.message)
+      setResumen(null)
+    } finally {
+      setCargando(false)
+    }
+  }
+
+  return (
+    <div style={{
+      position: 'fixed', inset: 0, background: 'rgba(17,12,28,.55)', zIndex: 60,
+      display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16,
+    }} onClick={onCerrar}>
+      <div className="card" style={{ maxWidth: 620, width: '100%', maxHeight: '88vh', overflowY: 'auto', padding: 20 }}
+           onClick={(e) => e.stopPropagation()}>
+        <h3 style={{ margin: 0, fontSize: 18 }}>
+          Cargarle los datos a {solicitud.negocio || solicitud.nombre}
+        </h3>
+        <p style={{ fontSize: 13, color: '#6B7280', margin: '6px 0 16px', lineHeight: 1.5 }}>
+          Lo que pegues acá entra en <b>su</b> cuenta. Se suma a lo que ya tenga: nada se borra,
+          y lo que coincida por nombre se actualiza.
+        </p>
+
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 12 }}>
+          {CARGABLES.map(c => (
+            <button key={c.key} className={`admin-tab ${entidad === c.key ? 'active' : ''}`}
+                    onClick={() => { setEntidad(c.key); setResumen(null) }}>
+              {c.label}
+            </button>
+          ))}
+        </div>
+
+        <div style={{ fontSize: 12, color: '#6B7280', marginBottom: 6 }}>
+          Columnas que entiende: <code style={{ fontSize: 11.5 }}>{def.headers}</code>
+        </div>
+        <textarea
+          value={texto}
+          onChange={(e) => { setTexto(e.target.value); setResumen(null) }}
+          rows={8}
+          placeholder={`Pegá acá la lista tal como la tengas.\nUna fila por ${def.label.toLowerCase().replace(/s$/, '')}, separada por comas o por tabulaciones.`}
+          style={{ width: '100%', fontSize: 13, padding: 10, borderRadius: 8, border: '1px solid #E5E7EB', fontFamily: 'monospace', resize: 'vertical' }}
+        />
+
+        <div style={{ fontSize: 12.5, color: filas.length ? '#047857' : '#9CA3AF', marginTop: 6 }}>
+          {texto.trim()
+            ? (filas.length
+                ? <><i className="fa fa-check" /> {filas.length} {filas.length === 1 ? 'fila reconocida' : 'filas reconocidas'}</>
+                : <><i className="fa fa-triangle-exclamation" /> No pude reconocer ninguna fila. Revisá que tenga las columnas de arriba.</>)
+            : 'Todavía no pegaste nada.'}
+        </div>
+
+        {error && (
+          <div style={{ background: '#FEF2F2', border: '1px solid #FECACA', color: '#991B1B', padding: 10, borderRadius: 8, marginTop: 12, fontSize: 13 }}>
+            {error}
+          </div>
+        )}
+
+        {resumen && (
+          <div style={{ background: '#F5F3FF', border: '1px solid #DDD6FE', padding: 12, borderRadius: 8, marginTop: 12, fontSize: 13, lineHeight: 1.6 }}>
+            <b>Esto es lo que va a pasar en la cuenta de {resumen.negocio}:</b><br />
+            Tenía {resumen.tenia}. Se agregan <b>{resumen.nuevos}</b>
+            {resumen.actualizados ? <> y se actualizan <b>{resumen.actualizados}</b> que ya estaban</> : null}
+            {resumen.omitidos ? <>; {resumen.omitidos} se saltean por estar vacías</> : null}.
+            Queda con <b>{resumen.queda}</b>.
+          </div>
+        )}
+
+        <div style={{ display: 'flex', gap: 8, marginTop: 16, flexWrap: 'wrap' }}>
+          {!resumen && (
+            <button className="btn btn-primary" disabled={!filas.length || cargando} onClick={() => pedir(true)}>
+              {cargando ? 'Mirando…' : 'Ver qué va a pasar'}
+            </button>
+          )}
+          {resumen && (
+            <button className="btn btn-primary" disabled={cargando} onClick={() => pedir(false)}>
+              {cargando ? 'Cargando…' : `Cargar en la cuenta de ${resumen.negocio}`}
+            </button>
+          )}
+          <button className="btn btn-secondary" onClick={onCerrar}>Cancelar</button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function ProgramaTab() {
   const { toast } = useToast()
   const [rows, setRows] = useState([])
@@ -73,6 +202,7 @@ export default function ProgramaTab() {
   const [guardando, setGuardando] = useState(null)
   const [notaAbierta, setNotaAbierta] = useState(null)
   const [notaTexto, setNotaTexto] = useState('')
+  const [cargarPara, setCargarPara] = useState(null)
 
   const llamar = useCallback(async (metodo, body) => {
     const { data: { session } } = await supabase.auth.getSession()
@@ -259,6 +389,10 @@ export default function ProgramaTab() {
               <a className="btn btn-secondary btn-sm" href={`mailto:${r.email}`} title={r.email}>
                 <i className="fa fa-envelope" /> Mail
               </a>
+              <button className="btn btn-secondary btn-sm" onClick={() => setCargarPara(r)}
+                      title="Dejarle el catálogo y los clientes cargados antes de que entre">
+                <i className="fa fa-upload" /> Cargarle los datos
+              </button>
               <button className="btn btn-secondary btn-sm" onClick={() => { setNotaAbierta(notaAbierta === r.id ? null : r.id); setNotaTexto(r.notas || '') }}>
                 <i className="fa fa-pen" /> {r.notas ? 'Ver nota' : 'Anotar'}
               </button>
@@ -299,6 +433,18 @@ export default function ProgramaTab() {
           </div>
         )
       })}
+
+      {cargarPara && (
+        <CargarDatos
+          solicitud={cargarPara}
+          llamar={llamar}
+          onCerrar={() => setCargarPara(null)}
+          onHecho={(r) => {
+            setCargarPara(null)
+            toast(`Listo: ${r.nuevos} ${r.nuevos === 1 ? 'nueva' : 'nuevas'} en la cuenta de ${r.negocio}.`, 'ok')
+          }}
+        />
+      )}
     </div>
   )
 }

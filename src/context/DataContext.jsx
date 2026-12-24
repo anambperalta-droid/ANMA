@@ -4,6 +4,7 @@ import { logAudit } from '../lib/audit'
 import { supabase } from '../lib/supabase'
 import { getSyncContext } from '../lib/sync'
 import { moduloActivo } from '../lib/modulos'
+import { mergeEntidades, nameKeyDe } from '../lib/importMerge'
 
 const Ctx = createContext()
 
@@ -202,51 +203,14 @@ export function DataProvider({ children }) {
    * @returns {{ nuevos, actualizados, omitidos, total, listaActualizada }}
    */
   const importarEntidades = useCallback((key, filas, { supplierList } = {}) => {
-    const nameKey   = key === 'clients' ? 'company' : 'name'
-    const list      = db(key, [])
-    const ts        = Date.now()
-    let nuevos = 0, actualizados = 0, omitidos = 0
-
-    // Índice por nombre normalizado para dedup O(1)
-    const byName = new Map(list.map(x => [String(x[nameKey] || '').toLowerCase().trim(), x]))
-    // Índice de proveedores por nombre normalizado para resolver supplierId
-    const supplierByName = supplierList
-      ? new Map(supplierList.map(s => [String(s.name || '').toLowerCase().trim(), s]))
-      : null
-
-    const updated = [...list]
-
-    for (const fila of filas) {
-      if (fila._status === 'empty') { omitidos++; continue }
-
-      // Extraer datos — quitar campos de metadata del parser
-      const { _row, _raw, _status, supplierName, ...datos } = fila
-      datos.updatedAt = ts
-
-      // Resolver supplierId desde nombre si hay mapa de proveedores
-      if (supplierName && supplierByName) {
-        const match = supplierByName.get(String(supplierName).toLowerCase().trim())
-        if (match) datos.supplierId = match.id
-      }
-
-      const norm = String(datos[nameKey] || '').toLowerCase().trim()
-      if (!norm) { omitidos++; continue }
-
-      const existing = byName.get(norm)
-      if (existing) {
-        // UPDATE: preserve id + merge data
-        const idx = updated.findIndex(x => x.id === existing.id)
-        if (idx > -1) updated[idx] = { ...updated[idx], ...datos, id: existing.id }
-        byName.set(norm, updated[idx > -1 ? idx : 0])  // mantener índice actualizado
-        actualizados++
-      } else {
-        // INSERT: nuevo registro con id único
-        const newItem = { ...datos, id: nextId() }
-        updated.push(newItem)
-        byName.set(norm, newItem)
-        nuevos++
-      }
-    }
+    // La decision de que es "el mismo" vive en lib/importMerge: la comparte
+    // con el servidor, que carga los datos de los invitados al programa
+    // antes del primer ingreso. Una sola regla para los dos lados.
+    const { lista: updated, nuevos, actualizados, omitidos } = mergeEntidades(
+      db(key, []),
+      filas,
+      { nameKey: nameKeyDe(key), supplierList, ts: Date.now(), nextId },
+    )
 
     dbW(key, updated)
     refresh()

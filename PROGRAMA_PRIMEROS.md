@@ -69,6 +69,7 @@ desde ahí.
 | **Primer mensaje** | Abre WhatsApp con la respuesta ya escrita y marca la solicitud como contestada. |
 | **Mandarle el acceso** | El mensaje con el link `?p=primeros`, para cuando ya le cargaste los datos. |
 | **Estado** | Sin contestar → Le escribí → Entró / No va. |
+| **Cargarle los datos** | Pegás su lista de precios o su cartera de clientes y queda cargada **en su cuenta**. |
 | **Anotar** | Lo que quieras acordarte: qué te dijo, cuándo quedaron. |
 | **Copiar invitación / acceso** | Los dos links, al portapapeles. |
 
@@ -79,6 +80,34 @@ sea de un admin y recién ahí entra con service role.
 
 Si todavía no corriste el SQL, la pestaña lo dice con todas las letras en vez
 de mostrar un error rojo.
+
+### Cargarle los datos antes de que entre
+
+Es la promesa central del programa —*"los dejo cargados antes de tu primer
+ingreso"*— y hasta ahora no había forma de cumplirla: la RLS de
+`anma_user_data` deja que un admin **lea** cualquier workspace pero no que lo
+**escriba**.
+
+Cómo funciona: pegás la lista como la tengas (de Excel, CSV, separada por
+comas o por tabs) y la lee **el mismo parser del Importador de la app** — no
+hay una segunda forma de interpretar una lista de precios. Antes de escribir
+nada te muestra qué va a pasar: cuántas se agregan, cuántas se actualizan,
+con cuántas queda. Recién ahí se carga.
+
+Tres cosas que lo hacen seguro:
+
+- **Fusiona, no reemplaza.** Lo que coincide por nombre se actualiza y
+  conserva su id; lo nuevo se agrega; **nunca se borra nada**.
+- **No hay selector de workspaces.** La cuenta se resuelve por el mail de esa
+  solicitud. No se puede elegir mal y pisarle el catálogo a un cliente que
+  paga.
+- **Si todavía no creó la cuenta, te lo dice** y no hace nada: primero hay que
+  mandarle el acceso.
+
+La regla de qué es "el mismo producto" vive en `src/lib/importMerge.js` y la
+usan los dos lados, la app y el servidor. Estaba adentro de `DataContext`;
+copiarla hubiera sido el peor camino: dos lugares decidiendo distinto es como
+se duplica un catálogo entero sin que nadie se entere.
 
 Igual, si alguna vez lo querés en crudo:
 

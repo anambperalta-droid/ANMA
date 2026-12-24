@@ -165,6 +165,61 @@ const funciones = enApi.filter(f => f.endsWith('.js') && !f.startsWith('_'))
 ok(`las funciones entran en el plan (${funciones.length} de 12)`,
    funciones.length <= 12, true)
 
+/* ── 10. La fusion que escribe en la cuenta de otro ──────────────────────
+   Es la misma funcion que usa el Importador de la app y la que corre en el
+   servidor cuando Ana le deja el catalogo cargado a alguien del programa. Si
+   decidieran distinto que es "el mismo producto", un catalogo se duplica
+   entero sin que nadie se entere. */
+const { mergeEntidades, nameKeyDe } = await import('../src/lib/importMerge.js')
+
+ok('clientes se comparan por empresa', nameKeyDe('clients'), 'company')
+ok('el resto, por nombre', nameKeyDe('products'), 'name')
+
+const tenia = [
+  { id: 1, name: 'Caja Premium L', priceB2C: 1400, updatedAt: 10 },
+  { id: 2, name: 'Moño satinado',  priceB2C: 300,  updatedAt: 10 },
+]
+const r1 = mergeEntidades(tenia, [
+  { name: '  caja premium l ', priceB2C: 1600, _row: 1, _raw: 'x' },  // el mismo
+  { name: 'Bolsa kraft',       priceB2C: 500,  _row: 2 },             // nuevo
+  { name: '',                  _status: 'empty' },                    // vacia
+], { nameKey: 'name', ts: 777, nextId: () => 99 })
+
+ok('actualiza el que ya estaba', r1.actualizados, 1)
+ok('agrega el nuevo',            r1.nuevos, 1)
+ok('saltea la vacia',            r1.omitidos, 1)
+ok('no borra nada',              r1.lista.length, 3)
+ok('el que ya estaba conserva su id', r1.lista.find(x => x.name.toLowerCase().trim() === 'caja premium l').id, 1)
+ok('y toma el precio nuevo',     r1.lista.find(x => x.id === 1).priceB2C, 1600)
+ok('el nuevo recibe un id',      r1.lista.find(x => x.name === 'Bolsa kraft').id, 99)
+ok('la metadata del parser no se guarda',
+   Object.keys(r1.lista.find(x => x.id === 1)).filter(k => k.startsWith('_')), [])
+ok('queda la marca de tiempo',   r1.lista.find(x => x.id === 1).updatedAt, 777)
+ok('al que no se toco no se le mueve nada', r1.lista.find(x => x.id === 2).updatedAt, 10)
+
+const r2 = mergeEntidades([], [{ name: 'Caja', supplierName: 'Packaging Express' }], {
+  nameKey: 'name',
+  supplierList: [{ id: 7, name: 'packaging express' }],
+  ts: 1, nextId: () => 5,
+})
+ok('resuelve el proveedor por nombre', r2.lista[0].supplierId, 7)
+ok('y no guarda el nombre suelto', r2.lista[0].supplierName, undefined)
+
+ok('sin filas no cambia nada', mergeEntidades(tenia, []).lista.length, 2)
+ok('una lista que no es lista no rompe', mergeEntidades(null, null).lista, [])
+
+/* ── 11. Las entidades, en los tres lugares ────────────────────────────── */
+const importador = await readFile(new URL('../src/components/pages/Importador.jsx', import.meta.url), 'utf8')
+const clavesImportador = [...importador.matchAll(/^\s*key:\s*'([a-z]+)'/gm)].map(m => m[1])
+const clavesTab = [...(tab.match(/const CARGABLES = \[([\s\S]*?)^\]/m) || [, ''])[1]
+  .matchAll(/key: '([a-z]+)'/g)].map(m => m[1])
+const clavesApi = (apiPrimeros.match(/const ENTIDADES = \[([^\]]+)\]/) || [, ''])[1]
+  .split(',').map(s => s.trim().replace(/'/g, '')).filter(Boolean)
+ok('el panel carga las mismas entidades que importa la app',
+   [...clavesTab].sort(), [...clavesImportador].sort())
+ok('y el endpoint acepta exactamente esas',
+   [...clavesApi].sort(), [...clavesTab].sort())
+
 /* ── Salida ── */
 const fallas = res.filter(r => !r.ok)
 for (const f of fallas) {
