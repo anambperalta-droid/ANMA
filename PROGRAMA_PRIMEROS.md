@@ -145,3 +145,92 @@ lado.
 - **La tabla**, hasta que corras el SQL.
 - **Los 30 días de punta a punta**, que implican crear una cuenta en
   producción.
+
+---
+
+## Auditoría del circuito (24/12/2026)
+
+Se recorrió el camino entero —formulario → endpoint → Supabase → mail →
+WhatsApp → `?p=primeros` → alta → 30 días → panel— buscando los puntos donde
+algo falla **sin avisar**. Aparecieron cinco; los cinco están arreglados.
+
+### 1. El link de invitación se perdía si la persona miraba el sitio primero
+
+`captureAcquisitionFromUrl` guardaba el primer origen de la sesión y no lo
+pisaba nunca (*first-touch attribution*). Si el invitado entraba a
+anmahub.com antes de abrir la invitación —en la misma pestaña— quedaba
+grabado `directo`, y al llegar después a `/app/registro?p=primeros` la marca
+del programa **se descartaba**: creaba la cuenta con 7 días en vez de 30, sin
+un solo error en ninguna parte. Se notaba tres semanas más tarde, cuando se
+le cortaba la prueba a alguien a quien se le prometió un mes.
+
+El first touch es atribución: saber de dónde vino. El programa es otra cosa:
+es lo que la persona **recibe**. Ahora el programa pisa al first touch, y
+solo el programa.
+
+### 2. Dos lectores y un borrado: el alta con Google perdía los 30 días
+
+Después de volver de Google, dos lugares necesitaban la misma marca guardada:
+`AuthContext`, para saber cuántos días dar, y `Bienvenida`, para pegarle el
+canal al workspace. El segundo la leía con `consumeAcquisitionAfterOAuth`,
+que **borraba al leer**. El que llegaba tarde se quedaba sin nada y el
+invitado entraba con 7 días. Cuál llegaba primero dependía del orden en que
+resolvían dos promesas: andaba o no andaba según el día.
+
+Ahora leer no borra (`peekAcquisitionAfterOAuth`) y el borrado es un paso
+aparte, al final del que escribe. Además los dos calculan los días con la
+misma función, así que no importa cuál escriba último.
+
+### 3. El endpoint público podía quemar la cuota de mails
+
+`/api/testing-signup` no tiene token: es una página estática llamando desde
+el navegador de alguien sin cuenta. El CORS **no lo protege**: el header
+impide que otra página lea la respuesta, no impide la llamada — un script con
+`curl` ni lo mira. Lo caro no es la tabla, es EmailJS: 200 mails por mes
+compartidos con todo lo demás que manda la app, avisos de pago incluidos.
+
+Ahora: tope de 5 inscripciones por IP cada 24h (contado en la misma tabla, con
+un hash de la IP, no la IP) y **cero mails en las repetidas**. Si alguien
+vuelve a mandar el formulario con el mismo mail, queda como que ya está en la
+lista y no sale otro aviso.
+
+### 4. Reintentar después de una caída mostraba que había fallado
+
+Si el servidor fallaba y la persona volvía a mandar, el segundo intento
+funcionaba pero la pantalla seguía diciendo *"No pude registrar la
+solicitud"*. El bloque de éxito no reponía su texto.
+
+### 5. Un teléfono de un dígito de menos pasaba por el servidor
+
+El largo mínimo era 12 y `549` + 10 dígitos son 13. Los dos lados lo piden
+igual ahora, y hay un assert que los compara: si alguien cambia uno solo, el
+test falla.
+
+### Además
+
+- **`SUPABASE_CHANNEL_TRACKING.sql` tenía una mina**: la versión vieja del
+  trigger con `NEW.owner_id`, la que rompió las altas el 27/06. El archivo
+  sigue en la raíz con un nombre que invita a correrlo. Ahora tiene un cartel
+  arriba que dice que no se corre y cuál es el bueno.
+- **La barra de "días restantes" de Mi cuenta dividía por 7 a mano**: la de
+  alguien del programa se veía llena 23 días seguidos. Ahora usa los días que
+  le tocan a esa cuenta.
+- **El aviso del último día no salía nunca**: pedía `daysLeft === 0 && active`
+  y `active` es `daysLeft > 0`. Nunca podían darse las dos. Ahora sale el día
+  que de verdad es el último.
+- **`npm run test:programa`**: 26 asserts sobre esto. Comprobé que fallan con
+  el código anterior: no son decoración.
+
+### Lo que no pude verificar desde acá
+
+- **Que el trigger bueno esté aplicado en producción.** Si no lo está, el
+  panel va a mostrar a los del programa como pruebas de 7 días y los va a dar
+  por vencidos el día 8, aunque la app les respete los 30. Para chequearlo:
+
+  ```sql
+  SELECT prosrc LIKE '%NEW.owner_id%' AS esta_la_version_rota
+    FROM pg_proc WHERE proname = 'copy_acquisition_from_user_metadata';
+  ```
+
+  Si da `true`, correr `supabase/migrations/20260627_fix_acquisition_trigger_owner_id.sql`.
+- **El endpoint contra Vercel de verdad** y **la tabla**, hasta que corras el SQL.

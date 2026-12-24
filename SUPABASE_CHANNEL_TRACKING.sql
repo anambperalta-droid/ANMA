@@ -41,6 +41,17 @@ CREATE INDEX IF NOT EXISTS idx_ws_utm_campaign        ON workspaces(utm_campaign
 -- TRIGGER: cuando se crea un workspace nuevo, copiar acquisition_* del
 -- user_metadata del owner (el frontend los pasa al signUp).
 -- ───────────────────────────────────────────────────────────────────────
+-- ###########################################################################
+-- ## NO CORRER ESTA FUNCION. Esta abajo tal como estaba, como registro.     ##
+-- ##                                                                        ##
+-- ## Usa NEW.owner_id y `workspaces` NO tiene esa columna: la clave es      ##
+-- ## `workspaces.id`. Como es un trigger BEFORE INSERT, cada creacion de    ##
+-- ## workspace falla con 42703 y el alta queda a medias — el usuario existe ##
+-- ## en auth.users pero no aparece en el panel. Eso ya paso el 27/06/2026.  ##
+-- ##                                                                        ##
+-- ## La version buena, y la unica que hay que correr, es:                   ##
+-- ##   supabase/migrations/20260627_fix_acquisition_trigger_owner_id.sql    ##
+-- ###########################################################################
 CREATE OR REPLACE FUNCTION copy_acquisition_from_user_metadata()
 RETURNS TRIGGER AS $$
 DECLARE

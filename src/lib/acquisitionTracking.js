@@ -75,18 +75,29 @@ function inferChannel({ source, medium, referrer }) {
 export function captureAcquisitionFromUrl() {
   if (typeof window === 'undefined') return null
 
-  // Si ya capturamos en esta sesión, no sobreescribimos (first-touch wins)
-  try {
-    const existing = sessionStorage.getItem(STORAGE_KEY)
-    if (existing) return JSON.parse(existing)
-  } catch { /* ignorar */ }
-
   const url = new URL(window.location.href)
   const params = url.searchParams
 
   // `?p=primeros` es el atajo del programa: un link corto para dictar por
   // telefono o pegar en un WhatsApp, equivalente a los dos utm de abajo.
   const prog = (params.get('p') || '').toLowerCase() === 'primeros'
+    || (params.get('utm_source') || '').toLowerCase() === 'primeros'
+    || (params.get('utm_medium') || '').toLowerCase() === 'programa'
+
+  // Si ya capturamos en esta sesión, no sobreescribimos (first-touch wins).
+  //
+  // La excepcion es el programa. Los demas canales son atribucion: saber de
+  // donde vino. Este cambia lo que la persona RECIBE (30 dias en vez de 7),
+  // asi que no puede perderlo por haber mirado anmahub.com en esta misma
+  // pestana antes de abrir la invitacion. El beneficio pisa al first touch;
+  // nunca al reves.
+  try {
+    const existing = sessionStorage.getItem(STORAGE_KEY)
+    if (existing) {
+      const previo = JSON.parse(existing)
+      if (!prog || previo.acquisition_channel === 'programa') return previo
+    }
+  } catch { /* ignorar */ }
 
   const data = {
     acquisition_source: params.get('utm_source') || (prog ? 'primeros' : null),
@@ -144,22 +155,40 @@ export function persistAcquisitionAcrossOAuth() {
 }
 
 /**
- * Recupera acquisition data después de OAuth y la limpia.
- * Sólo válido si fue guardada en los últimos 10 minutos (anti-stale).
+ * Lee la acquisition data guardada antes de OAuth, SIN borrarla.
+ * Sólo válida si fue guardada en los últimos 10 minutos (anti-stale).
+ *
+ * Son dos los que la necesitan en la misma carga de pagina: AuthContext, para
+ * saber cuantos dias de prueba darle, y Bienvenida, para pegarle el canal al
+ * workspace. Si el primero en llegar la borra, el otro se queda sin nada y el
+ * invitado al programa termina con 7 dias en vez de 30 — sin un solo error en
+ * la consola. Por eso leer no borra: borra `forgetAcquisitionAfterOAuth`, una
+ * sola vez, cuando el que la usa para escribir ya termino.
  */
-export function consumeAcquisitionAfterOAuth() {
+export function peekAcquisitionAfterOAuth() {
   if (typeof window === 'undefined') return null
   try {
     const raw = localStorage.getItem(STORAGE_KEY + '_oauth')
     if (!raw) return null
     const data = JSON.parse(raw)
-    localStorage.removeItem(STORAGE_KEY + '_oauth')
     if (data._savedAt && Date.now() - data._savedAt > 10 * 60 * 1000) return null
     delete data._savedAt
     return data
   } catch {
     return null
   }
+}
+
+/** Borra lo guardado para OAuth. Llamar DESPUES de escribir, no antes. */
+export function forgetAcquisitionAfterOAuth() {
+  try { localStorage.removeItem(STORAGE_KEY + '_oauth') } catch { /* ignorar */ }
+}
+
+/** @deprecated Lee y borra de una. Usar peek + forget. */
+export function consumeAcquisitionAfterOAuth() {
+  const data = peekAcquisitionAfterOAuth()
+  forgetAcquisitionAfterOAuth()
+  return data
 }
 
 /**

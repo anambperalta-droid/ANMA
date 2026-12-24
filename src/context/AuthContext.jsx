@@ -4,7 +4,8 @@ import { useToast } from './ToastContext'
 import { CURRENT_SITE } from '../lib/invites'
 import { setStorageUser } from '../lib/storage'
 import { initSync, pullFromCloud } from '../lib/sync'
-import { getTrialStatus } from '../lib/trial'
+import { getTrialStatus, trialDaysForChannel } from '../lib/trial'
+import { peekAcquisitionAfterOAuth } from '../lib/acquisitionTracking'
 import { injectSeedData } from '../lib/seedData'
 
 const Ctx = createContext()
@@ -101,13 +102,10 @@ export function AuthProvider({ children }) {
           // Usuario nuevo vía Google/OAuth: inyectar trial metadata + seed data
           const trialStart = new Date().toISOString()
           // El canal se capturo antes de irse a Google; si vino por el
-          // programa, la prueba es de 30 dias y no de 7.
-          let trialDays = 7
-          try {
-            const raw = localStorage.getItem('anma_acquisition_oauth')
-            const acq = raw ? JSON.parse(raw) : null
-            if (acq && acq.acquisition_channel === 'programa') trialDays = 30
-          } catch { /* ignorar */ }
+          // programa, la prueba es de 30 dias y no de 7. Se lee sin borrar:
+          // Bienvenida necesita lo mismo para pegarle el canal al workspace.
+          const acqOAuth = peekAcquisitionAfterOAuth()
+          const trialDays = trialDaysForChannel(acqOAuth?.acquisition_channel)
           supabase.auth.updateUser({
             data: {
               trial_started_at: trialStart,

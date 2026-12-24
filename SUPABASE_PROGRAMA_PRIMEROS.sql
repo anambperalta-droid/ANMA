@@ -24,6 +24,11 @@ CREATE TABLE IF NOT EXISTS programa_primeros (
   desafio     TEXT,                   -- lo que más le cuesta hoy, en sus palabras
   referrer    TEXT,
 
+  -- Hash de la IP, no la IP. Solo sirve para contar cuantas inscripciones
+  -- vinieron de la misma punta en 24h y frenar a quien quiera quemar la
+  -- cuota de mails. No identifica a nadie ni se puede volver atras.
+  ip_hash     TEXT,
+
   -- Seguimiento a mano desde el SQL editor o desde el panel.
   estado      TEXT NOT NULL DEFAULT 'nuevo',   -- nuevo | contactado | adentro | descartado
   notas       TEXT
@@ -36,6 +41,14 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_primeros_email
 
 CREATE INDEX IF NOT EXISTS idx_primeros_created
   ON programa_primeros (created_at DESC);
+
+-- Si la tabla ya existia de una corrida anterior, le agrega la columna.
+-- Va antes del indice de abajo, que la necesita.
+ALTER TABLE programa_primeros ADD COLUMN IF NOT EXISTS ip_hash TEXT;
+
+-- Para el tope por IP: se consulta por hash y ventana de 24h.
+CREATE INDEX IF NOT EXISTS idx_primeros_ip
+  ON programa_primeros (ip_hash, created_at DESC);
 
 -- ── Seguridad ──────────────────────────────────────────────────────────────
 -- RLS prendida y SIN políticas: nadie llega a esta tabla con la anon key.

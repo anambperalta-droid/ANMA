@@ -56,8 +56,11 @@ function getCurrentMilestone(trial) {
   if (!trial?.isTrial) return null
   const { daysLeft } = trial
   if (daysLeft === 2) return 'day_5'
-  if (daysLeft === 0 && trial.active) return 'day_7'
-  if (daysLeft < 0 && daysLeft >= -7) return 'expired'   // ventana 7 días de recovery
+  // Ojo: getTrialStatus corta daysLeft en 0 y `active` es daysLeft > 0, asi
+  // que la condicion vieja (=== 0 && active) no podia darse nunca y el aviso
+  // del ultimo dia no salia. Cuando llega a 0 la app ya muestra la pantalla
+  // de vencido, asi que el ultimo dia util es 1.
+  if (daysLeft === 1) return 'day_7'
   return null
 }
 

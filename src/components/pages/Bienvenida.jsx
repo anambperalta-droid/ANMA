@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { passwordStrength } from '../../lib/validate'
-import { consumeAcquisitionAfterOAuth } from '../../lib/acquisitionTracking'
+import { peekAcquisitionAfterOAuth, forgetAcquisitionAfterOAuth } from '../../lib/acquisitionTracking'
+import { trialDaysForChannel } from '../../lib/trial'
 
 const STRENGTH_LABELS = ['', 'Débil', 'Aceptable', 'Buena', 'Excelente']
 const STRENGTH_COLORS = ['#ECE3D6', '#DC2626', '#D97706', '#10B981', '#059669']
@@ -88,10 +89,16 @@ export default function Bienvenida() {
   // (sólo si el WS aún no tiene canal — anti-overwrite de datos previos).
   const applyAcquisitionData = async (userId) => {
     if (!userId) return
-    const acq = consumeAcquisitionAfterOAuth()
+    const acq = peekAcquisitionAfterOAuth()
     if (!acq || !acq.acquisition_channel) return
     try {
-      await supabase.auth.updateUser({ data: acq })
+      // Los dias de prueba viajan con el canal. AuthContext escribe lo mismo
+      // desde el otro lado: los dos leen la misma marca y calculan igual, asi
+      // que no importa cual de los dos escriba ultimo.
+      const dias = trialDaysForChannel(acq.acquisition_channel)
+      await supabase.auth.updateUser({
+        data: dias === trialDaysForChannel(null) ? acq : { ...acq, trial_days: dias },
+      })
       await supabase
         .from('workspaces')
         .update({
@@ -108,6 +115,9 @@ export default function Bienvenida() {
         .is('acquisition_channel', null)
     } catch (e) {
       logAuth('acquisition-apply-error', e?.message)
+    } finally {
+      // Recien ahora: ya nadie mas la necesita en esta carga.
+      forgetAcquisitionAfterOAuth()
     }
   }
 

@@ -52,5 +52,9 @@ export function getTrialStatus(user) {
     expired:     daysLeft === 0,
     daysLeft,
     elapsedDays,
+    // Cuantos dias dura esta prueba en total. Lo necesita cualquier cosa que
+    // dibuje "cuanto llevo": sin esto se divide por 7 a mano y la barra de
+    // alguien del programa queda llena 23 dias seguidos.
+    totalDays:   trialDaysOf(meta),
   }
 }

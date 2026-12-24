@@ -693,7 +693,15 @@ footer a:hover{color:#fff}
     var nombre = val('f-nombre');
     var negocio = val('f-negocio');
     var email = val('f-email');
-    var rubro = document.getElementById('f-rubro').value;
+    var selRubro = document.getElementById('f-rubro');
+    var rubro = selRubro.value;
+    // Para el mensaje de WhatsApp va el texto que leyo la persona, no el
+    // valor interno: "Rubro: indumentaria" se lee como un dato de base.
+    // Solo la cabeza de la opcion: "Indumentaria", no "Indumentaria: ropa,
+    // calzado y accesorios", que en un WhatsApp ocupa una linea entera.
+    var rubroTxt = selRubro.selectedIndex > 0
+      ? selRubro.options[selRubro.selectedIndex].text.split(':')[0].trim()
+      : '';
     var desafio = val('f-desafio');
     var wa = waE164(val('f-wa'));
     var intereses = [].slice.call(document.querySelectorAll('.chip input:checked')).map(function(i){ return i.value; });
@@ -701,7 +709,7 @@ footer a:hover{color:#fff}
 
     if (!nombre) return fallar('Indicá tu nombre.', document.getElementById('f-nombre'));
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fallar('Revisá el email: el formato no es válido.', document.getElementById('f-email'));
-    if (wa.replace(/\D/g,'').length < 12) return fallar('Revisá el WhatsApp: incluí el código de área, por ejemplo 11 1234 5678.', document.getElementById('f-wa'));
+    if (wa.replace(/\D/g,'').length < 13) return fallar('Revisá el WhatsApp: incluí el código de área, por ejemplo 11 1234 5678.', document.getElementById('f-wa'));
     if (!rubro) return fallar('Indicá qué comercializás, para preparar tu configuración.', document.getElementById('f-rubro'));
     if (!document.getElementById('f-ok').checked) return fallar('Necesito tu autorización para escribirte.', document.getElementById('f-ok'));
 
@@ -722,14 +730,14 @@ footer a:hover{color:#fff}
       return r.json().catch(function(){ return { ok: r.ok }; });
     }).then(function(res){
       if (!res || !res.ok) throw new Error((res && res.message) || 'No se pudo');
-      mostrarListo(nombre, negocio, rubro, intereses, conQue);
+      mostrarListo(nombre, negocio, rubroTxt, intereses, conQue);
     }).catch(function(err){
       // Que no se pierda: si el servidor falla, la persona igual puede
       // mandar lo mismo por WhatsApp sin volver a escribir nada.
       btn.disabled = false;
       btn.textContent = 'Enviar solicitud';
       fallar((err && err.message ? err.message : 'No pude registrar tu solicitud') + '. Probá de nuevo o enviámela por WhatsApp y la tomo por ahí.');
-      mostrarListo(nombre, negocio, rubro, intereses, conQue, true);
+      mostrarListo(nombre, negocio, rubroTxt, intereses, conQue, true);
     });
   });
 
@@ -740,11 +748,18 @@ footer a:hover{color:#fff}
               (intereses.length ? ' Necesito ordenar: ' + intereses.join(', ') + '.' : '') +
               (conQue && conQue.length ? ' Configuración inicial: central + ' + conQue.join(' + ') + '.' : ' Configuración inicial: la central sola.');
     btnWa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+    var ico = document.querySelector('.listo-ico');
+    var titulo = document.querySelector('#listo .h3');
     if (falló) {
+      titulo.textContent = 'Enviame la solicitud por WhatsApp';
       listoTxt.textContent = 'No pude registrar la solicitud, pero no se perdió nada: abrí WhatsApp y enviame el mensaje, que ya está redactado con tus datos.';
-      document.querySelector('.listo-ico').style.display = 'none';
-      document.querySelector('#listo .h3').textContent = 'Enviame la solicitud por WhatsApp';
+      if (ico) ico.style.display = 'none';
     } else {
+      // Puede venir de un intento que fallo: si no se repone el texto, el
+      // segundo intento funciona y la pantalla igual dice que fallo.
+      titulo.textContent = 'Recibí tu solicitud.';
+      listoTxt.textContent = 'Te escribo por WhatsApp para coordinar la fecha de inicio. Si preferís adelantarte, abrí la conversación: el mensaje ya está redactado con tus datos.';
+      if (ico) ico.style.display = '';
       form.style.display = 'none';
     }
     listo.classList.add('ver');

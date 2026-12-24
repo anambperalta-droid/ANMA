@@ -21,8 +21,20 @@
  *   - honeypot (`web`): si viene con algo, es un bot — respondemos ok y nada más
  *   - validación de largo y formato de cada campo
  *   - el índice único por email en la tabla evita la misma inscripción dos veces
+ *   - tope de inscripciones por IP en 24h, contado en la misma tabla
+ *
+ * Por que el tope: este endpoint es publico y CORS no lo protege. El header
+ * Access-Control-Allow-Origin le impide a OTRA pagina leer la respuesta desde
+ * el navegador de un tercero, pero no impide la llamada: un script con curl
+ * la hace igual y ni mira el header. Lo que hay que cuidar no es la tabla
+ * —una fila de texto no cuesta nada— sino la cuota de EmailJS, que son 200
+ * mails por mes compartidos con TODO lo demas que manda la app. Sin tope,
+ * alguien con el URL quema el mes de Ana en un rato y los avisos de pago
+ * dejan de salir. Por eso el mail se saltea cuando la inscripcion es repetida
+ * o viene de una IP que ya mando varias.
  */
 
+import { createHash } from 'node:crypto'
 import { createClient } from '@supabase/supabase-js'
 import { applyCors } from './_cors.js'
 import { notifyAdmin } from './_admin-notify.js'
@@ -31,6 +43,19 @@ import { supabaseUrl, supabaseServiceKey } from './_env.js'
 const MAX = { nombre: 100, negocio: 100, email: 150, whatsapp: 24, rubro: 40, desafio: 550 }
 const RUBROS = ['indumentaria', 'tecnologia', 'decoracion', 'almacen', 'servicios', 'otro']
 const ADMIN_PATH = 'https://anmahub.com/app/admin'
+/** Cuantas inscripciones acepta una misma IP por dia. */
+const TOPE_POR_IP = 5
+
+/**
+ * La IP no se guarda: se guarda un hash. Alcanza para contar cuantas vino de
+ * la misma punta sin tener el dato de nadie en una tabla.
+ */
+function hashIp(req) {
+  const fwd = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()
+  const ip = fwd || req.socket?.remoteAddress || ''
+  if (!ip) return null
+  return createHash('sha256').update('anma-primeros|' + ip).digest('hex').slice(0, 32)
+}
 
 const limpiar = (v, max) => String(v == null ? '' : v).trim().slice(0, max)
 
@@ -75,13 +100,14 @@ export default async function handler(req, res) {
     // Con qué mini apps arrancaría, según el simulador de /primeros.
     const miniapps = lista(b.miniapps).filter((m) => ['stock', 'compras', 'entregas'].includes(m))
 
-    if (!nombre)  return res.status(400).json({ ok: false, message: 'Falta tu nombre.' })
+    if (!nombre)  return res.status(400).json({ ok: false, message: 'Indicá tu nombre.' })
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
       return res.status(400).json({ ok: false, message: 'Revisá el email.' })
     }
     const whatsapp = toWaE164(waRaw)
-    if (whatsapp.replace(/\D/g, '').length < 12) {
-      return res.status(400).json({ ok: false, message: 'Revisá el WhatsApp: con código de área y sin el 15.' })
+    // 549 + 10 digitos = 13. Con 12 entra un numero de un digito de menos.
+    if (whatsapp.replace(/\D/g, '').length < 13) {
+      return res.status(400).json({ ok: false, message: 'Revisá el WhatsApp: incluí el código de área.' })
     }
     if (rubro && !RUBROS.includes(rubro)) {
       return res.status(400).json({ ok: false, message: 'Rubro inválido.' })
@@ -90,13 +116,34 @@ export default async function handler(req, res) {
     // ── 1. Guardar ───────────────────────────────────────────────────────
     let stored = false
     let storeError = null
+    let repetida = false     // ya estaba en la lista, o la IP ya mando varias
     const url = supabaseUrl()
     const key = supabaseServiceKey()
+    const ipHash = hashIp(req)
 
     if (url && key) {
       try {
         const supa = createClient(url, key)
+
+        // Tope por IP. Si la tabla todavia no existe, el count falla y se
+        // sigue de largo: la pagina tiene que andar antes de correr el SQL.
+        if (ipHash) {
+          const desde = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
+          const { count, error: errCount } = await supa
+            .from('programa_primeros')
+            .select('id', { count: 'exact', head: true })
+            .eq('ip_hash', ipHash)
+            .gte('created_at', desde)
+          if (!errCount && (count || 0) >= TOPE_POR_IP) {
+            console.warn('[testing-signup] tope por IP alcanzado')
+            // Nada que avisar y nada que guardar. Para quien manda esto se ve
+            // igual que un exito: no hay informacion que sacarle al endpoint.
+            return res.status(200).json({ ok: true, stored: false })
+          }
+        }
+
         const { error } = await supa.from('programa_primeros').insert({
+          ip_hash: ipHash,
           nombre,
           negocio: negocio || null,
           email,
@@ -111,7 +158,7 @@ export default async function handler(req, res) {
         if (error) {
           // 23505 = ya se había inscripto con ese mail. No es un error para
           // quien lo manda: ya está en la lista.
-          if (error.code === '23505') stored = true
+          if (error.code === '23505') { stored = true; repetida = true }
           else storeError = `${error.code || ''} ${error.message || ''}`.trim()
         } else {
           stored = true
@@ -126,6 +173,10 @@ export default async function handler(req, res) {
     if (storeError) console.error('[testing-signup] no se pudo guardar —', storeError)
 
     // ── 2. Avisar a Ana ──────────────────────────────────────────────────
+    // Si ya estaba inscripta, no se manda otro mail: el dato ya lo tiene y
+    // cada mail sale de la cuota compartida.
+    if (repetida) return res.status(200).json({ ok: true, stored: true })
+
     const cuando = new Date().toLocaleString('es-AR', { dateStyle: 'medium', timeStyle: 'short' })
     const waLink = `https://wa.me/${whatsapp}`
     await notifyAdmin({
@@ -153,6 +204,6 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: true, stored })
   } catch (e) {
     console.error('[testing-signup] Exception', e?.message || e)
-    return res.status(500).json({ ok: false, message: 'No pudimos guardar tu inscripción. Escribinos por WhatsApp y lo resolvemos.' })
+    return res.status(500).json({ ok: false, message: 'No pude guardar tu solicitud. Mandámela por WhatsApp y la tomo por ahí.' })
   }
 }

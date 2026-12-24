@@ -1,0 +1,151 @@
+/**
+ * test-programa.mjs — El link de invitacion tiene que dar 30 dias siempre.
+ *
+ * Por que existe esto. En "Los primeros" el canal de adquisicion dejo de ser
+ * un dato de marketing: es lo que la persona RECIBE. Si `?p=primeros` no se
+ * captura, el invitado entra con 7 dias en vez de 30 y no hay ningun error en
+ * ningun lado — ni en la consola, ni en el panel, ni en el mail. Se nota tres
+ * semanas despues, cuando se le corta la prueba a alguien a quien se le
+ * prometio un mes.
+ *
+ * Son los dos modos de fallar que este proyecto ya conoce:
+ *   - un identificador que deja de coincidir entre dos archivos
+ *   - un dato que un lector borra antes de que el otro lo lea
+ *
+ * Corre con `npm run test:programa` y sale con codigo 1 si algo no cierra.
+ */
+
+import { readFile } from 'node:fs/promises'
+
+const res = []
+const ok = (nombre, real, esperado) => {
+  const pasa = JSON.stringify(real) === JSON.stringify(esperado)
+  res.push({ nombre, ok: pasa, real, esperado })
+}
+
+/* ── Un navegador de mentira, lo justo para los modulos reales ── */
+function navegarA(href, referrer = '') {
+  const store = (m = new Map()) => ({
+    getItem: (k) => (m.has(k) ? m.get(k) : null),
+    setItem: (k, v) => m.set(k, String(v)),
+    removeItem: (k) => m.delete(k),
+    _m: m,
+  })
+  globalThis.window = { location: { href } }
+  globalThis.document = { referrer }
+  globalThis.sessionStorage = globalThis.sessionStorage?._m
+    ? globalThis.sessionStorage : store()
+  globalThis.localStorage = globalThis.localStorage?._m
+    ? globalThis.localStorage : store()
+}
+const limpiarStorage = () => {
+  globalThis.sessionStorage = undefined
+  globalThis.localStorage = undefined
+}
+
+limpiarStorage()
+navegarA('https://anmahub.com/app/registro')
+const acq = await import('../src/lib/acquisitionTracking.js')
+const trial = await import('../src/lib/trial.js')
+
+/* ── 1. El beneficio le gana al first touch ──────────────────────────────
+   El caso real: la persona recibe la invitacion, pero antes de abrirla mira
+   anmahub.com en la misma pestana. Ahi queda guardado 'directo'. Si eso
+   gana, el link de invitacion no sirve para nada. */
+limpiarStorage()
+navegarA('https://anmahub.com/')
+acq.captureAcquisitionFromUrl()
+ok('visita normal primero → directo',
+   acq.getAcquisitionData().acquisition_channel, 'directo')
+
+navegarA('https://anmahub.com/app/registro?p=primeros')
+ok('la invitacion pisa al first touch',
+   acq.captureAcquisitionFromUrl().acquisition_channel, 'programa')
+
+navegarA('https://anmahub.com/app/registro')
+ok('y queda pegada para el signUp',
+   acq.getAcquisitionData().acquisition_channel, 'programa')
+
+/* ── 2. Pero solo el programa pisa: el resto sigue siendo first touch ── */
+limpiarStorage()
+navegarA('https://anmahub.com/?utm_source=instagram')
+acq.captureAcquisitionFromUrl()
+navegarA('https://anmahub.com/app/registro?utm_source=google')
+ok('otro canal NO pisa al first touch',
+   acq.captureAcquisitionFromUrl().acquisition_channel, 'instagram')
+
+/* ── 3. Las tres formas de escribir la invitacion ───────────────────── */
+for (const [query, comoSeLlama] of [
+  ['?p=primeros', 'el link corto'],
+  ['?utm_source=primeros', 'utm_source'],
+  ['?utm_medium=programa', 'utm_medium'],
+]) {
+  limpiarStorage()
+  navegarA('https://anmahub.com/app/registro' + query)
+  ok(`${comoSeLlama} → programa`,
+     acq.captureAcquisitionFromUrl().acquisition_channel, 'programa')
+}
+
+/* ── 4. Dos lectores, un solo borrado ────────────────────────────────────
+   AuthContext y Bienvenida leen la misma marca en la misma carga. Si leer
+   borrara, el segundo se quedaria sin nada. */
+limpiarStorage()
+navegarA('https://anmahub.com/app/registro?p=primeros')
+acq.captureAcquisitionFromUrl()
+acq.persistAcquisitionAcrossOAuth()
+ok('el primero que lee la encuentra',
+   acq.peekAcquisitionAfterOAuth()?.acquisition_channel, 'programa')
+ok('el segundo tambien (leer no borra)',
+   acq.peekAcquisitionAfterOAuth()?.acquisition_channel, 'programa')
+acq.forgetAcquisitionAfterOAuth()
+ok('recien despues de olvidarla, no esta',
+   acq.peekAcquisitionAfterOAuth(), null)
+
+/* ── 5. Los dias que le tocan a cada uno ─────────────────────────────── */
+ok('programa → 30 dias', trial.trialDaysForChannel('programa'), 30)
+ok('cualquier otro → 7',  trial.trialDaysForChannel('instagram'), 7)
+ok('sin canal → 7',       trial.trialDaysForChannel(null), 7)
+ok('metadata vacia → 7',  trial.trialDaysOf({}), 7)
+ok('metadata con 30 → 30', trial.trialDaysOf({ trial_days: 30 }), 30)
+ok('metadata con basura → 7', trial.trialDaysOf({ trial_days: 'treinta' }), 7)
+
+/* ── 6. La cuenta de los 30 dias, con el reloj corrido ───────────────── */
+const haceDias = (n) => new Date(Date.now() - n * 86_400_000).toISOString()
+const estado = (dias, edad) =>
+  trial.getTrialStatus({ user_metadata: { trial_started_at: haceDias(edad), trial_days: dias } })
+
+ok('dia 10 de 30: sigue adentro', estado(30, 10).active, true)
+ok('dia 10 de 30: le quedan 20',  estado(30, 10).daysLeft, 20)
+ok('dia 10 de 30: el total es 30', estado(30, 10).totalDays, 30)
+ok('dia 29 de 30: todavia adentro', estado(30, 29).active, true)
+ok('dia 30 de 30: se termino',    estado(30, 30).expired, true)
+ok('las cuentas viejas no cambian', estado(undefined, 3).daysLeft, 4)
+ok('y su total sigue siendo 7',     estado(undefined, 3).totalDays, 7)
+
+/* ── 7. Los dos lados del formulario tienen que decir lo mismo ───────────
+   La pagina valida en el navegador y el endpoint valida de nuevo en el
+   servidor. Si se separan, hay combinaciones que pasan de un lado y rebotan
+   del otro, y la persona ve un error que no puede arreglar. */
+const pagina   = await readFile(new URL('../public/primeros.html', import.meta.url), 'utf8')
+const endpoint = await readFile(new URL('../api/testing-signup.js', import.meta.url), 'utf8')
+
+const rubrosPagina = [...pagina.matchAll(/<option value="([a-z]+)"/g)].map(m => m[1])
+const rubrosApi = (endpoint.match(/const RUBROS = \[([^\]]+)\]/) || [, ''])[1]
+  .split(',').map(s => s.trim().replace(/'/g, '')).filter(Boolean)
+ok('los rubros del formulario y los del endpoint coinciden',
+   [...rubrosPagina].sort(), [...rubrosApi].sort())
+
+const largoPagina = (pagina.match(/length < (\d+)\) return fallar\('Revisá el WhatsApp/) || [])[1]
+const largoApi = (endpoint.match(/length < (\d+)\) \{\n\s*return res[\s\S]{0,80}WhatsApp/) || [])[1]
+ok('los dos piden el mismo largo de telefono', largoPagina, largoApi)
+ok('y ese largo es 549 + 10 digitos', largoPagina, '13')
+
+/* ── Salida ── */
+const fallas = res.filter(r => !r.ok)
+for (const f of fallas) {
+  console.error(`FALLA: ${f.nombre}`)
+  console.error(`  esperado: ${JSON.stringify(f.esperado)}`)
+  console.error(`  real:     ${JSON.stringify(f.real)}`)
+}
+console.log(`\n${res.length - fallas.length}/${res.length} asserts OK`)
+if (fallas.length) process.exit(1)

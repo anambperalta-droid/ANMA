@@ -369,7 +369,7 @@ export default function MiCuenta() {
                   borderRadius: 99, overflow: 'hidden', marginBottom: 12,
                 }}>
                   <div style={{
-                    width: `${Math.max(0, Math.min(100, (trial.daysLeft / 7) * 100))}%`,
+                    width: `${Math.max(0, Math.min(100, (trial.daysLeft / (trial.totalDays || 7)) * 100))}%`,
                     height: '100%',
                     background: 'linear-gradient(90deg, #059669, #10B981)',
                     transition: 'width .3s',
