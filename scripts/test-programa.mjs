@@ -243,6 +243,36 @@ ok('y sin contestar son los nuevos', /sinContestar: cuentas\.nuevo/.test(hook), 
 ok('si el endpoint falla, devuelve la lista vacia y el panel abre igual',
    /setErr\(e\.message\)\s*\n\s*setRows\(\[\]\)/.test(hook), true)
 
+/* ── 13. Cuando el alta se rompe ─────────────────────────────────────────
+   Si el trigger del alta esta roto, Supabase contesta "Database error saving
+   new user". Antes eso salia tal cual en pantalla y del otro lado no se
+   enteraba nadie: un invitado al programa quedaba afuera en silencio. */
+const { esFallaDeSistema, TEXTO_FALLA_DE_SISTEMA } = await import('../src/lib/altaErrores.js')
+
+ok('el trigger roto cuenta como falla nuestra',
+   esFallaDeSistema('Database error saving new user'), true)
+ok('tambien el mensaje crudo de Postgres',
+   esFallaDeSistema('record "new" has no field "owner_id"'), true)
+ok('y un 500 de Supabase', esFallaDeSistema('unexpected_failure'), true)
+ok('el mail repetido NO es falla nuestra',
+   esFallaDeSistema('User already registered'), false)
+ok('la contrasena corta tampoco',
+   esFallaDeSistema('Password should be at least 8 characters'), false)
+ok('ni quedarse sin internet',
+   esFallaDeSistema('Failed to fetch'), false)
+ok('sin mensaje, no se avisa', esFallaDeSistema(undefined), false)
+
+const reg = await readFile(new URL('../src/components/pages/Registro.jsx', import.meta.url), 'utf8')
+ok('el texto no tiene jerga de base de datos',
+   /database|postgres|trigger|null/i.test(TEXTO_FALLA_DE_SISTEMA), false)
+ok('y deja una salida', TEXTO_FALLA_DE_SISTEMA.includes('holaanmahub@gmail.com'), true)
+ok('el alta avisa cuando falla el sistema',
+   /esFallaDeSistema\(error\.message\)[\s\S]{0,220}notifyAdminSignupFailed/.test(reg), true)
+
+const mail = await readFile(new URL('../src/lib/systemEmail.js', import.meta.url), 'utf8')
+ok('el aviso sale una sola vez por mail y motivo',
+   /sessionStorage\.getItem\(clave\)/.test(mail), true)
+
 /* ── Salida ── */
 const fallas = res.filter(r => !r.ok)
 for (const f of fallas) {

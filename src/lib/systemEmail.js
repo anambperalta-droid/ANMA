@@ -58,6 +58,40 @@ export async function notifyAdminSignup({ businessName, email, source = 'email' 
   })
 }
 
+/**
+ * El alta se rompio por algo del sistema (no porque el mail ya exista ni
+ * porque la contrasena sea corta). Hasta ahora esto fallaba callado: la
+ * persona veia un mensaje crudo de Postgres y del otro lado no se enteraba
+ * nadie. Un invitado al programa que no puede entrar es el peor momento
+ * posible para no enterarse.
+ *
+ * Se avisa una sola vez por mail y motivo (la cuota de EmailJS son 200 al
+ * mes, compartida con todo lo demas): si la persona reintenta cinco veces,
+ * sale un aviso, no cinco.
+ */
+export async function notifyAdminSignupFailed({ email, businessName, motivo }) {
+  const clave = `anma_alta_fallo:${email || ''}:${String(motivo || '').slice(0, 40)}`
+  try {
+    if (sessionStorage.getItem(clave)) return false
+    sessionStorage.setItem(clave, '1')
+  } catch { /* sin sessionStorage, se avisa igual */ }
+
+  const fecha = new Date().toLocaleString('es-AR', { dateStyle: 'long', timeStyle: 'short' })
+  return emailjsSend({
+    to_email: ADMIN_EMAIL,
+    subject:  `Falló un alta en ANMA Hub: ${businessName || email || 'sin nombre'}`,
+    headline: 'Alguien no pudo crear su cuenta',
+    body:     `Negocio: ${businessName || '—'}\nEmail: ${email || '—'}\nFecha: ${fecha}\n\n`
+            + `Lo que devolvió el servidor:\n${motivo || '—'}\n\n`
+            + `Si dice "Database error saving new user", el que falla es un trigger `
+            + `sobre el alta. En el SQL Editor:\n`
+            + `SELECT prosrc LIKE '%NEW.owner_id%' AS esta_la_version_rota\n`
+            + `  FROM pg_proc WHERE proname = 'copy_acquisition_from_user_metadata';\n\n`
+            + `Escribile vos: esa persona no puede entrar sola.`,
+    cta_url:  'https://anmahub.com/app/admin',
+  })
+}
+
 /* Bienvenida al usuario, apenas se registra.
    Hasta ahora el unico mail del alta iba a Ana: el usuario no recibia nada
    (o solo la confirmacion de Supabase, si "Confirm email" esta activado).

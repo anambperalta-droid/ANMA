@@ -9,6 +9,7 @@ import { Navigate, Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../lib/supabase'
 import { injectSeedData } from '../../lib/seedData'
+import { esFallaDeSistema, TEXTO_FALLA_DE_SISTEMA } from '../../lib/altaErrores'
 import { getAcquisitionData, persistAcquisitionAcrossOAuth, clearAcquisitionData } from '../../lib/acquisitionTracking'
 import { trialDaysForChannel } from '../../lib/trial'
 import { toWaE164, formatWaDisplay, isValidWhatsApp } from '../../lib/validate'
@@ -50,6 +51,9 @@ function friendlyError(raw) {
   if (m.includes('password') && m.includes('characters')) return 'La contraseña debe tener al menos 8 caracteres.'
   if (m.includes('invalid email') || m.includes('valid email')) return 'El formato del email no es válido.'
   if (m.includes('network') || m.includes('failed to fetch')) return 'Sin conexión. Verificá tu internet.'
+  // Antes salía el mensaje crudo de Postgres. Nadie sabe qué hacer con eso,
+  // y encima parece culpa propia.
+  if (esFallaDeSistema(raw)) return TEXTO_FALLA_DE_SISTEMA
   return raw
 }
 
@@ -271,6 +275,14 @@ export default function Registro() {
 
     if (error) {
       setErr(friendlyError(error.message))
+      // Si el que falló fue el sistema, la persona no puede hacer nada y del
+      // otro lado hay que enterarse: alguien quedó afuera recién ahora.
+      if (esFallaDeSistema(error.message)) {
+        try {
+          const { notifyAdminSignupFailed } = await import('../../lib/systemEmail')
+          notifyAdminSignupFailed({ email: cleanEmail, businessName: cleanBiz, motivo: error.message })
+        } catch { /* no-op */ }
+      }
       setLoading(false)
       return
     }
