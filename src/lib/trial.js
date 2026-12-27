@@ -6,7 +6,7 @@
 ───────────────────────────────────────── */
 export const TRIAL_DAYS = 7
 
-/** Los invitados al programa "Los primeros" prueban 30 dias en vez de 7. */
+/** Los invitados al programa "Fundadores" prueban 30 dias en vez de 7. */
 export const TRIAL_DAYS_PROGRAMA = 30
 
 /**

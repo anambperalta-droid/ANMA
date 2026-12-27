@@ -308,6 +308,29 @@ ok('y los tres pasos', schemaEmbebido[1].step.length, 3)
 ok('el precio del schema no se inventa: sale del texto',
    schemaEmbebido[0].mainEntity.some(q => q.acceptedAnswer.text.includes('$120.000')), true)
 
+/* ── 15. La pantalla de registro promete lo que la cuenta da ────────────
+   El invitado llega con ?p=primeros, la cuenta se crea con 30 dias y la
+   pantalla decia "Probar gratis por 7 dias". La promesa se rompia en el
+   peor momento posible: justo cuando la persona crea la cuenta.
+───────────────────────────────────────────────────────────────────────── */
+ok('la pantalla de registro no hardcodea los dias',
+   /Probar gratis por 7 d[ií]as|'7 d[ií]as gratis/.test(reg), false)
+ok('los lee del canal de adquisicion',
+   /setDiasTrial\(trialDaysForChannel\(acq\.acquisition_channel\)\)/.test(reg), true)
+ok('y los muestra en el boton y en el badge',
+   (reg.match(/\$\{diasTrial\}|\{diasTrial\}/g) || []).length >= 2, true)
+
+const banner = await readFile(new URL('../src/components/layout/PaymentDueBanner.jsx', import.meta.url), 'utf8')
+const cuenta = await readFile(new URL('../src/components/pages/MiCuenta.jsx', import.meta.url), 'utf8')
+ok('el aviso de prueba vencida no dice un numero que puede ser falso',
+   /prueba de 7 d[ií]as/.test(banner), false)
+ok('ni Mi cuenta', /despu[eé]s de los 7 d[ií]as/.test(cuenta), false)
+
+ok('el nombre del programa esta en la pagina',
+   /Programa Fundadores/.test(pagina), true)
+ok('y el id no se toco: la URL y el parametro siguen siendo primeros',
+   pagina.includes('https://anmahub.com/primeros'), true)
+
 /* ── Salida ── */
 const fallas = res.filter(r => !r.ok)
 for (const f of fallas) {

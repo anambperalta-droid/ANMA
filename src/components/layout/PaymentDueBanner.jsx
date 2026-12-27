@@ -118,7 +118,7 @@ export default function PaymentDueBanner() {
   if (isPaused) {
     const modalCopy = trialLockout
       ? {
-          title: 'Tu prueba de 7 días terminó',
+          title: 'Tu prueba terminó',
           body: 'Para seguir usando ANMA Hub activá tu plan. Tus datos están guardados y disponibles apenas actives — nada se borra.',
           cta: 'Activar mi plan',
           icon: 'fa-hourglass-end',

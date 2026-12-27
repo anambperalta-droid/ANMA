@@ -379,7 +379,7 @@ export default function MiCuenta() {
             )}
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
               <div style={{ flex: 1, fontSize: 12.5, color: 'var(--txt2)', lineHeight: 1.55, minWidth: 200 }}>
-                Activá tu plan ahora para mantener tus datos seguros después de los 7 días.
+                Activá tu plan ahora para mantener tus datos seguros cuando termine la prueba.
               </div>
               <button
                 onClick={() => nav('/activar')}

@@ -1,7 +1,8 @@
 /* ─────────────────────────────────────────
    ANMA Hub — Vista de Registro /registro
    Google OAuth (prioridad) + Email/Password
-   Trial 7 días, acceso inmediato sin mail de confirmación
+   Trial 7 días —30 para los invitados al programa Fundadores—, acceso
+   inmediato sin mail de confirmación
    (requiere "Confirm email" desactivado en Supabase → Auth > Settings)
 ───────────────────────────────────────── */
 import { useState, useEffect, useMemo } from 'react'
@@ -11,7 +12,7 @@ import { supabase } from '../../lib/supabase'
 import { injectSeedData } from '../../lib/seedData'
 import { esFallaDeSistema, TEXTO_FALLA_DE_SISTEMA } from '../../lib/altaErrores'
 import { getAcquisitionData, persistAcquisitionAcrossOAuth, clearAcquisitionData } from '../../lib/acquisitionTracking'
-import { trialDaysForChannel } from '../../lib/trial'
+import { trialDaysForChannel, TRIAL_DAYS } from '../../lib/trial'
 import { toWaE164, formatWaDisplay, isValidWhatsApp } from '../../lib/validate'
 
 // Limpieza NUCLEAR de estado OAuth/Supabase antes de cada intento.
@@ -177,7 +178,14 @@ export default function Registro() {
   // First-touch attribution: capturamos UTM + referrer al montar el form
   // y los enviamos en signUp. Si el user vino de Instagram bio, después
   // navegó por /demo, /landing y aterrizó en /registro, sigue siendo IG.
-  useEffect(() => { getAcquisitionData() }, [])
+  // De paso sale cuantos dias le tocan a ESTA persona. Un invitado al
+  // programa tiene 30, no 7: la pantalla tiene que prometer lo mismo que
+  // la cuenta que se va a crear, o la promesa se rompe en el peor momento.
+  const [diasTrial, setDiasTrial] = useState(TRIAL_DAYS)
+  useEffect(() => {
+    const acq = getAcquisitionData() || {}
+    setDiasTrial(trialDaysForChannel(acq.acquisition_channel))
+  }, [])
 
   const [biz,      setBiz]      = useState('')
   const [email,    setEmail]    = useState('')
@@ -349,7 +357,7 @@ export default function Registro() {
             <div className="rg-logo"><img src="/favicon-a.png" alt="ANMA" /></div>
             <div>
               <div className="rg-brand-name">ANMA Hub</div>
-              <div className="rg-brand-tag">{isActivateFlow ? 'Plan Gestión Integral · $120.000 + setup' : '7 días gratis · Sin tarjeta'}</div>
+              <div className="rg-brand-tag">{isActivateFlow ? 'Plan Gestión Integral · $120.000 + setup' : `${diasTrial} días gratis · Sin tarjeta`}</div>
             </div>
           </div>
 
@@ -459,7 +467,7 @@ export default function Registro() {
                 ? <><i className="fa fa-spinner fa-spin" /> Creando cuenta...</>
                 : isActivateFlow
                   ? <><i className="fa fa-bolt" /> Crear cuenta y pasar al pago</>
-                  : <><i className="fa fa-rocket" /> Probar gratis por 7 días</>}
+                  : <><i className="fa fa-rocket" /> Probar gratis por {diasTrial} días</>}
             </button>
 
             <p className="rg-micro">
