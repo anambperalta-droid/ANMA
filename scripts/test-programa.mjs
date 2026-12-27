@@ -273,6 +273,41 @@ const mail = await readFile(new URL('../src/lib/systemEmail.js', import.meta.url
 ok('el aviso sale una sola vez por mail y motivo',
    /sessionStorage\.getItem\(clave\)/.test(mail), true)
 
+/* ── 14. La pagina abierta a buscadores y a modelos ──────────────────────
+   Abrirla no es sacar el noindex: si robots.txt la sigue bloqueando, el
+   crawler nunca llega a leer el meta. Y el schema no se escribe a mano,
+   se deriva del texto visible, porque afirmar en los datos estructurados
+   algo que la pagina no dice es exactamente lo que no hacemos.
+───────────────────────────────────────────────────────────────────────── */
+const robots = await readFile(new URL('../public/robots.txt', import.meta.url), 'utf8')
+const sitemap = await readFile(new URL('../public/sitemap.xml', import.meta.url), 'utf8')
+const llms = await readFile(new URL('../public/llms.txt', import.meta.url), 'utf8')
+
+ok('robots.txt ya no bloquea /primeros',
+   /^Disallow: \/primeros/m.test(robots), false)
+ok('pero sigue bloqueando la app',
+   /^Disallow: \/app\//m.test(robots), true)
+ok('y la api', /^Disallow: \/api\//m.test(robots), true)
+ok('la pagina pide ser indexada',
+   /<meta name="robots" content="index, follow">/.test(pagina), true)
+ok('con canonical absoluto',
+   pagina.includes('<link rel="canonical" href="https://anmahub.com/primeros">'), true)
+ok('esta en el sitemap', sitemap.includes('<loc>https://anmahub.com/primeros</loc>'), true)
+ok('y en el catalogo que leen los modelos',
+   llms.includes('https://anmahub.com/primeros'), true)
+
+const { derivar } = await import('./gen-schema-primeros.mjs')
+const schemaEsperado = derivar(pagina)
+const schemaEmbebido = [...pagina.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  .map(m => JSON.parse(m[1]))
+ok('el schema dice exactamente lo que dice la pagina',
+   JSON.stringify(schemaEmbebido) === JSON.stringify(schemaEsperado), true)
+ok('con las preguntas visibles adentro',
+   schemaEmbebido[0].mainEntity.length, (pagina.match(/<summary>/g) || []).length)
+ok('y los tres pasos', schemaEmbebido[1].step.length, 3)
+ok('el precio del schema no se inventa: sale del texto',
+   schemaEmbebido[0].mainEntity.some(q => q.acceptedAnswer.text.includes('$120.000')), true)
+
 /* ── Salida ── */
 const fallas = res.filter(r => !r.ok)
 for (const f of fallas) {
