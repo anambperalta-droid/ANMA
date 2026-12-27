@@ -331,6 +331,65 @@ ok('el nombre del programa esta en la pagina',
 ok('y el id no se toco: la URL y el parametro siguen siendo primeros',
    pagina.includes('https://anmahub.com/primeros'), true)
 
+/* ── 16. El WhatsApp del programa no es opcional ────────────────────────
+   En /primeros el campo es required y lo revalida el servidor. Pero el
+   link de la invitacion lleva a /app/registro, donde el WhatsApp es
+   opcional: un fundador podia crear la cuenta sin dejar telefono, y el
+   programa entero se coordina por ahi.
+───────────────────────────────────────────────────────────────────────── */
+ok('en la pagina el campo es obligatorio',
+   /id="f-wa"[^>]*\brequired\b/.test(pagina), true)
+ok('y el navegador lo valida antes de enviar',
+   /Revis[áa] el WhatsApp/.test(pagina), true)
+
+const api = await readFile(new URL('../api/testing-signup.js', import.meta.url), 'utf8')
+ok('el servidor lo valida de nuevo',
+   /whatsapp\.replace\(\/\\D\/g, ''\)\.length < 13/.test(api), true)
+
+ok('en el registro es obligatorio solo para el programa',
+   /validateWhatsApp\(wa, \{ required: esPrograma \}\)/.test(reg), true)
+ok('y el canal del programa es el que lo decide',
+   /setEsPrograma\(acq\.acquisition_channel === 'programa'\)/.test(reg), true)
+ok('el registro publico sigue sin pedirlo',
+   /!esPrograma && <span/.test(reg), true)
+
+/* ── 17. El link del programa pisa al first touch, de verdad ───────────
+   Esto NO es un assert de texto: corre el modulo real con un window y un
+   sessionStorage de mentira. El bug era que getAcquisitionData() leia
+   sessionStorage y salia antes, asi que la excepcion del programa -que
+   estaba escrita y comentada- no se ejecutaba nunca. Un invitado que
+   habia mirado anmahub.com en la misma pestana entraba con 7 dias.
+   Va al final del suite a proposito: ensucia los globals.
+───────────────────────────────────────────────────────────────────────── */
+const nuevoStore = () => {
+  const m = new Map()
+  return { getItem: (k) => (m.has(k) ? m.get(k) : null),
+           setItem: (k, v) => m.set(k, String(v)),
+           removeItem: (k) => m.delete(k) }
+}
+globalThis.sessionStorage = nuevoStore()
+globalThis.localStorage   = nuevoStore()
+globalThis.document       = { referrer: '' }
+globalThis.window         = { location: { href: 'https://anmahub.com/app/registro' } }
+
+const { getAcquisitionData } = await import('../src/lib/acquisitionTracking.js')
+const { trialDaysForChannel } = await import('../src/lib/trial.js')
+
+const sinInvitacion = getAcquisitionData()
+ok('una visita sin invitacion queda como directo',
+   sinInvitacion.acquisition_channel, 'directo')
+
+globalThis.window.location.href = 'https://anmahub.com/app/registro?p=primeros'
+const conInvitacion = getAcquisitionData()
+ok('y despues el link del programa la pisa',
+   conInvitacion.acquisition_channel, 'programa')
+ok('asi que al invitado le tocan 30 dias, no 7',
+   trialDaysForChannel(conInvitacion.acquisition_channel), 30)
+
+globalThis.window.location.href = 'https://anmahub.com/app/clientes'
+ok('y no se pierde al navegar dentro de la app',
+   getAcquisitionData().acquisition_channel, 'programa')
+
 /* ── Salida ── */
 const fallas = res.filter(r => !r.ok)
 for (const f of fallas) {

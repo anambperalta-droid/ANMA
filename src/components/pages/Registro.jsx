@@ -182,9 +182,11 @@ export default function Registro() {
   // programa tiene 30, no 7: la pantalla tiene que prometer lo mismo que
   // la cuenta que se va a crear, o la promesa se rompe en el peor momento.
   const [diasTrial, setDiasTrial] = useState(TRIAL_DAYS)
+  const [esPrograma, setEsPrograma] = useState(false)
   useEffect(() => {
     const acq = getAcquisitionData() || {}
     setDiasTrial(trialDaysForChannel(acq.acquisition_channel))
+    setEsPrograma(acq.acquisition_channel === 'programa')
   }, [])
 
   const [biz,      setBiz]      = useState('')
@@ -243,8 +245,17 @@ export default function Registro() {
     if (!ev.ok) { setErr(ev.msg); return }
     const pv = validatePassword(pass)
     if (!pv.ok) { setErr(pv.msg); return }
-    const wv = validateWhatsApp(wa)   // opcional: vacio pasa
-    if (!wv.ok) { setErr(wv.msg); return }
+    // En el programa el WhatsApp NO es opcional: es el canal por el que se
+    // coordina todo, y sin numero la cuenta queda sin forma de contacto.
+    // Fuera del programa sigue siendo opcional, para no sumarle friccion al
+    // registro publico.
+    const wv = validateWhatsApp(wa, { required: esPrograma })
+    if (!wv.ok) {
+      setErr(esPrograma && !wa.trim()
+        ? 'Dejanos tu WhatsApp: es el canal por el que coordinamos el programa.'
+        : wv.msg)
+      return
+    }
 
     setLoading(true)
 
@@ -425,7 +436,9 @@ export default function Registro() {
             </div>
 
             <div className="rg-fg">
-              <label className="rg-lbl">WhatsApp <span style={{ fontWeight: 400, opacity: .65 }}>· opcional</span></label>
+              <label className="rg-lbl">
+                WhatsApp {!esPrograma && <span style={{ fontWeight: 400, opacity: .65 }}>· opcional</span>}
+              </label>
               <input
                 type="tel"
                 className="rg-inp"
@@ -439,7 +452,9 @@ export default function Registro() {
               <span className="rg-hint" style={{ fontSize: 12, opacity: .7 }}>
                 {waPreview
                   ? `Te vamos a escribir a ${waPreview} para ayudarte a configurarlo.`
-                  : 'Si lo dejás, te escribimos para configurar el sistema con vos.'}
+                  : esPrograma
+                    ? 'Es el canal por el que coordinamos el programa.'
+                    : 'Si lo dejás, te escribimos para configurar el sistema con vos.'}
               </span>
             </div>
 

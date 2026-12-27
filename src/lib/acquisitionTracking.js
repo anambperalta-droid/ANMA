@@ -129,10 +129,14 @@ export function captureAcquisitionFromUrl() {
  */
 export function getAcquisitionData() {
   if (typeof window === 'undefined') return null
-  try {
-    const raw = sessionStorage.getItem(STORAGE_KEY)
-    if (raw) return JSON.parse(raw)
-  } catch { /* ignorar */ }
+  // OJO: no devolvemos directo lo que haya en sessionStorage.
+  //
+  // captureAcquisitionFromUrl() YA implementa first-touch: si hay algo
+  // guardado lo devuelve tal cual. Pero tiene una excepcion, el link del
+  // programa, que pisa al first touch porque cambia lo que la persona
+  // recibe (30 dias en vez de 7). Si cortamos aca leyendo sessionStorage,
+  // esa excepcion no corre nunca: al invitado que ya habia mirado
+  // anmahub.com en esta pestana le quedan 7 dias y nadie se entera.
   return captureAcquisitionFromUrl()
 }
 
