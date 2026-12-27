@@ -346,12 +346,12 @@ const api = await readFile(new URL('../api/testing-signup.js', import.meta.url),
 ok('el servidor lo valida de nuevo',
    /whatsapp\.replace\(\/\\D\/g, ''\)\.length < 13/.test(api), true)
 
-ok('en el registro es obligatorio solo para el programa',
-   /validateWhatsApp\(wa, \{ required: esPrograma \}\)/.test(reg), true)
+ok('en el registro el WhatsApp es obligatorio, siempre',
+   /validateWhatsApp\(wa, \{ required: true \}\)/.test(reg), true)
 ok('y el canal del programa es el que lo decide',
    /setEsPrograma\(acq\.acquisition_channel === 'programa'\)/.test(reg), true)
-ok('el registro publico sigue sin pedirlo',
-   /!esPrograma && <span/.test(reg), true)
+ok('y el formulario ya no lo ofrece como opcional',
+   /· opcional/.test(reg), false)
 
 /* ── 17. El link del programa pisa al first touch, de verdad ───────────
    Esto NO es un assert de texto: corre el modulo real con un window y un

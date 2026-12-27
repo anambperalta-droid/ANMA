@@ -245,14 +245,15 @@ export default function Registro() {
     if (!ev.ok) { setErr(ev.msg); return }
     const pv = validatePassword(pass)
     if (!pv.ok) { setErr(pv.msg); return }
-    // En el programa el WhatsApp NO es opcional: es el canal por el que se
-    // coordina todo, y sin numero la cuenta queda sin forma de contacto.
-    // Fuera del programa sigue siendo opcional, para no sumarle friccion al
-    // registro publico.
-    const wv = validateWhatsApp(wa, { required: esPrograma })
+    // El WhatsApp es obligatorio. Es por donde se coordina la puesta en
+    // marcha y por donde se responde: una cuenta sin telefono queda sin
+    // forma de contacto, y en el programa directamente no se puede operar.
+    const wv = validateWhatsApp(wa, { required: true })
     if (!wv.ok) {
-      setErr(esPrograma && !wa.trim()
-        ? 'Dejanos tu WhatsApp: es el canal por el que coordinamos el programa.'
+      setErr(!wa.trim()
+        ? (esPrograma
+            ? 'Dejanos tu WhatsApp: es el canal por el que coordinamos el programa.'
+            : 'Dejanos tu WhatsApp: es por donde te escribimos para configurarlo.')
         : wv.msg)
       return
     }
@@ -436,9 +437,7 @@ export default function Registro() {
             </div>
 
             <div className="rg-fg">
-              <label className="rg-lbl">
-                WhatsApp {!esPrograma && <span style={{ fontWeight: 400, opacity: .65 }}>· opcional</span>}
-              </label>
+              <label className="rg-lbl">WhatsApp</label>
               <input
                 type="tel"
                 className="rg-inp"
@@ -454,7 +453,7 @@ export default function Registro() {
                   ? `Te vamos a escribir a ${waPreview} para ayudarte a configurarlo.`
                   : esPrograma
                     ? 'Es el canal por el que coordinamos el programa.'
-                    : 'Si lo dejás, te escribimos para configurar el sistema con vos.'}
+                    : 'Te escribimos por acá para configurar el sistema con vos.'}
               </span>
             </div>
 
