@@ -42,7 +42,14 @@ export default function Bienvenida() {
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState(false)
   const [sessionReady, setSessionReady] = useState(false)
-  const [isOAuthUser, setIsOAuthUser] = useState(false)   // ← skip password form si true
+  // El WhatsApp es obligatorio al registrarse por mail. Por Google no se pasa
+  // por ese formulario, asi que se pide aca antes de dejar entrar: una cuenta
+  // sin telefono no tiene por donde recibir la puesta en marcha.
+  const [pedirWa, setPedirWa]   = useState(false)
+  const [wa, setWa]             = useState('')
+  const [waErr, setWaErr]       = useState('')
+  const [waSaving, setWaSaving] = useState(false)
+  const [waNext, setWaNext]     = useState('/')
   const navigate = useNavigate()
 
   // Helper: chequear si el usuario actual vino de OAuth (Google) en cuyo caso
@@ -75,14 +82,47 @@ export default function Bienvenida() {
     } catch { /* noop */ }
     return '/'
   }
+  // Unica puerta de salida de la bienvenida. Si la cuenta no tiene telefono,
+  // lo pide antes de navegar.
+  const salirOPedirWa = (session) => {
+    if (!session?.user?.user_metadata?.contact_phone) {
+      setWaNext(resolveNextUrl())
+      setPedirWa(true)
+      setLoading(false)
+      return
+    }
+    navigate(resolveNextUrl(), { replace: true })
+  }
+
   const finishAuth = async () => {
     const { data: { session } } = await supabase.auth.getSession()
     if (isOAuthSession(session)) {
       await applyAcquisitionData(session?.user?.id)
-      navigate(resolveNextUrl(), { replace: true })
+      salirOPedirWa(session)
       return true
     }
     return false
+  }
+
+  const guardarWa = async () => {
+    setWaErr('')
+    const { validateWhatsApp, toWaE164 } = await import('../../lib/validate')
+    const v = validateWhatsApp(wa, { required: true })
+    if (!v.ok) {
+      setWaErr(wa.trim() ? v.msg : 'Dejanos tu WhatsApp: es por donde te escribimos.')
+      return
+    }
+    setWaSaving(true)
+    const { error: e } = await supabase.auth.updateUser({ data: { contact_phone: toWaE164(wa) } })
+    setWaSaving(false)
+    if (e) {
+      // Que no se quede encerrado por un error nuestro: lo dejamos entrar
+      // igual y el numero se pide despues, desde Configuracion.
+      logAuth('wa-save-error', e?.message)
+      setWaErr('No se pudo guardar. Probá de nuevo o seguí y cargalo en Configuración.')
+      return
+    }
+    navigate(waNext, { replace: true })
   }
 
   // Asocia los UTM/referrer capturados pre-OAuth al user_metadata y al workspace
@@ -309,7 +349,7 @@ export default function Bienvenida() {
       if (session) {
         logAuth('existing-session', { provider: session.user?.app_metadata?.provider })
         if (isOAuthSession(session)) {
-          navigate(resolveNextUrl(), { replace: true })
+          salirOPedirWa(session)
           return
         }
         setSessionReady(true); setLoading(false); return
@@ -395,6 +435,53 @@ export default function Bienvenida() {
           <div style={styles.logo}>AN</div>
           <p style={styles.subtitle}>Verificando invitacion...</p>
           <div className="sk sk-kpi" style={{ height: 40, width: '100%' }} />
+        </div>
+      </div>
+    )
+  }
+
+  if (pedirWa) {
+    return (
+      <div style={styles.container} className="bv-wrap">
+        <div style={styles.card} className="bv-card">
+          <div style={styles.logo}>AN</div>
+          <h1 style={styles.title} className="bv-title">Un dato más</h1>
+          <p style={styles.subtitle}>
+            Dejanos tu WhatsApp. Es por donde te escribimos para configurar el
+            sistema con vos.
+          </p>
+
+          {waErr && (
+            <div style={styles.error}>
+              <i className="fa fa-circle-exclamation" /> {waErr}
+            </div>
+          )}
+
+          <div className="form-group fg" style={{ width: '100%' }}>
+            <label className="f-lbl">WhatsApp</label>
+            <input
+              type="tel"
+              className="f-inp"
+              placeholder="11 2345-6789"
+              value={wa}
+              onChange={(e) => setWa(e.target.value)}
+              onKeyDown={(e) => { if (e.key === 'Enter') guardarWa() }}
+              autoComplete="tel"
+              inputMode="tel"
+              autoFocus
+            />
+          </div>
+
+          <button
+            className="btn-login"
+            onClick={guardarWa}
+            disabled={waSaving}
+            style={{ width: '100%', marginTop: 8, opacity: waSaving ? 0.6 : 1 }}
+          >
+            {waSaving
+              ? <><i className="fa fa-spinner fa-spin" /> Guardando...</>
+              : <><i className="fa fa-rocket" /> Entrar</>}
+          </button>
         </div>
       </div>
     )

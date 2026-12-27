@@ -353,6 +353,28 @@ ok('y el canal del programa es el que lo decide',
 ok('y el formulario ya no lo ofrece como opcional',
    /· opcional/.test(reg), false)
 
+/* ── 18. Por Google tambien se pide el WhatsApp ────────────────────────
+   El formulario de registro lo exige, pero "Registrarse con Google" no
+   pasa por el formulario. Si Bienvenida no lo pide, esa cuenta queda sin
+   telefono y no hay por donde escribirle.
+───────────────────────────────────────────────────────────────────────── */
+const bv = await readFile(new URL('../src/components/pages/Bienvenida.jsx', import.meta.url), 'utf8')
+
+ok('Bienvenida pide el WhatsApp si la cuenta no tiene telefono',
+   /!session\?\.user\?\.user_metadata\?\.contact_phone/.test(bv), true)
+ok('y lo exige: no es un campo que se pueda dejar vacio',
+   /validateWhatsApp\(wa, \{ required: true \}\)/.test(bv), true)
+ok('lo guarda donde lo guarda el registro por mail',
+   /updateUser\(\{ data: \{ contact_phone: toWaE164\(wa\) \} \}\)/.test(bv), true)
+ok('la pantalla no ofrece saltearla',
+   /(omitir|Omitir|más tarde|Más tarde|saltear|Saltear|ahora no|Ahora no)/.test(bv), false)
+
+// Lo que importa de verdad: que no quede una salida que esquive el pedido.
+// resolveNextUrl() solo se navega desde salirOPedirWa; si aparece suelto en
+// otro lado, ese camino entra sin telefono.
+ok('y no queda ninguna salida de OAuth que lo esquive',
+   (bv.match(/navigate\(resolveNextUrl\(\)/g) || []).length, 1)
+
 /* ── 17. El link del programa pisa al first touch, de verdad ───────────
    Esto NO es un assert de texto: corre el modulo real con un window y un
    sessionStorage de mentira. El bug era que getAcquisitionData() leia
