@@ -256,7 +256,7 @@ export default function Registro() {
           contact_email:    cleanEmail,
           trial_started_at: trialStart,
           // Cuantos dias dura la prueba de ESTA cuenta. Los invitados al
-          // programa "Los primeros" entran con 30; el resto, con 7.
+          // programa "Fundadores" entran con 30; el resto, con 7.
           trial_days:       trialDaysForChannel(acq.acquisition_channel),
           is_trial:         true,
           allowed_sites:    ['hub'],

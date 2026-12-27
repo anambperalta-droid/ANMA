@@ -1,5 +1,5 @@
 /**
- * ProgramaTab — La bandeja de "Los primeros".
+ * ProgramaTab — La bandeja de "Fundadores" (id interno: primeros).
  *
  * Las solicitudes de /primeros no se pueden leer desde el navegador: la tabla
  * tiene RLS sin politicas y REVOKE para anon y authenticated, porque son
@@ -57,7 +57,7 @@ const cuando = (iso) => {
 /* ── Los dos mensajes. Primera persona, como el resto del programa ── */
 function msgPrimerContacto(r) {
   const quien = (r.nombre || '').split(' ')[0] || ''
-  return `Hola ${quien}, soy Ana de ANMA Hub. Recibí tu solicitud para el programa Los primeros${r.negocio ? ` de ${r.negocio}` : ''}.\n\n`
+  return `Hola ${quien}, soy Ana de ANMA Hub. Recibí tu solicitud para el programa Fundadores${r.negocio ? ` de ${r.negocio}` : ''}.\n\n`
     + `Te cuento cómo seguimos: me pasás tu lista de precios y tu cartera de clientes en el formato que tengas —planilla, PDF o fotos— y las dejo cargadas antes de que entres. Después coordinamos media hora para configurarlo según cómo trabajás.\n\n`
     + `¿Te sirve que arranquemos esta semana?`
 }

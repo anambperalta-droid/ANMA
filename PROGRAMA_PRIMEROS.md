@@ -1,4 +1,8 @@
-# Programa "Los primeros" — anmahub.com/primeros
+# Programa "Fundadores" — anmahub.com/primeros
+
+> El nombre visible cambió el 27/12/2026. El id sigue siendo `primeros`: la
+> URL, el parametro `?p=primeros` y la tabla `programa_primeros` no se tocan,
+> porque renombrarlos invalidaria las invitaciones ya enviadas.
 
 **Fecha:** 22/12/2026. Sitio paralelo a la landing pública, con la misma
 identidad, para invitar a un grupo chico a probar ANMA Hub 30 días.

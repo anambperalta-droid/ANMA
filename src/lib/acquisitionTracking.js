@@ -30,7 +30,7 @@ function inferChannel({ source, medium, referrer }) {
   const m = (medium || '').toLowerCase()
   const r = (referrer || '').toLowerCase()
 
-  // Programa "Los primeros": la invitacion directa a probar 30 dias. Es el
+  // Programa "Fundadores" (id: primeros): la invitacion a probar 30 dias. Es el
   // unico canal que cambia lo que recibe la persona (el trial), asi que tiene
   // que quedar marcado aunque no venga ningun otro dato.
   if (s === 'primeros' || m === 'programa') return 'programa'

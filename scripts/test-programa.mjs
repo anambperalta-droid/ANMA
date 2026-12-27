@@ -1,7 +1,7 @@
 /**
  * test-programa.mjs — El link de invitacion tiene que dar 30 dias siempre.
  *
- * Por que existe esto. En "Los primeros" el canal de adquisicion dejo de ser
+ * Por que existe esto. En "Fundadores" el canal de adquisicion dejo de ser
  * un dato de marketing: es lo que la persona RECIBE. Si `?p=primeros` no se
  * captura, el invitado entra con 7 dias en vez de 30 y no hay ningun error en
  * ningun lado — ni en la consola, ni en el panel, ni en el mail. Se nota tres

@@ -51,7 +51,7 @@ const ONE_DAY = 86_400_000
 
 /**
  * Cuantos dias dura el trial de ESTE usuario. Los invitados al programa
- * "Los primeros" tienen `trial_days: 30` en su metadata; el resto no tiene
+ * "Fundadores" tiene `trial_days: 30` en su metadata; el resto no tiene
  * nada y cae a 7, como siempre. Si esto no mirara el metadata, a un invitado
  * le llegaria el mail de "te quedan 2 dias" en el dia 5 de una prueba de 30.
  */

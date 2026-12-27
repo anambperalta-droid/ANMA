@@ -42,7 +42,7 @@ export function derivar(html) {
     { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'es-AR',
       url: URL_BASE, mainEntity: faq },
     { '@context': 'https://schema.org', '@type': 'HowTo', inLanguage: 'es-AR',
-      name: 'Cómo entrar al programa Los primeros de ANMA Hub',
+      name: 'Cómo entrar al programa Fundadores de ANMA Hub',
       description: 'Los tres pasos para solicitar un lugar en el programa por '
         + 'invitación de ANMA Hub y empezar a operar con la información del '
         + 'comercio ya cargada.',

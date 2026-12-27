@@ -1,7 +1,8 @@
 /**
  * ANMA Hub — POST /api/testing-signup
  *
- * La inscripción al programa "Los primeros" (/primeros). Es el único endpoint
+ * La inscripción al programa "Fundadores" (/primeros en la URL y en los
+ * registros: el nombre visible cambió, el id no). Es el único endpoint
  * público sin token: lo llama una página estática desde el navegador de
  * alguien que todavía no tiene cuenta.
  *
@@ -181,7 +182,7 @@ export default async function handler(req, res) {
     const waLink = `https://wa.me/${whatsapp}`
     await notifyAdmin({
       subject: `Inscripción al programa — ${negocio || nombre}`,
-      headline: 'Alguien quiere entrar a Los primeros',
+      headline: 'Alguien quiere entrar al programa Fundadores',
       body: [
         `Nombre: ${nombre}`,
         `Negocio: ${negocio || '(no lo puso)'}`,
