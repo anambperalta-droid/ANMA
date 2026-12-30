@@ -159,7 +159,8 @@ h1,h2,h3{color:var(--txt);line-height:1.1;letter-spacing:normal;text-wrap:balanc
 .despues .wrap{padding-top:50px;padding-bottom:50px}
 .precio-caja{display:grid;gap:12px;margin:22px 0 26px;max-width:560px}
 .precio-fila{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:14px 18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px}
-.precio-fila span{font-size:14.5px}
+.precio-fila span{font-size:14.5px;display:flex;flex-direction:column;gap:3px}
+.precio-fila small{font-size:12.5px;color:rgba(255,255,255,.58)}
 .precio-fila b{font-size:19px;color:#fff;white-space:nowrap}
 
 /* ── Los tres pasos ───────────────────────────────────────────────────── */
@@ -237,7 +238,7 @@ footer a:hover{color:#fff}
 </style>
 <!-- schema:primeros -->
 <!-- Generado por scripts/gen-schema-primeros.mjs desde el texto visible. No editar a mano. -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"es-AR","url":"https://anmahub.com/primeros","mainEntity":[{"@type":"Question","name":"¿El programa tiene algún costo?","acceptedAnswer":{"@type":"Answer","text":"No. Durante los 30 días no hay cobro ni se solicita tarjeta, así que tampoco hay renovación automática. Si al finalizar decidís continuar: $120.000 de puesta en marcha, por única vez, y $30.000 de abono mensual."}},{"@type":"Question","name":"¿Qué se espera de mi parte?","acceptedAnswer":{"@type":"Answer","text":"Usarlo sobre tu operación real y dedicar quince minutos al cierre a una devolución. Nada más: sin reseñas, sin referidos, sin compromiso de continuidad."}},{"@type":"Question","name":"¿Tengo que usar todas las funciones?","acceptedAnswer":{"@type":"Answer","text":"No. La central —ventas, cobranzas, clientes y WhatsApp— viene siempre incluida. Stock, compras y entregas las activás solo si las necesitás, en cualquier momento desde Configuración."}},{"@type":"Question","name":"¿Para qué pedís el WhatsApp?","acceptedAnswer":{"@type":"Answer","text":"Es el canal por el que se coordina el inicio y por el que podés consultar durante todo el período. No se publica ni se comparte con nadie."}},{"@type":"Question","name":"No manejo stock. ¿Me sirve igual?","acceptedAnswer":{"@type":"Answer","text":"Sí. El núcleo son los pedidos, los presupuestos y el seguimiento de la cobranza: eso no depende de tener mercadería en depósito. Si trabajás a pedido o con piezas únicas, la central alcanza."}},{"@type":"Question","name":"¿Y si al final no me resulta útil?","acceptedAnswer":{"@type":"Answer","text":"El programa termina ahí, sin trámite. Tu información queda disponible 90 días por si retomás más adelante."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"es-AR","url":"https://anmahub.com/primeros","mainEntity":[{"@type":"Question","name":"¿El programa tiene algún costo?","acceptedAnswer":{"@type":"Answer","text":"No. Durante los 30 días no hay cobro ni se solicita tarjeta, así que tampoco hay renovación automática. Si al finalizar decidís continuar: $120.000 de puesta en marcha, por única vez, con el primer mes de uso incluido. El abono de $30.000 corre desde el segundo mes."}},{"@type":"Question","name":"¿Qué se espera de mi parte?","acceptedAnswer":{"@type":"Answer","text":"Usarlo sobre tu operación real y dedicar quince minutos al cierre a una devolución. Nada más: sin reseñas, sin referidos, sin compromiso de continuidad."}},{"@type":"Question","name":"¿Tengo que usar todas las funciones?","acceptedAnswer":{"@type":"Answer","text":"No. La central —ventas, cobranzas, clientes y WhatsApp— viene siempre incluida. Stock, compras y entregas las activás solo si las necesitás, en cualquier momento desde Configuración."}},{"@type":"Question","name":"¿Para qué pedís el WhatsApp?","acceptedAnswer":{"@type":"Answer","text":"Es el canal por el que se coordina el inicio y por el que podés consultar durante todo el período. No se publica ni se comparte con nadie."}},{"@type":"Question","name":"No manejo stock. ¿Me sirve igual?","acceptedAnswer":{"@type":"Answer","text":"Sí. El núcleo son los pedidos, los presupuestos y el seguimiento de la cobranza: eso no depende de tener mercadería en depósito. Si trabajás a pedido o con piezas únicas, la central alcanza."}},{"@type":"Question","name":"¿Y si al final no me resulta útil?","acceptedAnswer":{"@type":"Answer","text":"El programa termina ahí, sin trámite. Tu información queda disponible 90 días por si retomás más adelante."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"es-AR","name":"Cómo entrar al programa Fundadores de ANMA Hub","description":"Los tres pasos para solicitar un lugar en el programa por invitación de ANMA Hub y empezar a operar con la información del comercio ya cargada.","totalTime":"P30D","url":"https://anmahub.com/primeros#como","step":[{"@type":"HowToStep","position":1,"name":"Enviás la solicitud","text":"Dos minutos: tu rubro y qué necesitás ordenar primero. No se solicitan datos de pago.","url":"https://anmahub.com/primeros#como"},{"@type":"HowToStep","position":2,"name":"Coordinamos por WhatsApp","text":"Coordinamos la fecha de inicio y pasás tus listas de precios y clientes. Si preferís cargarlas vos, también se puede.","url":"https://anmahub.com/primeros#como"},{"@type":"HowToStep","position":3,"name":"Empezás a operar","text":"Entrás con tu información ya cargada. Treinta días completos, a tu ritmo.","url":"https://anmahub.com/primeros#como"}]}</script>
 <!-- /schema:primeros -->
 </head>
@@ -425,8 +426,8 @@ footer a:hover{color:#fff}
     <p class="lead">Nada automático: sin tarjeta cargada no hay cobro ni renovación. Si decidís continuar, estos son los valores, los mismos para todos los clientes:</p>
 
     <div class="precio-caja">
-      <div class="precio-fila"><span>Puesta en marcha, pago único</span><b>$120.000</b></div>
-      <div class="precio-fila"><span>Abono mensual</span><b>$30.000</b></div>
+      <div class="precio-fila"><span>Puesta en marcha, pago único<small>Incluye el primer mes de uso</small></span><b>$120.000</b></div>
+      <div class="precio-fila"><span>Abono mensual<small>Desde el segundo mes</small></span><b>$30.000</b></div>
     </div>
 
     <p class="lead">Si no continuás, alcanza con avisarlo. Tu información queda disponible 90 días por si retomás más adelante.</p>
@@ -561,7 +562,7 @@ footer a:hover{color:#fff}
     <div class="faq" style="margin-top:22px">
       <details>
         <summary>¿El programa tiene algún costo?</summary>
-        <p>No. Durante los 30 días no hay cobro ni se solicita tarjeta, así que tampoco hay renovación automática. Si al finalizar decidís continuar: $120.000 de puesta en marcha, por única vez, y $30.000 de abono mensual.</p>
+        <p>No. Durante los 30 días no hay cobro ni se solicita tarjeta, así que tampoco hay renovación automática. Si al finalizar decidís continuar: $120.000 de puesta en marcha, por única vez, con el primer mes de uso incluido. El abono de $30.000 corre desde el segundo mes.</p>
       </details>
       <details>
         <summary>¿Qué se espera de mi parte?</summary>
