@@ -1,7 +1,7 @@
 /**
  * ProgramaTab — La bandeja de "Fundadores" (id interno: primeros).
  *
- * Las solicitudes de /primeros no se pueden leer desde el navegador: la tabla
+ * Las solicitudes de /lab no se pueden leer desde el navegador: la tabla
  * tiene RLS sin politicas y REVOKE para anon y authenticated, porque son
  * datos de contacto de gente que todavia no es cliente. Las trae
  * /api/primeros, que valida que el JWT sea de un admin y entra con service
@@ -17,7 +17,7 @@ import { useMemo, useState } from 'react'
 import { parseText } from '../../../lib/importParser'
 import { useToast } from '../../../context/ToastContext'
 
-const LINK_INVITACION = 'https://anmahub.com/primeros'
+const LINK_INVITACION = 'https://anmahub.com/lab'
 const LINK_ACCESO = 'https://anmahub.com/app/registro?p=primeros'
 
 const ESTADOS = [
@@ -285,7 +285,7 @@ export default function ProgramaTab({ inbox }) {
         <div className="admin-mcard" style={{ display: 'block', textAlign: 'center', padding: '34px 20px', color: '#6B7280', fontSize: 14, lineHeight: 1.6 }}>
           {rows.length
             ? <>No hay ninguna acá. Probá con otro filtro.</>
-            : <>Todavía no se anotó nadie.<br />Mandá <b>anmahub.com/primeros</b> a quien quieras invitar: cuando completen el formulario, aparecen en esta lista y te llega un mail.</>}
+            : <>Todavía no se anotó nadie.<br />Mandá <b>anmahub.com/lab</b> a quien quieras invitar: cuando completen el formulario, aparecen en esta lista y te llega un mail.</>}
         </div>
       )}
 

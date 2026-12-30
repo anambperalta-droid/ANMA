@@ -1,8 +1,20 @@
-# Programa "Fundadores" — anmahub.com/primeros
+# El programa — anmahub.com/lab
 
-> El nombre visible cambió el 27/12/2026. El id sigue siendo `primeros`: la
-> URL, el parametro `?p=primeros` y la tabla `programa_primeros` no se tocan,
-> porque renombrarlos invalidaria las invitaciones ya enviadas.
+> **30/12/2026 — La página se rehizo como ANMA Lab y se mudó a `/lab`.**
+> `public/primeros.html` se borró y `/primeros` quedó como redirect 301 a
+> `/lab` en `vercel.json`. El mensaje cambió entero: ya no se vende un
+> programa con precio e implementación incluida, sino una prueba gratuita a
+> cambio de la experiencia de quien la usa. **La página no menciona precio ni
+> cantidad de días**, y hay un test que lo sostiene.
+>
+> Lo de abajo describe la etapa anterior ("Programa Fundadores", 22 al
+> 27/12). Sigue valiendo todo lo que no sea la página: el circuito del alta,
+> el panel, la tabla y los mails no se tocaron.
+
+> El id sigue siendo `primeros`: el parametro `?p=primeros` y la tabla
+> `programa_primeros` no se tocan, porque renombrarlos invalidaria las
+> invitaciones ya enviadas. Es el mismo motivo por el que la URL vieja
+> redirige en vez de morir.
 
 **Fecha:** 22/12/2026. Sitio paralelo a la landing pública, con la misma
 identidad, para invitar a un grupo chico a probar ANMA Hub 30 días.
@@ -198,7 +210,7 @@ reconocer a los del programa.
   y el formulario no vuelve a preguntarlas: las refleja abajo y las manda con
   la solicitud.
 
-El texto vive todo en `public/primeros.html`. No hay copias en ningún otro
+El texto vive todo en `public/lab.html`. No hay copias en ningún otro
 lado.
 
 ---

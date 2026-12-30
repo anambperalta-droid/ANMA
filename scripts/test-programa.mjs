@@ -126,7 +126,7 @@ ok('y su total sigue siendo 7',     estado(undefined, 3).totalDays, 7)
    La pagina valida en el navegador y el endpoint valida de nuevo en el
    servidor. Si se separan, hay combinaciones que pasan de un lado y rebotan
    del otro, y la persona ve un error que no puede arreglar. */
-const pagina   = await readFile(new URL('../public/primeros.html', import.meta.url), 'utf8')
+const pagina   = await readFile(new URL('../public/lab.html', import.meta.url), 'utf8')
 const endpoint = await readFile(new URL('../api/testing-signup.js', import.meta.url), 'utf8')
 
 const rubrosPagina = [...pagina.matchAll(/<option value="([a-z]+)"/g)].map(m => m[1])
@@ -278,35 +278,57 @@ ok('el aviso sale una sola vez por mail y motivo',
    crawler nunca llega a leer el meta. Y el schema no se escribe a mano,
    se deriva del texto visible, porque afirmar en los datos estructurados
    algo que la pagina no dice es exactamente lo que no hacemos.
+
+   La pagina del programa se mudo de /primeros a /lab. Lo que se mueve en
+   bloque son las tres referencias (canonical, sitemap, llms) mas el 301:
+   si alguna se queda atras, el buscador ve dos URLs contando lo mismo.
 ───────────────────────────────────────────────────────────────────────── */
 const robots = await readFile(new URL('../public/robots.txt', import.meta.url), 'utf8')
 const sitemap = await readFile(new URL('../public/sitemap.xml', import.meta.url), 'utf8')
 const llms = await readFile(new URL('../public/llms.txt', import.meta.url), 'utf8')
+const vercel = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'))
 
-ok('robots.txt ya no bloquea /primeros',
-   /^Disallow: \/primeros/m.test(robots), false)
+ok('robots.txt no bloquea /lab',
+   /^Disallow: \/lab/m.test(robots), false)
 ok('pero sigue bloqueando la app',
    /^Disallow: \/app\//m.test(robots), true)
 ok('y la api', /^Disallow: \/api\//m.test(robots), true)
 ok('la pagina pide ser indexada',
    /<meta name="robots" content="index, follow">/.test(pagina), true)
 ok('con canonical absoluto',
-   pagina.includes('<link rel="canonical" href="https://anmahub.com/primeros">'), true)
-ok('esta en el sitemap', sitemap.includes('<loc>https://anmahub.com/primeros</loc>'), true)
+   pagina.includes('<link rel="canonical" href="https://anmahub.com/lab">'), true)
+ok('esta en el sitemap', sitemap.includes('<loc>https://anmahub.com/lab</loc>'), true)
 ok('y en el catalogo que leen los modelos',
-   llms.includes('https://anmahub.com/primeros'), true)
+   llms.includes('https://anmahub.com/lab'), true)
 
-const { derivar } = await import('./gen-schema-primeros.mjs')
+/* La URL vieja no puede quedar muerta: estaba indexada y pudo circular en
+   mensajes. Un 301 traslada lo que haya acumulado; un 404 lo tira. */
+const r301 = vercel.redirects.find(r => r.source === '/primeros')
+ok('la URL vieja redirige en vez de morir', !!r301, true)
+ok('y manda a /lab', r301 && r301.destination, '/lab')
+ok('de forma permanente', r301 && r301.permanent, true)
+ok('y ya no queda la URL vieja suelta en el sitemap ni en llms',
+   /anmahub\.com\/primeros(?![-\w])/.test(sitemap + llms), false)
+
+const { derivar } = await import('./gen-schema-lab.mjs')
 const schemaEsperado = derivar(pagina)
 const schemaEmbebido = [...pagina.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
   .map(m => JSON.parse(m[1]))
 ok('el schema dice exactamente lo que dice la pagina',
    JSON.stringify(schemaEmbebido) === JSON.stringify(schemaEsperado), true)
-ok('con las preguntas visibles adentro',
-   schemaEmbebido[0].mainEntity.length, (pagina.match(/<summary>/g) || []).length)
-ok('y los tres pasos', schemaEmbebido[1].step.length, 3)
-ok('el precio del schema no se inventa: sale del texto',
-   schemaEmbebido[0].mainEntity.some(q => q.acceptedAnswer.text.includes('$120.000')), true)
+ok('y son los tres pasos visibles', schemaEmbebido[0].step.length, 3)
+
+/* Sin FAQPage a proposito: la pagina no tiene preguntas. Emitir uno seria
+   inventar texto que nadie lee en la pagina. */
+ok('no hay preguntas visibles', (pagina.match(/<summary>/g) || []).length, 0)
+ok('ni FAQPage en el schema',
+   schemaEmbebido.some(n => n['@type'] === 'FAQPage'), false)
+
+/* La pagina no habla de precio, y por eso no puede contradecir a la landing:
+   ese fue el problema que tenia /primeros. Si algun dia se le agrega un monto,
+   este assert obliga a decidir conscientemente como se cuenta el primer mes. */
+ok('la pagina no afirma ningun precio',
+   /\$\s?\d{1,3}\.\d{3}/.test(pagina), false)
 
 /* ── 15. La pantalla de registro promete lo que la cuenta da ────────────
    El invitado llega con ?p=primeros, la cuenta se crea con 30 dias y la
@@ -327,9 +349,19 @@ ok('el aviso de prueba vencida no dice un numero que puede ser falso',
 ok('ni Mi cuenta', /despu[eé]s de los 7 d[ií]as/.test(cuenta), false)
 
 ok('el nombre del programa esta en la pagina',
-   /Programa Fundadores/.test(pagina), true)
-ok('y el id no se toco: la URL y el parametro siguen siendo primeros',
-   pagina.includes('https://anmahub.com/primeros'), true)
+   /ANMA Lab/.test(pagina), true)
+
+/* El id interno NO acompana al nombre: renombrarlo apaga el canal en
+   silencio. Antes esto se verificaba mirando la pagina, pero la pagina ya
+   no nombra el id — asi que el guardrail se ancla donde el id vive de
+   verdad, que es el lector del parametro. */
+const acqSrc = await readFile(new URL('../src/lib/acquisitionTracking.js', import.meta.url), 'utf8')
+ok('el id no se toco: ?p=primeros sigue siendo el que abre el canal',
+   /\(params\.get\('p'\) \|\| ''\)\.toLowerCase\(\) === 'primeros'/.test(acqSrc), true)
+ok('y el panel invita con la URL nueva',
+   tab.includes("'https://anmahub.com/lab'"), true)
+ok('pero el link de acceso conserva el id',
+   tab.includes("'https://anmahub.com/app/registro?p=primeros'"), true)
 
 /* ── 16. El WhatsApp del programa no es opcional ────────────────────────
    En /primeros el campo es required y lo revalida el servidor. Pero el
