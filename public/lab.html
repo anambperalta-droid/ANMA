@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ANMA Lab — Probá ANMA Hub en tu negocio</title>
-<meta name="description" content="Estamos abriendo ANMA Hub a sus primeros usuarios. Buscamos emprendedores y pequeños negocios que quieran probar la aplicación de gestión, explorar sus herramientas y compartir su experiencia.">
+<meta name="description" content="Estamos abriendo ANMA Hub a sus primeros usuarios: 30 días de acceso gratuito. Buscamos emprendedores y pequeños negocios que quieran probar la aplicación de gestión, explorar sus herramientas y compartir su experiencia.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://anmahub.com/lab">
 <link rel="alternate" hreflang="es-AR" href="https://anmahub.com/lab">
 <link rel="alternate" hreflang="x-default" href="https://anmahub.com/lab">
 <meta property="og:title" content="ANMA Lab — Tu negocio, a tu manera">
-<meta property="og:description" content="Estamos abriendo ANMA Hub a sus primeros usuarios. Probá la aplicación con tu propio negocio y contanos qué podríamos mejorar.">
+<meta property="og:description" content="30 días de acceso gratuito a ANMA Hub. Probá la aplicación con tu propio negocio y contanos qué podríamos mejorar.">
 <meta property="og:url" content="https://anmahub.com/lab">
 <meta property="og:image" content="https://anmahub.com/og-image.png">
 <meta property="og:type" content="website">
@@ -86,8 +86,10 @@ h1,h2,h3{color:var(--txt);line-height:1.1;letter-spacing:normal;text-wrap:balanc
 .hero{background:var(--lila-2);padding:34px 0 46px;border-bottom:1px solid var(--borde)}
 .hero-grid{display:grid;gap:30px}
 .hero-ctas{display:flex;flex-direction:column;gap:12px;margin:22px 0 14px}
-.sello{font-size:13px;font-weight:600;color:var(--violeta-700);display:inline-flex;align-items:center;gap:7px}
-.sello svg{width:14px;height:14px;flex-shrink:0}
+/* align-items:center centra el tilde contra el bloque entero: cuando el
+   texto pasa a dos lineas en mobile, queda flotando en el medio. */
+.sello{font-size:13px;font-weight:600;color:var(--violeta-700);display:inline-flex;align-items:flex-start;gap:7px}
+.sello svg{width:14px;height:14px;flex-shrink:0;margin-top:3px}
 
 /* La captura, dentro de un marco de navegador para que se lea como producto. */
 .marco{background:#fff;border:1px solid var(--borde);border-radius:16px;overflow:hidden;box-shadow:var(--sh-float)}
@@ -179,7 +181,7 @@ footer a:hover{color:#fff}
 </style>
 <!-- schema:lab -->
 <!-- Generado por scripts/gen-schema-lab.mjs desde el texto visible. No editar a mano. -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"es-AR","name":"Como sumarse a ANMA Lab","description":"Los tres pasos para participar del programa de prueba de ANMA Hub: sumarse, explorar la aplicacion en el propio negocio y compartir la experiencia.","url":"https://anmahub.com/lab#como","step":[{"@type":"HowToStep","position":1,"name":"Sumate","text":"Completá un formulario breve para contarnos sobre tu negocio.","url":"https://anmahub.com/lab#como"},{"@type":"HowToStep","position":2,"name":"Explorá","text":"Accedé gratuitamente a ANMA Hub y conocé sus funcionalidades.","url":"https://anmahub.com/lab#como"},{"@type":"HowToStep","position":3,"name":"Compartí","text":"Contanos qué te gustó, qué mejorarías y qué necesitás para tu actividad.","url":"https://anmahub.com/lab#como"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"es-AR","name":"Como sumarse a ANMA Lab","description":"Los tres pasos para participar del programa de prueba de ANMA Hub: sumarse, explorar la aplicacion en el propio negocio y compartir la experiencia.","url":"https://anmahub.com/lab#como","step":[{"@type":"HowToStep","position":1,"name":"Sumate","text":"Completá un formulario breve para contarnos sobre tu negocio.","url":"https://anmahub.com/lab#como"},{"@type":"HowToStep","position":2,"name":"Explorá","text":"Accedé gratuitamente a ANMA Hub durante 30 días y conocé sus funcionalidades.","url":"https://anmahub.com/lab#como"},{"@type":"HowToStep","position":3,"name":"Compartí","text":"Contanos qué te gustó, qué mejorarías y qué necesitás para tu actividad.","url":"https://anmahub.com/lab#como"}]}</script>
 <!-- /schema:lab -->
 </head>
 <body>
@@ -229,7 +231,7 @@ footer a:hover{color:#fff}
         <a href="#probar" class="btn btn-linea">Ver qué incluye</a>
       </div>
 
-      <span class="sello"><svg aria-hidden="true"><use href="#i-check"/></svg> Acceso gratuito para participantes seleccionados</span>
+      <span class="sello"><svg aria-hidden="true"><use href="#i-check"/></svg> 30 días de acceso gratuito para participantes seleccionados</span>
     </div>
 
     <div>
@@ -300,7 +302,7 @@ footer a:hover{color:#fff}
       <div class="paso">
         <span class="paso-n">02</span>
         <h3 class="h3">Explorá</h3>
-        <p>Accedé gratuitamente a ANMA Hub y conocé sus funcionalidades.</p>
+        <p>Accedé gratuitamente a ANMA Hub durante 30 días y conocé sus funcionalidades.</p>
       </div>
       <div class="paso">
         <span class="paso-n">03</span>

@@ -330,6 +330,22 @@ ok('ni FAQPage en el schema',
 ok('la pagina no afirma ningun precio',
    /\$\s?\d{1,3}\.\d{3}/.test(pagina), false)
 
+/* ── 14b. Los dias que promete la pagina son los que da la cuenta ────────
+   Un numero hardcodeado en el copy es una promesa que se vence sola: asi fue
+   como la pantalla de registro llego a prometerle 7 dias a un invitado que
+   tenia 30. La pagina es HTML estatico y no puede importar la constante, asi
+   que el suite hace de puente: si alguien cambia TRIAL_DAYS_PROGRAMA y no el
+   texto, esto falla antes del deploy en vez de fallar frente a la persona.
+───────────────────────────────────────────────────────────────────────── */
+const trialSrc = await readFile(new URL('../src/lib/trial.js', import.meta.url), 'utf8')
+const diasPrograma = (trialSrc.match(/TRIAL_DAYS_PROGRAMA = (\d+)/) || [])[1]
+ok('la constante del programa existe y es un numero', /^\d+$/.test(diasPrograma || ''), true)
+
+const diasEnPagina = [...pagina.matchAll(/(\d+)\s*d[ií]as/g)].map(m => m[1])
+ok('la pagina dice cuanto dura el acceso', diasEnPagina.length > 0, true)
+ok('y no dice ningun numero distinto al que da la cuenta',
+   diasEnPagina.filter(d => d !== diasPrograma), [])
+
 /* ── 15. La pantalla de registro promete lo que la cuenta da ────────────
    El invitado llega con ?p=primeros, la cuenta se crea con 30 dias y la
    pantalla decia "Probar gratis por 7 dias". La promesa se rompia en el
