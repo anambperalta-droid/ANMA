@@ -223,7 +223,12 @@ export default function PortalProveedor() {
         {products.length > 0 && (
           <div className="pp-card" style={{ background: '#fff', border: '1.5px solid #F3D9C4', borderRadius: 14, padding: '14px 16px', marginBottom: 12, boxShadow: '0 2px 10px rgba(242,118,46,.06)' }}>
             <div style={{ fontSize: 10, fontWeight: 800, color: '#F2762E', textTransform: 'uppercase', letterSpacing: '.8px', marginBottom: 10 }}>Resumen del pedido</div>
-            <div style={{ display: 'grid', gridTemplateColumns: data.paymentTerm || data.leadTime ? 'repeat(2,1fr)' : 'repeat(2,1fr)', gap: 10 }}>
+            {/* auto-fit con minmax(min(...)) y no 'repeat(2,1fr)': 1fr no baja del
+                    contenido de la columna, asi que en un telefono las dos tarjetas
+                    no entraban y empujaban TODA la pagina a lo ancho (el texto del
+                    encabezado quedaba cortado, no solo este bloque). Asi se apilan.
+                    El ternario anterior devolvia lo mismo en las dos ramas. */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,190px),1fr))', gap: 10 }}>
               <div style={{ background: 'linear-gradient(135deg,#FBF4EC,#FCE9DC)', borderRadius: 10, padding: '12px 14px' }}>
                 <div style={{ fontSize: 10, fontWeight: 700, color: '#D4521E', textTransform: 'uppercase', letterSpacing: '.5px' }}>Monto estimado</div>
                 <div style={{ fontSize: 22, fontWeight: 800, color: '#2A1810', fontFamily: "'Inter',sans-serif", letterSpacing: '-.5px', lineHeight: 1.15, marginTop: 3 }}>{fmt(totalValue)}</div>
