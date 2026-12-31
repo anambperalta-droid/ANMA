@@ -9,9 +9,9 @@
 //   node scripts/gen-schema-lab.mjs           -> reescribe el bloque
 //   node scripts/gen-schema-lab.mjs --check   -> falla si quedo desfasado
 //
-// A diferencia de /primeros, esta pagina NO tiene preguntas frecuentes, asi
-// que no emite FAQPage: solo el HowTo de los tres pasos. Si algun dia se le
-// agregan <details>, hay que volver a emitirlo aca.
+// Emite FAQPage (las preguntas visibles) y HowTo (los tres pasos). Los dos
+// salen del HTML: si una pregunta se reescribe y nadie corre esto, --check
+// falla y el suite tambien.
 
 import fs from 'node:fs/promises'
 import path from 'node:path'
@@ -31,20 +31,27 @@ const limpiar = (html) => html
   .replace(/\s+/g, ' ').trim()
 
 export function derivar(html) {
+  const faq = [...html.matchAll(/<details>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g)]
+    .map(([, q, a]) => ({ '@type': 'Question', name: limpiar(q),
+      acceptedAnswer: { '@type': 'Answer', text: limpiar(a) } }))
+
   const bloquePasos = html.match(/<div class="pasos">([\s\S]*?)<\/div>\s*<\/div>\s*<\/section>/)
   const pasos = [...(bloquePasos?.[1] || '').matchAll(/<h3 class="h3">([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)]
     .map(([, titulo, texto], i) => ({ '@type': 'HowToStep', position: i + 1,
       name: limpiar(titulo), text: limpiar(texto), url: `${URL_BASE}#como` }))
 
+  if (faq.length < 3) throw new Error('No encontre las preguntas en lab.html')
   if (pasos.length !== 3) throw new Error(`Esperaba 3 pasos, encontre ${pasos.length}`)
 
   return [
+    { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'es-AR',
+      url: URL_BASE, mainEntity: faq },
     { '@context': 'https://schema.org', '@type': 'HowTo', inLanguage: 'es-AR',
-      name: 'Como sumarse a ANMA Lab',
+      name: 'Como participar de ANMA LAB',
       description: 'Los tres pasos para participar del programa de prueba de '
-        + 'ANMA Hub: sumarse, explorar la aplicacion en el propio negocio y '
-        + 'compartir la experiencia.',
-      url: `${URL_BASE}#como`, step: pasos },
+        + 'ANMA Hub: sumarse, poner la aplicacion a trabajar en el propio '
+        + 'negocio y compartir la experiencia.',
+      totalTime: 'P30D', url: `${URL_BASE}#como`, step: pasos },
   ]
 }
 
@@ -75,7 +82,7 @@ async function main() {
     console.log('\u2713 El schema de /lab coincide con el texto visible.')
   } else {
     await fs.writeFile(ARCHIVO, salida)
-    console.log('\u2713 Schema regenerado: 3 pasos.')
+    console.log(`\u2713 Schema regenerado: ${derivar(html)[0].mainEntity.length} preguntas y 3 pasos.`)
   }
 }
 

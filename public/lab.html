@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ANMA Lab — Probá ANMA Hub en tu negocio</title>
-<meta name="description" content="Estamos abriendo ANMA Hub a sus primeros usuarios: 30 días de acceso gratuito. Buscamos emprendedores y pequeños negocios que quieran probar la aplicación de gestión, explorar sus herramientas y compartir su experiencia.">
+<title>ANMA LAB | Probá gratis ANMA Hub en tu negocio</title>
+<meta name="description" content="Sumate a ANMA LAB y probá gratis nuestra app de gestión para emprendedores y pequeños negocios. Organizá clientes, productos, pedidos y cobros.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://anmahub.com/lab">
 <link rel="alternate" hreflang="es-AR" href="https://anmahub.com/lab">
 <link rel="alternate" hreflang="x-default" href="https://anmahub.com/lab">
-<meta property="og:title" content="ANMA Lab — Tu negocio, a tu manera">
-<meta property="og:description" content="30 días de acceso gratuito a ANMA Hub. Probá la aplicación con tu propio negocio y contanos qué podríamos mejorar.">
+<meta property="og:title" content="ANMA LAB | Probá gratis ANMA Hub en tu negocio">
+<meta property="og:description" content="Estamos invitando a emprendedores y pequeños negocios a probar ANMA Hub gratis: organizá clientes, productos, pedidos y cobros, y contanos tu experiencia.">
 <meta property="og:url" content="https://anmahub.com/lab">
 <meta property="og:image" content="https://anmahub.com/og-image.png">
 <meta property="og:type" content="website">
@@ -22,8 +22,7 @@
 @font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/poppins-600-anmahub.woff2) format('woff2');unicode-range:U+20,U+41,U+48,U+4D-4E,U+62,U+75}
 
 :root{
-  /* Los mismos tokens de la landing: esto tiene que leerse como la misma casa,
-     aunque el mensaje sea otro. */
+  /* Los mismos tokens de la landing: esto tiene que leerse como la misma casa. */
   --crema:#F5EFE4; --papel:#fff; --lila:#F1EBFD; --lila-2:#DECDFC;
   --violeta:#652BDF; --violeta-700:#4718AE; --violeta-900:#360C72; --violeta-950:#2B0A60;
   --violeta-50:#EFE7FE; --violeta-300:#B59BF5;
@@ -49,47 +48,50 @@ button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:1140px;margin:0 auto;padding:0 18px}
 section{padding:54px 0}
 h1,h2,h3{color:var(--txt);line-height:1.1;letter-spacing:normal;text-wrap:balance}
-.h1{font-size:clamp(31px,3.8vw + 9px,49px);font-weight:800;margin:0 0 16px}
-.h1 em{font-style:normal;color:var(--violeta-700)}
-.h2{font-size:clamp(25px,2.1vw + 15px,37px);font-weight:800;margin:0 0 12px}
+.h1{font-size:clamp(34px,4.6vw + 10px,58px);font-weight:800;margin:0 0 18px;letter-spacing:-.5px}
+.h1 em{font-style:normal;color:var(--violeta-700);display:block}
+.h2{font-size:clamp(26px,2.4vw + 15px,40px);font-weight:800;margin:0 0 12px}
 .h2 em{font-style:normal;color:var(--violeta-700)}
-.h3{font-size:18px;font-weight:700;margin:0 0 6px}
+.h3{font-size:17px;font-weight:700;margin:0 0 6px}
 .lead{font-size:17px;line-height:1.55;color:var(--txt-2);max-width:56ch}
 .center{text-align:center;margin-left:auto;margin-right:auto}
 
 /* ── Etiquetas de sección ─────────────────────────────────────────────── */
 .ceja{display:inline-flex;align-items:center;gap:8px;background:var(--amarillo);color:#3A2E02;border-radius:var(--r-pill);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;padding:6px 13px;margin-bottom:13px}
 .ceja-clara{background:#fff;color:var(--violeta-700);border:1px solid var(--lila-2)}
+.ceja-oscura{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.22)}
 .ceja .pt{width:7px;height:7px;border-radius:50%;background:var(--verde-700)}
 
 /* ── Botones ──────────────────────────────────────────────────────────── */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:none;border-radius:14px;padding:15px 26px;font-weight:700;font-size:15.5px;cursor:pointer;text-align:center;line-height:1.2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:none;border-radius:14px;padding:16px 28px;font-weight:700;font-size:16px;cursor:pointer;text-align:center;line-height:1.2;transition:background .15s,box-shadow .15s,transform .15s}
 .btn-go{background:var(--verde-700);color:#fff;box-shadow:0 6px 20px rgba(11,125,89,.28)}
-.btn-go:hover{background:var(--verde-900);box-shadow:0 10px 28px rgba(11,125,89,.4)}
+.btn-go:hover{background:var(--verde-900);box-shadow:0 12px 30px rgba(11,125,89,.4);transform:translateY(-1px)}
 .btn-go svg{width:16px;height:16px;flex-shrink:0}
 .btn-linea{background:transparent;color:var(--txt);border:1.5px solid var(--borde-2)}
-.btn-linea:hover{background:#fff}
+.btn-linea:hover{background:#fff;border-color:var(--violeta)}
 .btn-wa{background:#0B7D59;color:#fff;width:100%}
 .btn-wa:hover{background:var(--verde-900)}
 
 /* ── Barra de arriba ──────────────────────────────────────────────────── */
 .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--borde)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px}
-.marca{display:flex;align-items:center;gap:9px;font-family:'Poppins',sans-serif;font-weight:600;font-size:14px;color:var(--txt)}
+.marca{display:flex;align-items:center;gap:9px;font-family:'Poppins',sans-serif;font-weight:600;font-size:14px;color:var(--txt);min-height:44px}
 .marca img{width:28px;height:28px}
 .marca .lab{background:var(--violeta-700);color:#fff;font-family:var(--sans);font-size:10px;font-weight:800;letter-spacing:1.4px;padding:3px 7px;border-radius:5px}
 .nav-links{display:none;gap:26px;font-size:14px;font-weight:500;color:var(--txt-2)}
+.nav-links a{padding:11px 0}
 .nav-links a:hover{color:var(--txt)}
 .nav .btn{padding:12px 16px;min-height:44px;font-size:13px;border-radius:11px}
 
 /* ── Arriba de todo ───────────────────────────────────────────────────── */
-.hero{background:var(--lila-2);padding:34px 0 46px;border-bottom:1px solid var(--borde)}
-.hero-grid{display:grid;gap:30px}
-.hero-ctas{display:flex;flex-direction:column;gap:12px;margin:22px 0 14px}
+.hero{background:var(--lila-2);padding:36px 0 50px;border-bottom:1px solid var(--borde)}
+.hero-grid{display:grid;gap:34px}
+.hero .lead{font-size:17.5px;max-width:52ch}
+.hero-ctas{display:flex;flex-direction:column;gap:12px;margin:26px 0 16px}
 /* align-items:center centra el tilde contra el bloque entero: cuando el
    texto pasa a dos lineas en mobile, queda flotando en el medio. */
-.sello{font-size:13px;font-weight:600;color:var(--violeta-700);display:inline-flex;align-items:flex-start;gap:7px}
-.sello svg{width:14px;height:14px;flex-shrink:0;margin-top:3px}
+.sello{font-size:13.5px;font-weight:600;color:var(--violeta-700);display:inline-flex;align-items:flex-start;gap:7px}
+.sello svg{width:15px;height:15px;flex-shrink:0;margin-top:3px}
 
 /* La captura, dentro de un marco de navegador para que se lea como producto. */
 .marco{background:#fff;border:1px solid var(--borde);border-radius:16px;overflow:hidden;box-shadow:var(--sh-float)}
@@ -97,91 +99,150 @@ h1,h2,h3{color:var(--txt);line-height:1.1;letter-spacing:normal;text-wrap:balanc
 .marco-barra i{width:8px;height:8px;border-radius:50%;background:var(--borde-2);display:block}
 .marco-url{margin-left:8px;font-size:10.5px;color:var(--txt-3);background:#fff;border:1px solid var(--borde);border-radius:var(--r-pill);padding:3px 10px}
 .marco img{width:100%;height:auto;aspect-ratio:1877/867;object-fit:cover;object-position:left top}
+/* En el hero la captura manda: se sale del ancho de la columna hacia afuera. */
+.hero .marco{box-shadow:0 34px 80px -28px rgba(34,20,51,.5)}
 
-/* ── Las herramientas, en tiles ───────────────────────────────────────── */
-.tiles{display:grid;gap:13px;margin-top:28px}
-.tile{background:#fff;border:1px solid var(--borde);border-radius:var(--r-card);padding:20px;box-shadow:var(--sh-card);display:flex;align-items:center;gap:13px}
-.tile-ico{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--violeta-50);color:var(--violeta-700)}
-.tile-ico svg{width:20px;height:20px}
-.tile b{font-size:15px;color:var(--txt);font-weight:700;line-height:1.3}
+/* ── Las herramientas ─────────────────────────────────────────────────── */
+.tiles{display:grid;gap:14px;margin-top:30px}
+.tile{background:#fff;border:1px solid var(--borde);border-radius:var(--r-card);padding:22px;box-shadow:var(--sh-card);transition:transform .15s,box-shadow .15s,border-color .15s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 1px 2px rgba(34,20,51,.05),0 22px 44px -18px rgba(34,20,51,.3);border-color:var(--lila-2)}
+.tile-ico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--violeta-50);color:var(--violeta-700);margin-bottom:14px}
+.tile-ico svg{width:21px;height:21px}
+.tile p{font-size:14.5px;line-height:1.55;color:var(--txt-2)}
 .tile:nth-child(2) .tile-ico{background:#E4F6EE;color:var(--verde-700)}
 .tile:nth-child(3) .tile-ico{background:#FDF3D6;color:#7A5C05}
+.tile:nth-child(4) .tile-ico{background:var(--violeta-50);color:var(--violeta-700)}
 .tile:nth-child(5) .tile-ico{background:#E4F6EE;color:var(--verde-700)}
-.tile:nth-child(6) .tile-ico{background:#FDF3D6;color:#7A5C05}
+/* La sexta no es una funcion mas: es "y ademas". Por eso pesa distinto. */
+.tile-mas{background:var(--violeta-900);border-color:var(--violeta-900)}
+.tile-mas:hover{border-color:var(--violeta-700)}
+.tile-mas .h3{color:#fff}
+.tile-mas p{color:var(--lila-txt)}
+.tile-mas .tile-ico{background:rgba(255,255,255,.14);color:var(--amarillo)}
+
+/* ── ANMA por dentro ──────────────────────────────────────────────────── */
+.dentro{background:var(--lila);border-top:1px solid var(--borde);border-bottom:1px solid var(--borde)}
+.vistas{display:grid;gap:40px;margin-top:34px}
+.vista{display:grid;gap:18px;align-items:center}
+.vista-txt .ceja{margin-bottom:10px}
+.vista-txt .h3{font-size:21px;margin-bottom:8px}
+.vista-txt p{font-size:15.5px;line-height:1.55;max-width:42ch}
 
 /* ── Los tres pasos ───────────────────────────────────────────────────── */
-.pasos{display:grid;gap:16px;margin-top:28px}
-.paso{background:#fff;border:1px solid var(--borde);border-radius:var(--r-card);padding:22px;box-shadow:var(--sh-card)}
-.paso-n{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:30px;padding:0 9px;border-radius:var(--r-pill);background:var(--violeta-50);color:var(--violeta-700);font-weight:800;font-size:13px;letter-spacing:.5px;margin-bottom:12px}
+.pasos{display:grid;gap:16px;margin-top:30px}
+.paso{background:#fff;border:1px solid var(--borde);border-radius:var(--r-card);padding:24px 22px;box-shadow:var(--sh-card)}
+.paso-n{display:block;font-size:34px;font-weight:800;line-height:1;color:var(--violeta);opacity:.3;margin-bottom:12px;letter-spacing:-1px}
 .paso p{font-size:14.5px;line-height:1.55}
 
-/* ── Bloque oscuro ────────────────────────────────────────────────────── */
+/* ── Bloques oscuros ──────────────────────────────────────────────────── */
 .oscuro{background:var(--violeta-900);color:var(--lila-txt)}
 .oscuro .h2{color:#fff}
 .oscuro .h2 em{color:var(--amarillo)}
 .oscuro .lead{color:var(--lila-txt)}
 
+/* ── Invitacion: fotos + beneficios ───────────────────────────────────── */
+.invit-grid{display:grid;gap:34px}
+/* Las proporciones ya vienen recortadas en el archivo (3:2 y 1:1), asi que
+   height:auto no mueve nada al cargar: el alto sale de los atributos. */
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.fotos figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--borde);box-shadow:var(--sh-card);line-height:0}
+.fotos figure:first-child{grid-column:1/-1}
+.fotos img{width:100%;height:auto;display:block}
+.benes{display:grid;gap:14px;margin-top:28px}
+.bene{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:18px 20px;display:flex;gap:13px;align-items:flex-start}
+.bene svg{width:20px;height:20px;flex-shrink:0;margin-top:2px;color:var(--verde-700)}
+.bene b{display:block;color:var(--txt);font-size:15px;margin-bottom:3px}
+.bene span{font-size:14px;line-height:1.5}
+
 /* ── El formulario ────────────────────────────────────────────────────── */
 .inscripcion{background:var(--violeta-50);border-top:1px solid var(--lila-2);border-bottom:1px solid var(--lila-2)}
-.form-grid{display:grid;gap:26px}
-.ficha{background:#fff;border:1px solid var(--borde);border-radius:var(--r-card);box-shadow:var(--sh-float);padding:24px 20px}
-.campos{display:grid;gap:15px}
+.form-grid{display:grid;gap:30px}
+.ficha{background:#fff;border:1px solid var(--borde);border-radius:var(--r-card);box-shadow:var(--sh-float);padding:26px 22px}
+.campos{display:grid;gap:17px}
 .campo{display:flex;flex-direction:column;gap:7px}
 .campo label{font-size:12.5px;font-weight:700;color:var(--txt)}
-.campo input,.campo select,.campo textarea{border:1.5px solid var(--borde-2);border-radius:11px;background:#FDFCFA;padding:12px 13px;font-size:15px;width:100%;min-height:46px}
+.campo input,.campo select,.campo textarea{border:1.5px solid var(--borde-2);border-radius:11px;background:#FDFCFA;padding:13px 14px;font-size:15px;width:100%;min-height:48px}
 .campo textarea{min-height:92px;resize:vertical;line-height:1.5}
 .campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--violeta);outline:none;box-shadow:0 0 0 3px var(--violeta-50)}
 .pista{font-size:11.5px;color:var(--txt-3);line-height:1.45}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;border:1.5px solid var(--borde-2);border-radius:var(--r-pill);padding:9px 14px;font-size:13px;cursor:pointer;background:#fff;color:var(--txt-2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;border:1.5px solid var(--borde-2);border-radius:var(--r-pill);padding:9px 15px;font-size:13.5px;cursor:pointer;background:#fff;color:var(--txt-2);transition:background .12s,border-color .12s}
 .chip input{width:15px;height:15px;accent-color:var(--violeta);margin:0;min-height:0}
+.chip:hover{border-color:var(--violeta-300)}
 .chip:has(input:checked){background:var(--violeta-50);border-color:var(--violeta);color:var(--violeta-700);font-weight:600}
 .lista{list-style:none;display:flex;flex-direction:column;gap:14px}
 .lista li{display:flex;gap:11px;font-size:15px;line-height:1.5}
 .lista svg{width:19px;height:19px;flex-shrink:0;margin-top:2px;color:var(--verde-700)}
 .lista b{color:var(--txt)}
-.consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.55;color:var(--txt-2);margin-top:18px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.55;color:var(--txt-2);margin-top:20px}
 .consent input{width:17px;height:17px;accent-color:var(--violeta);flex-shrink:0;margin-top:2px}
 .consent a{color:var(--violeta-700);text-decoration:underline}
 .trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.enviar{width:100%;margin-top:18px}
+.enviar{width:100%;margin-top:20px}
 .aviso{margin-top:14px;font-size:12px;color:var(--txt-3);text-align:center;line-height:1.5}
 .error{display:none;margin-top:14px;padding:13px 15px;border-radius:11px;background:#FCECEC;border:1px solid #E8B9B9;color:#8A2B2B;font-size:13.5px;line-height:1.5}
 .error.ver{display:block}
 .listo{display:none}
 .listo.ver{display:block}
-.listo-ico{width:46px;height:46px;border-radius:50%;background:#E4F6EE;color:var(--verde-700);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
-.listo-ico svg{width:24px;height:24px}
+.listo-ico{width:48px;height:48px;border-radius:50%;background:#E4F6EE;color:var(--verde-700);display:flex;align-items:center;justify-content:center;margin-bottom:15px}
+.listo-ico svg{width:25px;height:25px}
 .listo p{font-size:14.5px;line-height:1.6;margin-bottom:16px}
+
+/* ── Preguntas ────────────────────────────────────────────────────────── */
+.faq{max-width:760px;margin-top:24px}
+.faq details{border-bottom:1px solid var(--borde-2);padding:4px 0}
+.faq summary{font-weight:700;color:var(--txt);cursor:pointer;font-size:16px;display:flex;gap:10px;align-items:flex-start;list-style:none;padding:15px 0;min-height:48px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:before{content:'+';color:var(--violeta);font-weight:800;flex-shrink:0;width:16px}
+.faq details[open] summary:before{content:'–'}
+.faq details p{font-size:15px;line-height:1.65;margin:0 0 15px;padding-left:26px}
+
+/* ── Cierre ───────────────────────────────────────────────────────────── */
+.cierre{background:var(--lila-2);border-top:1px solid var(--borde)}
 
 /* ── Pie ──────────────────────────────────────────────────────────────── */
 footer{background:var(--violeta-950);color:var(--lila-txt);padding:30px 0;font-size:13px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
-footer a{color:var(--lila-txt);text-decoration:underline;text-underline-offset:3px}
+footer a{color:var(--lila-txt);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0}
 footer a:hover{color:#fff}
 
 /* ── Pantallas grandes ────────────────────────────────────────────────── */
 @media(min-width:641px){
-  section{padding:66px 0}
-  .hero{padding:48px 0 60px}
+  section{padding:70px 0}
+  .hero{padding:52px 0 64px}
   .hero-ctas{flex-direction:row;align-items:center;flex-wrap:wrap}
-  .btn{padding:15px 30px}
   .tiles{grid-template-columns:1fr 1fr}
   .pasos{grid-template-columns:repeat(3,1fr)}
+  .benes{grid-template-columns:1fr 1fr}
   .campos{grid-template-columns:1fr 1fr}
   .campo.ancho{grid-column:1/-1}
-  .ficha{padding:30px 28px}
+  .ficha{padding:32px 30px}
+  .paso-n{font-size:40px}
 }
 @media(min-width:921px){
   .nav-links{display:flex}
-  .hero-grid{grid-template-columns:1.02fr .98fr;align-items:center;gap:44px}
+  .invit-grid{grid-template-columns:1fr 1fr;align-items:center;gap:48px}
+  /* En columna angosta dos beneficios por fila quedan apretados. */
+  .invit-grid .benes{grid-template-columns:1fr}
+  .hero-grid{grid-template-columns:.92fr 1.08fr;align-items:center;gap:46px}
   .tiles{grid-template-columns:repeat(3,1fr)}
-  .form-grid{grid-template-columns:.85fr 1.15fr;align-items:start;gap:44px}
+  .form-grid{grid-template-columns:.85fr 1.15fr;align-items:start;gap:46px}
+  .vista{grid-template-columns:1.25fr .75fr;gap:40px}
+  /* Alternado: la segunda vista pone la captura a la derecha. */
+  .vista:nth-child(even){grid-template-columns:.75fr 1.25fr}
+  .vista:nth-child(even) .vista-img{order:2}
+  .vista:nth-child(even) .vista-txt{order:1}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,.tile{transition:none}
+  .btn-go:hover,.tile:hover{transform:none}
 }
 </style>
 <!-- schema:lab -->
 <!-- Generado por scripts/gen-schema-lab.mjs desde el texto visible. No editar a mano. -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"es-AR","name":"Como sumarse a ANMA Lab","description":"Los tres pasos para participar del programa de prueba de ANMA Hub: sumarse, explorar la aplicacion en el propio negocio y compartir la experiencia.","url":"https://anmahub.com/lab#como","step":[{"@type":"HowToStep","position":1,"name":"Sumate","text":"Completá un formulario breve para contarnos sobre tu negocio.","url":"https://anmahub.com/lab#como"},{"@type":"HowToStep","position":2,"name":"Explorá","text":"Accedé gratuitamente a ANMA Hub durante 30 días y conocé sus funcionalidades.","url":"https://anmahub.com/lab#como"},{"@type":"HowToStep","position":3,"name":"Compartí","text":"Contanos qué te gustó, qué mejorarías y qué necesitás para tu actividad.","url":"https://anmahub.com/lab#como"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"es-AR","url":"https://anmahub.com/lab","mainEntity":[{"@type":"Question","name":"¿Qué es ANMA LAB?","acceptedAnswer":{"@type":"Answer","text":"Es una iniciativa de ANMA Hub para que los primeros usuarios puedan probar la aplicación gratuitamente, utilizarla en sus negocios y compartir su experiencia."}},{"@type":"Question","name":"¿Para quién está pensado?","acceptedAnswer":{"@type":"Answer","text":"Para emprendedores, comercios y pequeños negocios que quieran organizar clientes, productos, pedidos y otras tareas de su actividad comercial."}},{"@type":"Question","name":"¿Necesito conocimientos técnicos?","acceptedAnswer":{"@type":"Answer","text":"No. ANMA Hub está diseñada para facilitar la gestión cotidiana de un negocio."}},{"@type":"Question","name":"¿Qué esperan de los participantes?","acceptedAnswer":{"@type":"Answer","text":"Que prueben las herramientas, intenten utilizarlas en su actividad y compartan qué les resultó útil y qué podría mejorarse."}},{"@type":"Question","name":"¿Participar tiene algún costo?","acceptedAnswer":{"@type":"Answer","text":"No. Son 30 días de acceso gratuito y no se solicita tarjeta, así que no hay renovación automática ni se genera ningún cargo al terminar. Si después querés seguir usando ANMA Hub, te contamos las condiciones: continuar es una decisión aparte y sin compromiso."}},{"@type":"Question","name":"¿Qué ocurre después de inscribirme?","acceptedAnswer":{"@type":"Answer","text":"Revisamos tu solicitud y nos ponemos en contacto por WhatsApp para explicarte cómo continuar y coordinar el inicio de tus 30 días."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"es-AR","name":"Como participar de ANMA LAB","description":"Los tres pasos para participar del programa de prueba de ANMA Hub: sumarse, poner la aplicacion a trabajar en el propio negocio y compartir la experiencia.","totalTime":"P30D","url":"https://anmahub.com/lab#como","step":[{"@type":"HowToStep","position":1,"name":"Sumate","text":"Contanos brevemente sobre tu negocio y qué te gustaría organizar con ANMA.","url":"https://anmahub.com/lab#como"},{"@type":"HowToStep","position":2,"name":"Ponela a trabajar","text":"Probá las herramientas disponibles e incorporalas a tus tareas diarias.","url":"https://anmahub.com/lab#como"},{"@type":"HowToStep","position":3,"name":"Compartí tu experiencia","text":"Contanos qué te resultó útil, qué mejorarías y qué necesitás para gestionar mejor tu negocio.","url":"https://anmahub.com/lab#como"}]}</script>
 <!-- /schema:lab -->
 </head>
 <body>
@@ -198,6 +259,8 @@ footer a:hover{color:#fff}
 <symbol id="i-carro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.6l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.3a1.6 1.6 0 0 0 1.6-1.3L21 7H6"/></symbol>
 <symbol id="i-plata" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="6" width="18.8" height="12" rx="2.2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.2 12h.01"/><path d="M17.8 12h.01"/></symbol>
 <symbol id="i-capas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.9 2.9 7.5 12 12.1l9.1-4.6z"/><path d="M2.9 12.4 12 17l9.1-4.6"/><path d="M2.9 16.9 12 21.5l9.1-4.6"/></symbol>
+<symbol id="i-charla" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 12.6a7.6 7.6 0 0 1-8.2 7.6 8.4 8.4 0 0 1-3.2-.7L3.6 21l1.6-5a7.6 7.6 0 0 1-.7-3.2 7.6 7.6 0 0 1 7.6-8.2h.5a7.6 7.6 0 0 1 7.8 7.8z"/></symbol>
+<symbol id="i-chispa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.3 6 6 2.3-6 2.3-2.3 6-2.3-6-6-2.3 6-2.3z"/></symbol>
 <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2.05 22l5.3-1.38a9.87 9.87 0 0 0 4.69 1.19h.01c5.45 0 9.89-4.44 9.9-9.9a9.82 9.82 0 0 0-2.9-7A9.82 9.82 0 0 0 12.04 2zm0 18.03h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.03-.2-.31a8.17 8.17 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.26.86 5.82 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.24 8.21zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.1-.5.11-.11.25-.29.37-.44.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.22-.17-.47-.29z"/></symbol>
 </defs></svg>
 
@@ -208,9 +271,11 @@ footer a:hover{color:#fff}
       <img src="/logo-mark.svg" alt="" width="28" height="28">
       ANMA <span class="lab">LAB</span>
     </a>
-    <nav class="nav-links" aria-label="Secciones">
-      <a href="#probar">Qué vas a probar</a>
-      <a href="#como">Cómo funciona</a>
+    <nav class="nav-links" aria-label="Secciones de la página">
+      <a href="#propuesta">Qué incluye</a>
+      <a href="#dentro">Por dentro</a>
+      <a href="#como">Cómo participar</a>
+      <a href="#preguntas">Preguntas</a>
     </nav>
     <a href="#sumarme" class="btn btn-go">Quiero probar ANMA</a>
   </div>
@@ -218,20 +283,20 @@ footer a:hover{color:#fff}
 
 <main id="contenido">
 
-<!-- ARRIBA DE TODO -->
+<!-- 1 · HERO -->
 <section id="top" class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="ceja ceja-clara"><span class="pt"></span> ANMA Lab</span>
-      <h1 class="h1">Tu negocio, a tu manera. <em>Ayudanos a hacerlo posible.</em></h1>
-      <p class="lead">Estamos abriendo ANMA Hub a sus primeros usuarios. Buscamos emprendedores y pequeños negocios que quieran probar gratuitamente nuestra aplicación de gestión, explorar sus herramientas y compartir su experiencia.</p>
+      <span class="ceja ceja-clara"><span class="pt"></span> ANMA LAB</span>
+      <h1 class="h1">Tu negocio, a tu manera. <em>Ahora es tu turno de probarlo.</em></h1>
+      <p class="lead">Estamos invitando a emprendedores y pequeños negocios a probar ANMA Hub gratis. Incorporá sus herramientas a tu actividad diaria, organizá tus operaciones y compartí tu experiencia para ayudarnos a seguir mejorando.</p>
 
       <div class="hero-ctas">
-        <a href="#sumarme" class="btn btn-go">Quiero probar ANMA <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
-        <a href="#probar" class="btn btn-linea">Ver qué incluye</a>
+        <a href="#sumarme" class="btn btn-go">Quiero probar ANMA gratis <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+        <a href="#como" class="btn btn-linea">Ver cómo funciona</a>
       </div>
 
-      <span class="sello"><svg aria-hidden="true"><use href="#i-check"/></svg> 30 días de acceso gratuito para participantes seleccionados</span>
+      <span class="sello"><svg aria-hidden="true"><use href="#i-check"/></svg> 30 días de acceso gratuito para participantes de ANMA LAB</span>
     </div>
 
     <div>
@@ -240,97 +305,206 @@ footer a:hover{color:#fff}
           <i></i><i></i><i></i>
           <span class="marco-url">anmahub.com/app</span>
         </div>
-        <img src="/screens/dashboard.webp" width="1877" height="867" alt="Panel de ANMA Hub: facturado, cobrado, ticket promedio, el gráfico de ingresos del mes y los últimos presupuestos." loading="eager" decoding="async">
+        <img src="/screens/dashboard.webp" width="1877" height="867" alt="Panel principal de ANMA Hub con las ventas del mes, el total cobrado, el ticket promedio, el gráfico de ingresos y los últimos presupuestos cargados." loading="eager" decoding="async" fetchpriority="high">
       </div>
     </div>
   </div>
 </section>
 
-<!-- QUÉ VAS A PROBAR -->
-<section id="probar">
+<!-- 2 · LA PROPUESTA -->
+<section id="propuesta">
   <div class="wrap">
-    <div class="center" style="max-width:660px">
+    <div class="center" style="max-width:700px">
       <span class="ceja">La propuesta</span>
-      <h2 class="h2">Probá ANMA <em>con tu propio negocio</em>.</h2>
-      <p class="lead center">No queremos que simplemente conozcas la aplicación. Queremos que la uses, descubras qué te resulta útil y nos cuentes qué podríamos mejorar.</p>
+      <h2 class="h2">Tu negocio tiene su forma de funcionar. <em>ANMA se adapta a vos.</em></h2>
+      <p class="lead center">Probá ANMA Hub con las tareas reales de tu negocio. Organizá la información comercial, gestioná tus operaciones y descubrí qué herramientas te resultan más útiles.</p>
     </div>
-
-    <p class="lead center" style="margin-top:30px;font-weight:600;color:var(--txt)">Con ANMA Hub podés explorar herramientas para:</p>
 
     <div class="tiles">
-      <div class="tile">
+      <article class="tile">
         <span class="tile-ico" aria-hidden="true"><svg><use href="#i-users"/></svg></span>
-        <b>Gestionar clientes</b>
-      </div>
-      <div class="tile">
+        <h3 class="h3">Gestioná tus clientes</h3>
+        <p>Organizá tus contactos y mantené su información comercial en un mismo lugar.</p>
+      </article>
+      <article class="tile">
         <span class="tile-ico" aria-hidden="true"><svg><use href="#i-caja"/></svg></span>
-        <b>Organizar productos</b>
-      </div>
-      <div class="tile">
+        <h3 class="h3">Organizá tus productos</h3>
+        <p>Gestioná tu catálogo, precios y datos de tus productos.</p>
+      </article>
+      <article class="tile">
         <span class="tile-ico" aria-hidden="true"><svg><use href="#i-doc"/></svg></span>
-        <b>Preparar presupuestos</b>
-      </div>
-      <div class="tile">
+        <h3 class="h3">Prepará presupuestos</h3>
+        <p>Creá presupuestos y compartilos con tus clientes.</p>
+      </article>
+      <article class="tile">
         <span class="tile-ico" aria-hidden="true"><svg><use href="#i-carro"/></svg></span>
-        <b>Dar seguimiento a pedidos</b>
-      </div>
-      <div class="tile">
+        <h3 class="h3">Seguí tus pedidos</h3>
+        <p>Registrá tus pedidos y consultá el estado de cada operación.</p>
+      </article>
+      <article class="tile">
         <span class="tile-ico" aria-hidden="true"><svg><use href="#i-plata"/></svg></span>
-        <b>Consultar cobros</b>
-      </div>
-      <div class="tile">
+        <h3 class="h3">Consultá tus cobros</h3>
+        <p>Revisá los pagos registrados y los importes pendientes.</p>
+      </article>
+      <article class="tile tile-mas">
         <span class="tile-ico" aria-hidden="true"><svg><use href="#i-capas"/></svg></span>
-        <b>Gestionar otras áreas de tu actividad</b>
-      </div>
+        <h3 class="h3">Explorá más herramientas</h3>
+        <p>Descubrí las opciones de stock, compras y entregas según las necesidades de tu negocio.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- CÓMO FUNCIONA -->
+<!-- 3 · ANMA POR DENTRO -->
+<section id="dentro" class="dentro">
+  <div class="wrap">
+    <div class="center" style="max-width:660px">
+      <span class="ceja">Conocé la experiencia</span>
+      <h2 class="h2">Así se ve tener <em>todo más organizado</em>.</h2>
+      <p class="lead center">Desde tus productos hasta tus pedidos y cobros, ANMA Hub reúne la información que necesitás para gestionar tu actividad.</p>
+    </div>
+
+    <div class="vistas">
+      <article class="vista">
+        <div class="vista-img">
+          <div class="marco">
+            <div class="marco-barra"><i></i><i></i><i></i><span class="marco-url">anmahub.com/app/catalogo</span></div>
+            <img src="/screens/productos.webp" width="1877" height="867" alt="Catálogo de ANMA Hub: la lista de productos con su costo, el precio de venta y el margen de cada uno calculado en vivo." loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="vista-txt">
+          <span class="ceja ceja-clara">Productos</span>
+          <h3 class="h3">Tu catálogo, con el margen a la vista.</h3>
+          <p>Los precios y los datos de cada producto en un solo lugar, sin tener que abrir una planilla aparte.</p>
+        </div>
+      </article>
+
+      <article class="vista">
+        <div class="vista-img">
+          <div class="marco">
+            <div class="marco-barra"><i></i><i></i><i></i><span class="marco-url">anmahub.com/app/pedido</span></div>
+            <img src="/screens/presupuesto.webp" width="1877" height="867" alt="Carga de un pedido en ANMA Hub: los productos elegidos con sus cantidades, el total del pedido y el paso siguiente del proceso." loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="vista-txt">
+          <span class="ceja ceja-clara">Pedidos</span>
+          <h3 class="h3">Cada operación con su información y su seguimiento.</h3>
+          <p>Cargás el pedido, queda registrado con su estado, y después sabés en qué quedó cada uno.</p>
+        </div>
+      </article>
+
+      <article class="vista">
+        <div class="vista-img">
+          <div class="marco">
+            <div class="marco-barra"><i></i><i></i><i></i><span class="marco-url">anmahub.com/app/dashboard</span></div>
+            <img src="/screens/dashboard.webp" width="1877" height="867" alt="Panel principal de ANMA Hub con las ventas del mes, lo cobrado, el ticket promedio y el estado de los pedidos." loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="vista-txt">
+          <span class="ceja ceja-clara">Tu negocio</span>
+          <h3 class="h3">Ventas, cobros e indicadores en un panel.</h3>
+          <p>Lo que se vendió, lo que entró y lo que falta cobrar, sin tener que sumarlo a mano.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="center" style="margin-top:38px">
+      <a href="#sumarme" class="btn btn-go">Quiero probarlo en mi negocio <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · CÓMO PARTICIPAR -->
 <section id="como">
   <div class="wrap">
-    <div class="center" style="max-width:620px">
-      <span class="ceja">El recorrido</span>
+    <div class="center" style="max-width:640px">
+      <span class="ceja">Así funciona</span>
       <h2 class="h2">Vos probás. <em>ANMA evoluciona.</em></h2>
+      <p class="lead center">Queremos conocer cómo funciona ANMA en negocios reales y qué podemos mejorar a partir de tu experiencia.</p>
     </div>
     <div class="pasos">
-      <div class="paso">
-        <span class="paso-n">01</span>
+      <article class="paso">
+        <span class="paso-n" aria-hidden="true">01</span>
         <h3 class="h3">Sumate</h3>
-        <p>Completá un formulario breve para contarnos sobre tu negocio.</p>
-      </div>
-      <div class="paso">
-        <span class="paso-n">02</span>
-        <h3 class="h3">Explorá</h3>
-        <p>Accedé gratuitamente a ANMA Hub durante 30 días y conocé sus funcionalidades.</p>
-      </div>
-      <div class="paso">
-        <span class="paso-n">03</span>
-        <h3 class="h3">Compartí</h3>
-        <p>Contanos qué te gustó, qué mejorarías y qué necesitás para tu actividad.</p>
-      </div>
+        <p>Contanos brevemente sobre tu negocio y qué te gustaría organizar con ANMA.</p>
+      </article>
+      <article class="paso">
+        <span class="paso-n" aria-hidden="true">02</span>
+        <h3 class="h3">Ponela a trabajar</h3>
+        <p>Probá las herramientas disponibles e incorporalas a tus tareas diarias.</p>
+      </article>
+      <article class="paso">
+        <span class="paso-n" aria-hidden="true">03</span>
+        <h3 class="h3">Compartí tu experiencia</h3>
+        <p>Contanos qué te resultó útil, qué mejorarías y qué necesitás para gestionar mejor tu negocio.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- POR QUÉ -->
-<section class="oscuro">
-  <div class="wrap center" style="max-width:680px">
-    <span class="ceja">Para qué</span>
-    <h2 class="h2">Una experiencia para <em>construir algo mejor</em>.</h2>
-    <p class="lead center">Tu participación nos ayuda a entender cómo funciona ANMA en negocios reales. A cambio, vas a poder conocer la aplicación, probar sus herramientas y compartir tus sugerencias directamente con nosotros.</p>
-    <a href="#sumarme" class="btn btn-go" style="margin-top:28px">Quiero probar ANMA <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+<!-- 6 · INVITACIÓN A PARTICIPAR -->
+<section id="invitacion">
+  <div class="wrap invit-grid">
+    <div>
+      <span class="ceja">Primeros usuarios</span>
+      <h2 class="h2">Probá ANMA <em>en tu negocio</em>.</h2>
+      <p class="lead">Si tenés un emprendimiento, un comercio o un negocio chico y querés ordenar mejor tu actividad, nos gustaría que conozcas ANMA Hub. No necesitás conocimientos técnicos.</p>
+
+    <div class="benes">
+      <div class="bene">
+        <svg aria-hidden="true"><use href="#i-check"/></svg>
+        <span><b>Acceso gratuito</b>Probá ANMA Hub como participante de ANMA LAB.</span>
+      </div>
+      <div class="bene">
+        <svg aria-hidden="true"><use href="#i-capas"/></svg>
+        <span><b>Herramientas para tu negocio</b>Explorá funcionalidades para organizar clientes, productos, presupuestos, pedidos y cobros.</span>
+      </div>
+      <div class="bene">
+        <svg aria-hidden="true"><use href="#i-charla"/></svg>
+        <span><b>Tu opinión cuenta</b>Compartí sugerencias sobre las herramientas y la experiencia de uso.</span>
+      </div>
+      <div class="bene">
+        <svg aria-hidden="true"><use href="#i-chispa"/></svg>
+        <span><b>Participación directa</b>Tu experiencia nos ayuda a identificar oportunidades de mejora.</span>
+      </div>
+    </div>
+    </div>
+
+    <div class="fotos">
+      <figure>
+        <img src="/fotos/negocio-taller.webp" width="1200" height="800" loading="lazy" decoding="async"
+             alt="Una emprendedora prepara un envío de indumentaria en su taller, con el perchero de prendas y las cajas apiladas detrás.">
+      </figure>
+      <figure>
+        <img src="/fotos/negocio-pedido.webp" width="660" height="660" loading="lazy" decoding="async"
+             alt="Una caja de envío con su etiqueta, apoyada junto a una planilla de papel y una notebook sobre el escritorio.">
+      </figure>
+      <figure>
+        <img src="/fotos/negocio-envio.webp" width="660" height="660" loading="lazy" decoding="async"
+             alt="Alguien cierra con cinta la caja de un pedido de ropa, sentada en el piso entre las prendas que todavía faltan embalar.">
+      </figure>
+    </div>
   </div>
 </section>
 
-<!-- SUMARME -->
+<!-- 5 · PAUSA VIOLETA -->
+<section class="oscuro">
+  <div class="wrap center" style="max-width:700px">
+    <span class="ceja ceja-oscura">ANMA LAB</span>
+    <h2 class="h2">Lo que viene <em>también se construye con vos</em>.</h2>
+    <p class="lead center">Tu experiencia puede ayudarnos a hacer que ANMA sea cada vez más útil para negocios reales. Probala, incorporala a tu actividad y compartí tu mirada.</p>
+    <a href="#sumarme" class="btn btn-go" style="margin-top:30px">Quiero probar ANMA <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+  </div>
+</section>
+
+<!-- 7 · FORMULARIO -->
 <section id="sumarme" class="inscripcion">
   <div class="wrap form-grid">
     <div>
       <span class="ceja">Sumate</span>
       <h2 class="h2">Contanos sobre <em>tu negocio</em>.</h2>
-      <p class="lead">Un formulario breve. No hace falta ningún conocimiento técnico ni preparar nada de antemano.</p>
-      <ul class="lista" style="margin-top:22px">
+      <p class="lead">Un formulario breve para conocerte y entender cómo te gustaría utilizar ANMA.</p>
+      <ul class="lista" style="margin-top:24px">
         <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Te respondemos por WhatsApp dentro del día hábil.</span></li>
         <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Los lugares son limitados: cada participante recibe acompañamiento.</span></li>
         <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Tus datos se usan para contactarte por el programa, y para nada más.</span></li>
@@ -340,7 +514,7 @@ footer a:hover{color:#fff}
     <div class="ficha">
       <form id="form" novalidate>
         <h3 class="h3" style="font-size:21px;margin-bottom:5px">Quiero participar</h3>
-        <p class="pista" style="margin-bottom:18px">Los campos con * son los necesarios para contactarte.</p>
+        <p class="pista" style="margin-bottom:20px">Solo el nombre, el email y el WhatsApp son necesarios para contactarte.</p>
 
         <div class="campos">
           <div class="campo">
@@ -361,8 +535,8 @@ footer a:hover{color:#fff}
             <span class="pista">Con código de área.</span>
           </div>
           <div class="campo ancho">
-            <label for="f-rubro">¿Qué comercializás? *</label>
-            <select id="f-rubro" name="rubro" required>
+            <label for="f-rubro">Tipo de actividad</label>
+            <select id="f-rubro" name="rubro">
               <option value="">Elegí una opción</option>
               <option value="indumentaria">Indumentaria: ropa, calzado y accesorios</option>
               <option value="decoracion">Decoración, bazar y regalería</option>
@@ -373,17 +547,20 @@ footer a:hover{color:#fff}
             </select>
           </div>
           <div class="campo ancho">
-            <label id="lbl-org">¿Qué te gustaría explorar primero?</label>
+            <label id="lbl-org">¿Qué te gustaría organizar con ANMA?</label>
             <div class="chips" role="group" aria-labelledby="lbl-org">
-              <label class="chip"><input type="checkbox" name="interes" value="Pedidos y presupuestos"> Pedidos y presupuestos</label>
-              <label class="chip"><input type="checkbox" name="interes" value="Clientes y cobranzas"> Clientes y cobranzas</label>
-              <label class="chip"><input type="checkbox" name="interes" value="Mensajería de WhatsApp"> Mensajería de WhatsApp</label>
-              <label class="chip"><input type="checkbox" name="interes" value="Márgenes y rentabilidad"> Márgenes y rentabilidad</label>
+              <label class="chip"><input type="checkbox" name="interes" value="Clientes y contactos"> Clientes y contactos</label>
+              <label class="chip"><input type="checkbox" name="interes" value="Productos y stock" data-mini="stock"> Productos y stock</label>
+              <label class="chip"><input type="checkbox" name="interes" value="Presupuestos y pedidos"> Presupuestos y pedidos</label>
+              <label class="chip"><input type="checkbox" name="interes" value="Cobros"> Cobros</label>
+              <label class="chip"><input type="checkbox" name="interes" value="Compras y proveedores" data-mini="compras"> Compras y proveedores</label>
+              <label class="chip"><input type="checkbox" name="interes" value="Entregas" data-mini="entregas"> Entregas</label>
             </div>
           </div>
           <div class="campo ancho">
-            <label for="f-desafio">¿Qué es lo que más te complica hoy?</label>
+            <label for="f-desafio">¿Hay algo más que te gustaría contarnos?</label>
             <textarea id="f-desafio" name="desafio" maxlength="550" placeholder="Por ejemplo: tomo los pedidos por WhatsApp y después pierdo el rastro de las señas y de los saldos pendientes."></textarea>
+            <span class="pista">Contanos brevemente cómo organizás hoy tu negocio o qué te gustaría mejorar.</span>
           </div>
         </div>
 
@@ -397,15 +574,15 @@ footer a:hover{color:#fff}
           <span>Autorizo a ANMA a utilizar estos datos para contactarme por el programa. Podés consultar la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a>. *</span>
         </label>
 
-        <button type="submit" class="btn btn-go enviar" id="btn-enviar">Quiero probar ANMA</button>
+        <button type="submit" class="btn btn-go enviar" id="btn-enviar">Quiero probar ANMA gratis</button>
         <p class="aviso">No se solicita tarjeta ni se genera ningún cargo.</p>
         <div class="error" id="error" role="alert"></div>
       </form>
 
       <div class="listo" id="listo" role="status" aria-live="polite">
         <div class="listo-ico" aria-hidden="true"><svg><use href="#i-tilde"/></svg></div>
-        <h3 class="h3" style="font-size:21px">Recibimos tu solicitud.</h3>
-        <p id="listo-txt">Te escribimos por WhatsApp para coordinar el acceso. Si preferís adelantarte, el mensaje ya está redactado con tus datos.</p>
+        <h3 class="h3" style="font-size:21px">¡Gracias por querer ser parte de ANMA LAB!</h3>
+        <p id="listo-txt">Recibimos tu solicitud para participar en la experiencia de prueba. Nos pondremos en contacto con vos para contarte los próximos pasos.</p>
         <a class="btn btn-wa" id="btn-wa" href="#" target="_blank" rel="noopener">
           <svg aria-hidden="true" style="width:19px;height:19px"><use href="#i-wa"/></svg> Continuar por WhatsApp
         </a>
@@ -414,12 +591,57 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
+<!-- 8 · PREGUNTAS -->
+<section id="preguntas">
+  <div class="wrap">
+    <div class="center" style="max-width:620px">
+      <span class="ceja">Antes de sumarte</span>
+      <h2 class="h2">Todo lo que <em>necesitás saber</em>.</h2>
+    </div>
+    <div class="faq center">
+      <details>
+        <summary>¿Qué es ANMA LAB?</summary>
+        <p>Es una iniciativa de ANMA Hub para que los primeros usuarios puedan probar la aplicación gratuitamente, utilizarla en sus negocios y compartir su experiencia.</p>
+      </details>
+      <details>
+        <summary>¿Para quién está pensado?</summary>
+        <p>Para emprendedores, comercios y pequeños negocios que quieran organizar clientes, productos, pedidos y otras tareas de su actividad comercial.</p>
+      </details>
+      <details>
+        <summary>¿Necesito conocimientos técnicos?</summary>
+        <p>No. ANMA Hub está diseñada para facilitar la gestión cotidiana de un negocio.</p>
+      </details>
+      <details>
+        <summary>¿Qué esperan de los participantes?</summary>
+        <p>Que prueben las herramientas, intenten utilizarlas en su actividad y compartan qué les resultó útil y qué podría mejorarse.</p>
+      </details>
+      <details>
+        <summary>¿Participar tiene algún costo?</summary>
+        <p>No. Son 30 días de acceso gratuito y no se solicita tarjeta, así que no hay renovación automática ni se genera ningún cargo al terminar. Si después querés seguir usando ANMA Hub, te contamos las condiciones: continuar es una decisión aparte y sin compromiso.</p>
+      </details>
+      <details>
+        <summary>¿Qué ocurre después de inscribirme?</summary>
+        <p>Revisamos tu solicitud y nos ponemos en contacto por WhatsApp para explicarte cómo continuar y coordinar el inicio de tus 30 días.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · CIERRE -->
+<section class="cierre">
+  <div class="wrap center" style="max-width:640px">
+    <h2 class="h2">Tu negocio, a tu manera. <em>Empezá con ANMA.</em></h2>
+    <p class="lead center">Probá ANMA Hub con tu negocio, descubrí sus herramientas y ayudanos a seguir construyendo una experiencia cada vez más útil.</p>
+    <a href="#sumarme" class="btn btn-go" style="margin-top:28px">Quiero ser parte de ANMA LAB <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+  </div>
+</section>
+
 </main>
 
 <footer>
   <div class="wrap">
     <span>© <span id="y">2026</span> ANMA Hub · <a href="/">Ir al sitio</a> · <a href="/privacidad">Privacidad</a></span>
-    <span>¿Dudas sobre el programa?
+    <span>¿Dudas sobre ANMA LAB?
       <a href="mailto:holaanmahub@gmail.com">holaanmahub@gmail.com</a>
     </span>
   </div>
@@ -485,12 +707,17 @@ footer a:hover{color:#fff}
       : '';
     var desafio = val('f-desafio');
     var wa = waE164(val('f-wa'));
-    var intereses = [].slice.call(document.querySelectorAll('.chip input:checked')).map(function(i){ return i.value; });
+    var marcados = [].slice.call(document.querySelectorAll('.chip input:checked'));
+    var intereses = marcados.map(function(i){ return i.value; });
+    // Tres de los intereses corresponden a mini apps reales. Mandarlas deja
+    // el mail de la solicitud diciendo con que arrancaria, en vez de "la
+    // central sola" siempre. El servidor igual filtra contra su propia lista.
+    var miniapps = marcados.map(function(i){ return i.dataset.mini; })
+                           .filter(function(m){ return !!m; });
 
     if (!nombre) return fallar('Indicá tu nombre.', document.getElementById('f-nombre'));
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fallar('Revisá el email: el formato no es válido.', document.getElementById('f-email'));
     if (wa.replace(/\D/g,'').length < 13) return fallar('Revisá el WhatsApp: incluí el código de área, por ejemplo 11 1234 5678.', document.getElementById('f-wa'));
-    if (!rubro) return fallar('Indicá qué comercializás, para preparar tu acceso.', document.getElementById('f-rubro'));
     if (!document.getElementById('f-ok').checked) return fallar('Necesitamos tu autorización para escribirte.', document.getElementById('f-ok'));
 
     btn.disabled = true;
@@ -498,7 +725,7 @@ footer a:hover{color:#fff}
 
     var datos = {
       nombre: nombre, negocio: negocio, email: email, whatsapp: wa,
-      rubro: rubro, intereses: intereses, miniapps: [], desafio: desafio,
+      rubro: rubro, intereses: intereses, miniapps: miniapps, desafio: desafio,
       web: val('f-web')
     };
 
@@ -515,7 +742,7 @@ footer a:hover{color:#fff}
       // Que no se pierda: si el servidor falla, la persona igual puede
       // mandar lo mismo por WhatsApp sin volver a escribir nada.
       btn.disabled = false;
-      btn.textContent = 'Quiero probar ANMA';
+      btn.textContent = 'Quiero probar ANMA gratis';
       fallar((err && err.message ? err.message : 'No pudimos registrar tu solicitud') + '. Probá de nuevo o enviánosla por WhatsApp y la tomamos por ahí.');
       mostrarListo(nombre, negocio, rubroTxt, intereses, true);
     });
@@ -523,9 +750,9 @@ footer a:hover{color:#fff}
 
   function mostrarListo(nombre, negocio, rubro, intereses, falló){
     var msg = 'Hola, soy ' + nombre + (negocio ? ' de ' + negocio : '') +
-              '. Quiero participar en ANMA Lab y probar ANMA Hub en mi negocio.' +
-              (rubro ? ' Rubro: ' + rubro + '.' : '') +
-              (intereses.length ? ' Me gustaría explorar: ' + intereses.join(', ') + '.' : '');
+              '. Quiero participar en ANMA LAB y probar ANMA Hub en mi negocio.' +
+              (rubro ? ' Actividad: ' + rubro + '.' : '') +
+              (intereses.length ? ' Me gustaría organizar: ' + intereses.join(', ') + '.' : '');
     btnWa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
     var ico = document.querySelector('.listo-ico');
     var titulo = document.querySelector('#listo .h3');
@@ -536,8 +763,8 @@ footer a:hover{color:#fff}
     } else {
       // Puede venir de un intento que fallo: si no se repone el texto, el
       // segundo intento funciona y la pantalla igual dice que fallo.
-      titulo.textContent = 'Recibimos tu solicitud.';
-      listoTxt.textContent = 'Te escribimos por WhatsApp para coordinar el acceso. Si preferís adelantarte, el mensaje ya está redactado con tus datos.';
+      titulo.textContent = '¡Gracias por querer ser parte de ANMA LAB!';
+      listoTxt.textContent = 'Recibimos tu solicitud para participar en la experiencia de prueba. Nos pondremos en contacto con vos para contarte los próximos pasos.';
       if (ico) ico.style.display = '';
       form.style.display = 'none';
     }

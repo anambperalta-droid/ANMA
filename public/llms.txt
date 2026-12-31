@@ -34,7 +34,7 @@ Emprendedores y pymes de Argentina que hoy gestionan con Excel, cuadernos y chat
 - [Landing](https://anmahub.com/): qué es ANMA Hub, para quién, precios y preguntas frecuentes.
 - [Registro](https://anmahub.com/registro): prueba gratuita de 7 días, sin tarjeta de crédito.
 - [Precios](https://anmahub.com/pricing.md): planes en formato legible por máquinas.
-- [ANMA Lab](https://anmahub.com/lab): programa de prueba para los primeros usuarios. Emprendedores y pequeños comercios usan ANMA Hub gratuitamente sobre su propia operación y comparten su experiencia. Acceso para participantes seleccionados.
+- [ANMA LAB](https://anmahub.com/lab): programa para los primeros usuarios, distinto de la prueba comercial de 7 días. Emprendedores, comercios y pequeños negocios usan ANMA Hub **30 días sin cargo** sobre su operación real (clientes, productos, presupuestos, pedidos y cobros) y comparten su experiencia para mejorar la app. Se solicita por formulario y los lugares son limitados; no se pide tarjeta.
 - [Centro de recursos](https://anmahub.com/recursos/): índice de guías prácticas.
 
 ## Recursos y guías

@@ -316,13 +316,17 @@ const schemaEmbebido = [...pagina.matchAll(/<script type="application\/ld\+json"
   .map(m => JSON.parse(m[1]))
 ok('el schema dice exactamente lo que dice la pagina',
    JSON.stringify(schemaEmbebido) === JSON.stringify(schemaEsperado), true)
-ok('y son los tres pasos visibles', schemaEmbebido[0].step.length, 3)
+ok('con las preguntas visibles adentro',
+   schemaEmbebido[0].mainEntity.length, (pagina.match(/<summary>/g) || []).length)
+ok('y son los tres pasos visibles', schemaEmbebido[1].step.length, 3)
 
-/* Sin FAQPage a proposito: la pagina no tiene preguntas. Emitir uno seria
-   inventar texto que nadie lee en la pagina. */
-ok('no hay preguntas visibles', (pagina.match(/<summary>/g) || []).length, 0)
-ok('ni FAQPage en el schema',
-   schemaEmbebido.some(n => n['@type'] === 'FAQPage'), false)
+/* El rubro dejo de ser obligatorio para bajar la friccion del formulario.
+   Eso solo se sostiene si el servidor tambien lo tolera vacio: si alguien lo
+   vuelve requerido alla, la pagina deja pasar solicitudes que rebotan. */
+ok('el rubro no es obligatorio en la pagina',
+   /id="f-rubro"[^>]*\brequired\b/.test(pagina), false)
+ok('y el servidor solo lo valida si viene',
+   /if \(rubro && !RUBROS\.includes\(rubro\)\)/.test(endpoint), true)
 
 /* La pagina no habla de precio, y por eso no puede contradecir a la landing:
    ese fue el problema que tenia /primeros. Si algun dia se le agrega un monto,
@@ -346,6 +350,26 @@ ok('la pagina dice cuanto dura el acceso', diasEnPagina.length > 0, true)
 ok('y no dice ningun numero distinto al que da la cuenta',
    diasEnPagina.filter(d => d !== diasPrograma), [])
 
+/* ── 14c. Las imagenes que la pagina pide tienen que existir ──────────
+   Una ruta mal escrita no rompe nada: el navegador deja el hueco con el
+   texto alternativo y la pagina sigue andando. Nadie se entera hasta que
+   lo ve un visitante.
+────────────────────────────────────────────────────────────────── */
+const rutasImg = [...pagina.matchAll(/src="(\/(?:fotos|screens)\/[^"]+)"/g)].map(m => m[1])
+ok('la pagina referencia imagenes', rutasImg.length > 0, true)
+const faltanImg = []
+for (const r of rutasImg) {
+  try { await readFile(new URL('../public' + r, import.meta.url)) }
+  catch { faltanImg.push(r) }
+}
+ok('y todas existen en public', faltanImg, [])
+
+/* Sin width/height el navegador no reserva el lugar y la pagina salta
+   cuando cargan las fotos. */
+const imgsSinMedida = [...pagina.matchAll(/<img\s[^>]*src="\/(?:fotos|screens)\/[^"]+"[^>]*>/g)]
+  .map(m => m[0]).filter(t => !/width="\d+"/.test(t) || !/height="\d+"/.test(t))
+ok('y todas reservan su lugar', imgsSinMedida.length, 0)
+
 /* ── 15. La pantalla de registro promete lo que la cuenta da ────────────
    El invitado llega con ?p=primeros, la cuenta se crea con 30 dias y la
    pantalla decia "Probar gratis por 7 dias". La promesa se rompia en el
@@ -364,8 +388,10 @@ ok('el aviso de prueba vencida no dice un numero que puede ser falso',
    /prueba de 7 d[ií]as/.test(banner), false)
 ok('ni Mi cuenta', /despu[eé]s de los 7 d[ií]as/.test(cuenta), false)
 
+// Sin distinguir mayusculas: lo que se protege es que el programa este
+// nombrado, no como se escribe (hoy la marca va en versales, "ANMA LAB").
 ok('el nombre del programa esta en la pagina',
-   /ANMA Lab/.test(pagina), true)
+   /ANMA Lab/i.test(pagina), true)
 
 /* El id interno NO acompana al nombre: renombrarlo apaga el canal en
    silencio. Antes esto se verificaba mirando la pagina, pero la pagina ya
