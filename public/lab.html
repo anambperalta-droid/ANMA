@@ -21,224 +21,470 @@
 @font-face{font-family:'Figtree';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/figtree-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/poppins-600-anmahub.woff2) format('woff2');unicode-range:U+20,U+41,U+48,U+4D-4E,U+62,U+75}
 
+/* ═══════════════════════════════════════════════════════════════════════
+   ANMA LAB v2
+
+   Tres reglas que se aplican en todo el archivo:
+
+   1. GRILLA DE 4. Todo margen, padding, gap y alto minimo sale de las
+      variables --e*. No hay numeros sueltos. Las alturas de linea tambien
+      caen en la grilla (16 / 20 / 24 / 28), asi el texto apoya parejo.
+
+   2. LA FORMA DICE SI SE TOCA. La pastilla (999px) quedo reservada para
+      los controles que de verdad se tocan. Las etiquetas de seccion eran
+      pastillas rellenas y competian con los botones: ahora son rotulo.
+
+   3. UN SOLO VERDE. El verde macizo aparece unicamente en el boton
+      principal. Nada mas en la pagina lo usa de fondo.
+   ═══════════════════════════════════════════════════════════════════════ */
+
 :root{
-  /* Los mismos tokens de la landing: esto tiene que leerse como la misma casa. */
+  /* Color: igual que la pagina publicada, no se toco nada */
   --crema:#F5EFE4; --papel:#fff; --lila:#F1EBFD; --lila-2:#DECDFC;
   --violeta:#652BDF; --violeta-700:#4718AE; --violeta-900:#360C72; --violeta-950:#2B0A60;
+  /* Mismo violeta-950, en piezas: rgba() no acepta un var() con el # adentro
+     y el velo del hero necesita opacidad. Si cambia el de arriba, cambia este. */
+  --violeta-950-rgb:43,10,96;
   --violeta-50:#EFE7FE; --violeta-300:#B59BF5;
   --amarillo:#F6DE8B;
   --verde-700:#0B7D59; --verde-900:#095E43;
-  --txt:#221433; --txt-2:#574A6B; --txt-3:#6E6383;
-  --lila-txt:#CFBFF0; --lila-txt-2:#B59BF5;
+  --txt:#221433; --txt-2:#574A6B; --txt-3:#655977;
+  --lila-txt:#CFBFF0;
   --borde:#E9E1F5; --borde-2:#CFC2E8;
-  --r-card:18px; --r-pill:99px;
-  --sh-card:0 1px 2px rgba(34,20,51,.05), 0 14px 34px -16px rgba(34,20,51,.22);
+  --rojo-fondo:#FCECEC; --rojo-borde:#E0A3A3; --rojo-txt:#8A2B2B;
+
+  /* Espaciado: multiplos de 4. Un valor que no este aca, no se usa. */
+  --e1:4px;   --e2:8px;   --e3:12px;  --e4:16px;  --e5:20px;  --e6:24px;
+  --e7:28px;  --e8:32px;  --e9:36px;  --e10:40px; --e11:44px; --e12:48px;
+  --e14:56px; --e16:64px; --e18:72px; --e20:80px; --e24:96px;
+
+  /* Radios, tambien en la grilla. La pastilla no esta aca a proposito:
+     se escribe a mano y solo en .chip. */
+  --r-mini:4px; --r-chico:8px; --r-medio:12px; --r-card:16px; --r-grande:20px;
+
+  --sh-card:0 1px 2px rgba(34,20,51,.05), 0 12px 32px -16px rgba(34,20,51,.22);
   --sh-float:0 24px 60px -24px rgba(34,20,51,.38);
   --sans:'Figtree',-apple-system,'Segoe UI',Roboto,sans-serif;
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--crema);color:var(--txt-2);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:var(--e20)}
+body{background:var(--crema);color:var(--txt-2);font-family:var(--sans);
+  font-size:16px;line-height:24px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--violeta);outline-offset:3px;border-radius:6px}
-.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--violeta-700);padding:12px 18px;border-radius:0 0 12px 0;font-weight:700;z-index:99}
+
+/* Foco visible y grueso: se usa con teclado y tiene que verse sin dudar. */
+:focus-visible{outline:3px solid var(--violeta);outline-offset:3px;border-radius:var(--r-mini)}
+
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--violeta-700);
+  padding:var(--e3) var(--e5);border-radius:0 0 var(--r-medio) 0;font-weight:700;z-index:99}
 .skip:focus{left:0}
-.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
-section{padding:54px 0}
-h1,h2,h3{color:var(--txt);line-height:1.1;letter-spacing:normal;text-wrap:balance}
-.h1{font-size:clamp(34px,4.6vw + 10px,58px);font-weight:800;margin:0 0 18px;letter-spacing:-.5px}
+
+.wrap{max-width:1136px;margin:0 auto;padding:0 var(--e5)}
+section{padding:var(--e14) 0}
+
+h1,h2,h3{color:var(--txt);line-height:1.1;text-wrap:balance}
+.h1{font-size:clamp(36px,4.6vw + 10px,56px);font-weight:800;margin:0 0 var(--e5);letter-spacing:-.5px}
 .h1 em{font-style:normal;color:var(--violeta-700);display:block}
-.h2{font-size:clamp(26px,2.4vw + 15px,40px);font-weight:800;margin:0 0 12px}
+.h2{font-size:clamp(28px,2.4vw + 15px,40px);font-weight:800;margin:0 0 var(--e3)}
 .h2 em{font-style:normal;color:var(--violeta-700)}
-.h3{font-size:17px;font-weight:700;margin:0 0 6px}
-.lead{font-size:17px;line-height:1.55;color:var(--txt-2);max-width:56ch}
+.h3{font-size:18px;line-height:24px;font-weight:700;margin:0 0 var(--e2)}
+/* text-wrap:pretty evita viudas solo donde el navegador lo soporta. Las
+   nueve que medimos estan cosidas con &nbsp; en el HTML, que funciona en
+   todos. Esto cubre las que aparezcan con otra fuente o con zoom. */
+p,.lead{text-wrap:pretty}
+.lead{font-size:18px;line-height:28px;color:var(--txt-2);max-width:56ch}
 .center{text-align:center;margin-left:auto;margin-right:auto}
 
-/* ── Etiquetas de sección ─────────────────────────────────────────────── */
-.ceja{display:inline-flex;align-items:center;gap:8px;background:var(--amarillo);color:#3A2E02;border-radius:var(--r-pill);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;padding:6px 13px;margin-bottom:13px}
-.ceja-clara{background:#fff;color:var(--violeta-700);border:1px solid var(--lila-2)}
-.ceja-oscura{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.22)}
-.ceja .pt{width:7px;height:7px;border-radius:50%;background:var(--verde-700)}
+/* ── ETIQUETAS DE SECCION ───────────────────────────────────────────────
+   Antes: pastilla rellena de amarillo, radio 99px, 30px de alto. Tenia
+   exactamente la silueta de un boton y habia quince en la pagina, contra
+   siete botones de verdad. El ojo iba ahi y no pasaba nada.
+   Ahora: una raya de color y el texto. El amarillo sigue siendo el acento
+   de la marca, pero como marca de lapiz, no como relleno.
+──────────────────────────────────────────────────────────────────────── */
+.ceja{display:inline-flex;align-items:center;gap:var(--e3);margin-bottom:var(--e4);
+  color:var(--violeta-700);font-size:12px;line-height:16px;font-weight:700;
+  text-transform:uppercase;letter-spacing:1.6px}
+.ceja:before{content:'';width:24px;height:3px;border-radius:var(--r-mini);
+  background:var(--amarillo);flex-shrink:0}
+.ceja-clara:before{background:var(--violeta-300)}
+.ceja-oscura{color:var(--amarillo)}
+.ceja-oscura:before{background:var(--amarillo);opacity:.55}
 
-/* ── Botones ──────────────────────────────────────────────────────────── */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:none;border-radius:14px;padding:16px 28px;font-weight:700;font-size:16px;cursor:pointer;text-align:center;line-height:1.2;transition:background .15s,box-shadow .15s,transform .15s}
-.btn-go{background:var(--verde-700);color:#fff;box-shadow:0 6px 20px rgba(11,125,89,.28)}
-.btn-go:hover{background:var(--verde-900);box-shadow:0 12px 30px rgba(11,125,89,.4);transform:translateY(-1px)}
-.btn-go svg{width:16px;height:16px;flex-shrink:0}
-.btn-linea{background:transparent;color:var(--txt);border:1.5px solid var(--borde-2)}
-.btn-linea:hover{background:#fff;border-color:var(--violeta)}
-.btn-wa{background:#0B7D59;color:#fff;width:100%}
+/* ── BOTONES ────────────────────────────────────────────────────────────
+   Un solo radio para los tres tipos, y el verde macizo unicamente en el
+   principal. Alto minimo 48 (grilla y dedo).
+──────────────────────────────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--e3);
+  border:none;border-radius:var(--r-medio);padding:var(--e4) var(--e7);min-height:48px;
+  font-weight:700;font-size:16px;line-height:24px;cursor:pointer;text-align:center;
+  transition:background .15s,box-shadow .15s,transform .15s}
+.btn-go{background:var(--verde-700);color:#fff;box-shadow:0 4px 16px rgba(11,125,89,.3)}
+.btn-go:hover{background:var(--verde-900);box-shadow:0 12px 28px rgba(11,125,89,.42);transform:translateY(-2px)}
+.btn-go svg{width:16px;height:16px;flex-shrink:0;transition:transform .15s}
+.btn-go:hover svg{transform:translateX(4px)}
+.btn-linea{background:transparent;color:var(--txt);box-shadow:inset 0 0 0 2px var(--borde-2)}
+.btn-linea:hover{background:#fff;box-shadow:inset 0 0 0 2px var(--violeta)}
+.btn-wa{background:var(--verde-700);color:#fff;width:100%}
 .btn-wa:hover{background:var(--verde-900)}
 
-/* ── Barra de arriba ──────────────────────────────────────────────────── */
-.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--borde)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px}
-.marca{display:flex;align-items:center;gap:9px;font-family:'Poppins',sans-serif;font-weight:600;font-size:14px;color:var(--txt);min-height:44px}
+/* ── BARRA ──────────────────────────────────────────────────────────── */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--borde);
+  transition:background .25s,border-color .25s,color .25s}
+/* Sobre la foto se vuelve transparente, como en la referencia. El guion la
+   devuelve a blanca apenas se pasa el hero. */
+.nav[data-sobre-foto="si"]{background:rgba(43,10,96,.30);border-bottom-color:rgba(255,255,255,.16)}
+.nav[data-sobre-foto="si"] .marca{color:#fff}
+.nav[data-sobre-foto="si"] .nav-links{color:#E4DAF7}
+.nav[data-sobre-foto="si"] .nav-links a:hover{color:#fff}
+.nav[data-sobre-foto="si"] .nav-links a[aria-current="true"]{color:#fff;border-bottom-color:var(--amarillo)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:var(--e3);
+  padding:var(--e2) var(--e5);min-height:64px}
+.marca{display:flex;align-items:center;gap:var(--e3);font-family:'Poppins',sans-serif;
+  font-weight:600;font-size:14px;color:var(--txt);min-height:44px}
 .marca img{width:28px;height:28px}
-.marca .lab{background:var(--violeta-700);color:#fff;font-family:var(--sans);font-size:10px;font-weight:800;letter-spacing:1.4px;padding:3px 7px;border-radius:5px}
-.nav-links{display:none;gap:26px;font-size:14px;font-weight:500;color:var(--txt-2)}
-.nav-links a{padding:11px 0}
+.marca .lab{background:var(--violeta-700);color:#fff;font-family:var(--sans);
+  font-size:10px;line-height:16px;font-weight:800;letter-spacing:1.6px;
+  padding:0 var(--e2);border-radius:var(--r-mini)}
+.nav-links{display:none;gap:var(--e7);font-size:14px;line-height:20px;font-weight:500;color:var(--txt-2)}
+.nav-links a{padding:var(--e3) 0;border-bottom:2px solid transparent}
 .nav-links a:hover{color:var(--txt)}
-.nav .btn{padding:12px 16px;min-height:44px;font-size:13px;border-radius:11px}
+/* Donde estoy parado: lo marca el guion de scroll del script. */
+.nav-links a[aria-current="true"]{color:var(--violeta-700);border-bottom-color:var(--violeta)}
+.nav .btn{padding:var(--e3) var(--e4);min-height:44px;font-size:14px}
 
-/* ── Arriba de todo ───────────────────────────────────────────────────── */
-.hero{background:var(--lila-2);padding:36px 0 50px;border-bottom:1px solid var(--borde)}
-.hero-grid{display:grid;gap:34px}
-.hero .lead{font-size:17.5px;max-width:52ch}
-.hero-ctas{display:flex;flex-direction:column;gap:12px;margin:26px 0 16px}
-/* align-items:center centra el tilde contra el bloque entero: cuando el
-   texto pasa a dos lineas en mobile, queda flotando en el medio. */
-.sello{font-size:13.5px;font-weight:600;color:var(--violeta-700);display:inline-flex;align-items:flex-start;gap:7px}
-.sello svg{width:15px;height:15px;flex-shrink:0;margin-top:3px}
+/* ── ARRIBA DE TODO ─────────────────────────────────────────────────── */
+/* Foto a sangre con el texto encima. El velo son DOS capas separadas a
+   proposito:
+     .hero-velo   difumina la foto, y una mascara hace que el difuminado
+                  exista solo del lado del texto: la persona de la derecha
+                  se sigue reconociendo.
+     .hero-tinte  oscurece con violeta. NO depende de la mascara, asi que
+                  si el navegador no soporta mask-image el texto igual
+                  queda sobre oscuro. La legibilidad no se apoya en una
+                  propiedad que puede faltar.
+   En mobile el texto cae debajo de la persona, asi que el degradado va
+   vertical; en ancho gira a diagonal. */
+.hero{position:relative;background:var(--violeta-950);padding:0;overflow:hidden;isolation:isolate}
+.hero-foto{position:absolute;inset:0;z-index:-2}
+.hero-foto img{width:100%;height:100%;object-fit:cover;object-position:72% center}
+/* En angosto el texto ocupa todo el ancho, asi que el velo no puede abrirse
+   de costado: se abre hacia arriba, que es donde esta la cara. */
+.hero-velo{position:absolute;inset:0;z-index:-1;backdrop-filter:blur(6px);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 26%,#000 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 26%,#000 100%)}
+.hero-tinte{position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to bottom,rgba(var(--violeta-950-rgb),.38) 0%,rgba(var(--violeta-950-rgb),.80) 30%,rgba(var(--violeta-950-rgb),.92) 100%)}
+.hero-in{position:relative;padding-top:var(--e16);padding-bottom:var(--e14)}
+.hero-grid{display:grid;gap:var(--e9)}
+.hero .h1{color:#fff}
+.hero .h1 em{color:#fff}
+/* Solo la del hero: sobre la foto el amarillo daba un contraste raro. La de
+   la pausa violeta sigue amarilla, que es fondo plano y es la regla de la
+   marca (amarillo solo sobre oscuro). */
+.hero .ceja-oscura{color:#fff}
+.hero .ceja-oscura:before{background:#fff;opacity:.75}
+.hero .lead{max-width:52ch;color:#EDE6FA}
+.hero .sello{color:#fff}
+/* El secundario sobre foto: el borde gris no se veia. */
+.hero .btn-linea{color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.58)}
+.hero .btn-linea:hover{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 2px #fff}
+.hero-ctas{display:flex;flex-direction:column;gap:var(--e3);margin:var(--e7) 0 var(--e5)}
+.sello{font-size:14px;line-height:20px;font-weight:600;color:var(--violeta-700);
+  display:inline-flex;align-items:flex-start;gap:var(--e2)}
+.sello svg{width:16px;height:16px;flex-shrink:0;margin-top:var(--e1)}
 
-/* La captura, dentro de un marco de navegador para que se lea como producto. */
-.marco{background:#fff;border:1px solid var(--borde);border-radius:16px;overflow:hidden;box-shadow:var(--sh-float)}
-.marco-barra{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#FBF8F2;border-bottom:1px solid var(--borde)}
+.marco{background:#fff;border:1px solid var(--borde);border-radius:var(--r-card);
+  overflow:hidden;box-shadow:var(--sh-float)}
+.marco-barra{display:flex;align-items:center;gap:var(--e2);padding:var(--e2) var(--e3);
+  background:#FBF8F2;border-bottom:1px solid var(--borde);min-height:32px}
 .marco-barra i{width:8px;height:8px;border-radius:50%;background:var(--borde-2);display:block}
-.marco-url{margin-left:8px;font-size:10.5px;color:var(--txt-3);background:#fff;border:1px solid var(--borde);border-radius:var(--r-pill);padding:3px 10px}
+/* Tambien era pastilla. Ahora es una tira plana: dice que es una barra de
+   direcciones, no que se pueda apretar. */
+.marco-url{margin-left:var(--e1);font-size:10px;line-height:16px;color:var(--txt-3);
+  background:#fff;border:1px solid var(--borde);border-radius:var(--r-mini);padding:0 var(--e2)}
 .marco img{width:100%;height:auto;aspect-ratio:1877/867;object-fit:cover;object-position:left top}
-/* En el hero la captura manda: se sale del ancho de la columna hacia afuera. */
-.hero .marco{box-shadow:0 34px 80px -28px rgba(34,20,51,.5)}
+.hero .marco{box-shadow:0 32px 80px -28px rgba(34,20,51,.5)}
 
-/* ── Las herramientas ─────────────────────────────────────────────────── */
-.tiles{display:grid;gap:14px;margin-top:30px}
-.tile{background:#fff;border:1px solid var(--borde);border-radius:var(--r-card);padding:22px;box-shadow:var(--sh-card);transition:transform .15s,box-shadow .15s,border-color .15s}
-.tile:hover{transform:translateY(-3px);box-shadow:0 1px 2px rgba(34,20,51,.05),0 22px 44px -18px rgba(34,20,51,.3);border-color:var(--lila-2)}
-.tile-ico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--violeta-50);color:var(--violeta-700);margin-bottom:14px}
-.tile-ico svg{width:21px;height:21px}
-.tile p{font-size:14.5px;line-height:1.55;color:var(--txt-2)}
-.tile:nth-child(2) .tile-ico{background:#E4F6EE;color:var(--verde-700)}
-.tile:nth-child(3) .tile-ico{background:#FDF3D6;color:#7A5C05}
-.tile:nth-child(4) .tile-ico{background:var(--violeta-50);color:var(--violeta-700)}
-.tile:nth-child(5) .tile-ico{background:#E4F6EE;color:var(--verde-700)}
-/* La sexta no es una funcion mas: es "y ademas". Por eso pesa distinto. */
+/* ── HERRAMIENTAS ───────────────────────────────────────────────────── */
+.tiles{display:grid;gap:var(--e4);margin-top:var(--e8)}
+/* Dos columnas: el icono al lado del titulo, y el parrafo arrancando
+   donde arranca el titulo. El icono deja de ser un adorno arriba y pasa a
+   marcar la linea que se lee. */
+.tile{background:#fff;border:1px solid var(--borde);border-radius:var(--r-card);
+  padding:var(--e6);box-shadow:var(--sh-card);
+  transition:transform .15s,box-shadow .15s,border-color .15s;
+  display:grid;grid-template-columns:24px 1fr;column-gap:var(--e3);
+  row-gap:var(--e2);align-items:center}
+.tile .h3{margin:0}
+.tile:hover{transform:translateY(-4px);border-color:var(--borde-2);
+  box-shadow:0 1px 2px rgba(34,20,51,.05),0 20px 40px -16px rgba(34,20,51,.28)}
+/* Correccion optica, no espaciado: por eso rompe la grilla de 4.
+   El sprite no dibuja los glifos pegados al borde de su viewBox, y cada uno
+   trae su propio margen interno (medido: 2.5 a 4.8px). Alinear el <svg> con
+   el titulo dejaba la caja alineada y el TRAZO corrido, que es lo unico que
+   se ve. Cada icono se corre lo suyo. Si se cambia un icono del sprite, hay
+   que volver a medir: use.getBoundingClientRect().left menos el del h3.
+   Va en transform y no en margin: el margen cambiaria el ancho de la
+   columna del icono, y entonces cada tarjeta empezaria su texto en un
+   lugar distinto. transform corre el dibujo sin tocar la grilla. */
+.tile-ico{display:block;width:24px;height:24px;color:var(--violeta-700);
+  transform:translateX(-2.8px)}
+.ico-sangria-doc{transform:translateX(-4.8px)}
+.tile-ico svg{width:24px;height:24px;display:block}
+.tile p{grid-column:2;margin:0;font-size:14px;line-height:20px;color:var(--txt-2)}
+/* Por clase y no por nth-child: en el bento el orden cambia y los colores
+   se irian con el. */
+.ico-verde{color:var(--verde-700) !important}
+.ico-amarillo{color:#8A6803 !important}
+
+/* Los dos portales. Van sin marco de navegador a proposito: lo que ve el
+   cliente o el proveedor es un link que abre en SU telefono, no una pantalla
+   de la app. La captura se corta arriba y se desvanece: deja ver de que se
+   trata sin pegar una pagina entera en la landing. */
+.portales{display:grid;gap:var(--e4);margin-top:var(--e12)}
+/* Celular y texto en la misma fila: el texto acompania a la captura en vez
+   de quedar colgado debajo. En angosto la fila se vuelve columna sola. */
+/* El alto de la tarjeta lo manda el texto, no el celular: si mandara el
+   celular quedaba medio cuadrante vacio al costado. El telefono sobra por
+   abajo y lo recorta el borde de la tarjeta (overflow + margen negativo).
+   Si se cambia el texto por uno mas largo, la tarjeta crece y se ve mas
+   pantalla: se acomoda solo. */
+.portal{display:grid;grid-template-columns:auto 1fr;gap:var(--e5);align-items:start;
+  background:#fff;border:1px solid var(--borde);border-radius:var(--r-card);
+  padding:var(--e5);box-shadow:var(--sh-card);overflow:hidden}
+/* La captura es de 390px de ancho, o sea la app como se ve en un telefono:
+   es lo que de verdad abre el cliente. El marco lo dice sin tener que
+   escribirlo. La proporcion la fija el marco, no la imagen, asi la pantalla
+   nunca se deforma si se cambia la captura. */
+.celu{width:176px;border-radius:24px;padding:7px;background:#201433;
+  box-shadow:0 10px 26px -10px rgba(34,20,51,.5);margin-bottom:-150px}
+.celu-pant{position:relative;aspect-ratio:390/844;border-radius:18px;overflow:hidden;
+  background:#fff}
+.celu-pant img{width:100%;height:auto;display:block}
+.portal-txt .ceja{margin-bottom:var(--e2)}
+.portal-txt .h3{font-size:18px;line-height:24px;margin-bottom:var(--e2)}
+.portal-txt p{font-size:14px;line-height:20px;color:var(--txt-2)}
+@media(max-width:479px){
+  /* En una sola columna el recorte no tiene sentido: el telefono entero. */
+  .portal{grid-template-columns:1fr;justify-items:center;text-align:center;gap:var(--e4)}
+  .celu{margin-bottom:0}
+}
+
+/* Bento: bloques de distinto tamano, como la referencia. En angosto es una
+   columna y los tamanos no existen; recien en ancho toma la forma. */
+.bento{display:grid;gap:var(--e4);margin-top:var(--e8)}
+.bento-foto{border-radius:var(--r-card);overflow:hidden;border:1px solid var(--borde);
+  box-shadow:var(--sh-card);min-height:260px}
+.bento-foto img{width:100%;height:100%;min-height:260px;object-fit:cover;display:block}
+/* El bloque verde de la referencia es un CTA, asi que aca es un enlace de
+   verdad. Si fuera decorativo rompria la regla de que el verde se toca. */
+.bento-cta{background:var(--verde-700);color:#fff;border-radius:var(--r-card);
+  padding:var(--e6);display:flex;align-items:center;justify-content:space-between;
+  gap:var(--e6);min-height:180px;box-shadow:0 4px 16px rgba(11,125,89,.3);
+  transition:background .15s,transform .15s,box-shadow .15s}
+.bento-cta:hover{background:var(--verde-900);transform:translateY(-4px);
+  box-shadow:0 12px 28px rgba(11,125,89,.42)}
+.bento-cta .h3{color:#fff;font-size:20px;line-height:28px;margin:0;align-self:flex-start}
+.bento-flecha{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.22);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:transform .15s}
+.bento-flecha svg{width:20px;height:20px}
+.bento-cta:hover .bento-flecha{transform:translateX(4px)}
+/* La sexta no es una herramienta mas: es "y ademas". */
 .tile-mas{background:var(--violeta-900);border-color:var(--violeta-900)}
 .tile-mas:hover{border-color:var(--violeta-700)}
 .tile-mas .h3{color:#fff}
 .tile-mas p{color:var(--lila-txt)}
-.tile-mas .tile-ico{background:rgba(255,255,255,.14);color:var(--amarillo)}
+.tile-mas .tile-ico{color:var(--amarillo)}
 
-/* ── ANMA por dentro ──────────────────────────────────────────────────── */
+/* ── POR DENTRO ─────────────────────────────────────────────────────── */
 .dentro{background:var(--lila);border-top:1px solid var(--borde);border-bottom:1px solid var(--borde)}
-.vistas{display:grid;gap:40px;margin-top:34px}
-.vista{display:grid;gap:18px;align-items:center}
-.vista-txt .ceja{margin-bottom:10px}
-.vista-txt .h3{font-size:21px;margin-bottom:8px}
-.vista-txt p{font-size:15.5px;line-height:1.55;max-width:42ch}
+.vistas{display:grid;gap:var(--e12);margin-top:var(--e9)}
+.vista{display:grid;gap:var(--e5);align-items:center}
+.vista-txt .h3{font-size:20px;line-height:28px;margin-bottom:var(--e2)}
+.vista-txt p{font-size:16px;line-height:24px;max-width:42ch}
 
-/* ── Los tres pasos ───────────────────────────────────────────────────── */
-.pasos{display:grid;gap:16px;margin-top:30px}
-.paso{background:#fff;border:1px solid var(--borde);border-radius:var(--r-card);padding:24px 22px;box-shadow:var(--sh-card)}
-.paso-n{display:block;font-size:34px;font-weight:800;line-height:1;color:var(--violeta);opacity:.3;margin-bottom:12px;letter-spacing:-1px}
-.paso p{font-size:14.5px;line-height:1.55}
+/* ── PASOS ──────────────────────────────────────────────────────────── */
+.pasos{display:grid;gap:var(--e4);margin-top:var(--e8)}
+/* Igual que los tiles: el numero al lado del titulo. Alineados por la
+   base y no por el centro, porque son dos textos y lo que el ojo empareja
+   es la linea sobre la que se apoyan, no la caja. */
+.paso{background:#fff;border:1px solid var(--borde);border-radius:var(--r-card);
+  padding:var(--e6);box-shadow:var(--sh-card);
+  display:grid;grid-template-columns:auto 1fr;column-gap:var(--e3);
+  row-gap:var(--e2);align-items:baseline}
+.paso-n{font-size:36px;line-height:36px;font-weight:800;
+  color:var(--violeta);opacity:.32;letter-spacing:-1px}
+.paso .h3{margin:0}
+.paso p{grid-column:2;margin:0;font-size:14px;line-height:20px}
 
-/* ── Bloques oscuros ──────────────────────────────────────────────────── */
+/* ── BLOQUES OSCUROS ────────────────────────────────────────────────── */
 .oscuro{background:var(--violeta-900);color:var(--lila-txt)}
 .oscuro .h2{color:#fff}
 .oscuro .h2 em{color:var(--amarillo)}
 .oscuro .lead{color:var(--lila-txt)}
 
-/* ── Invitacion: fotos + beneficios ───────────────────────────────────── */
-.invit-grid{display:grid;gap:34px}
-/* Las proporciones ya vienen recortadas en el archivo (3:2 y 1:1), asi que
-   height:auto no mueve nada al cargar: el alto sale de los atributos. */
-.fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
-.fotos figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--borde);box-shadow:var(--sh-card);line-height:0}
+/* ── INVITACION ─────────────────────────────────────────────────────── */
+.invit-grid{display:grid;gap:var(--e9)}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:var(--e3);align-content:start}
+.fotos figure{margin:0;border-radius:var(--r-card);overflow:hidden;
+  border:1px solid var(--borde);box-shadow:var(--sh-card);line-height:0}
 .fotos figure:first-child{grid-column:1/-1}
 .fotos img{width:100%;height:auto;display:block}
-.benes{display:grid;gap:14px;margin-top:28px}
-.bene{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:18px 20px;display:flex;gap:13px;align-items:flex-start}
-.bene svg{width:20px;height:20px;flex-shrink:0;margin-top:2px;color:var(--verde-700)}
-.bene b{display:block;color:var(--txt);font-size:15px;margin-bottom:3px}
-.bene span{font-size:14px;line-height:1.5}
+.benes{display:grid;gap:var(--e4);margin-top:var(--e7)}
+.bene{background:#fff;border:1px solid var(--borde);border-radius:var(--r-medio);
+  padding:var(--e5);display:flex;gap:var(--e3);align-items:flex-start}
+.bene svg{width:20px;height:20px;flex-shrink:0;margin-top:var(--e1);color:var(--verde-700)}
+.bene b{display:block;color:var(--txt);font-size:16px;line-height:24px;margin-bottom:var(--e1)}
+.bene span{font-size:14px;line-height:20px}
 
-/* ── El formulario ────────────────────────────────────────────────────── */
-.inscripcion{background:var(--violeta-50);border-top:1px solid var(--lila-2);border-bottom:1px solid var(--lila-2)}
-.form-grid{display:grid;gap:30px}
-.ficha{background:#fff;border:1px solid var(--borde);border-radius:var(--r-card);box-shadow:var(--sh-float);padding:26px 22px}
-.campos{display:grid;gap:17px}
-.campo{display:flex;flex-direction:column;gap:7px}
-.campo label{font-size:12.5px;font-weight:700;color:var(--txt)}
-.campo input,.campo select,.campo textarea{border:1.5px solid var(--borde-2);border-radius:11px;background:#FDFCFA;padding:13px 14px;font-size:15px;width:100%;min-height:48px}
-.campo textarea{min-height:92px;resize:vertical;line-height:1.5}
-.campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--violeta);outline:none;box-shadow:0 0 0 3px var(--violeta-50)}
-.pista{font-size:11.5px;color:var(--txt-3);line-height:1.45}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;border:1.5px solid var(--borde-2);border-radius:var(--r-pill);padding:9px 15px;font-size:13.5px;cursor:pointer;background:#fff;color:var(--txt-2);transition:background .12s,border-color .12s}
-.chip input{width:15px;height:15px;accent-color:var(--violeta);margin:0;min-height:0}
+/* ── FORMULARIO ─────────────────────────────────────────────────────── */
+.inscripcion{background:var(--violeta-50);border-top:1px solid var(--borde-2);border-bottom:1px solid var(--borde-2)}
+.form-grid{display:grid;gap:var(--e8)}
+.ficha{background:#fff;border:1px solid var(--borde);border-radius:var(--r-card);
+  box-shadow:var(--sh-float);padding:var(--e7) var(--e6)}
+.campos{display:grid;gap:var(--e5)}
+.campo{display:flex;flex-direction:column;gap:var(--e2)}
+.campo label{font-size:12px;line-height:16px;font-weight:700;color:var(--txt)}
+.campo input,.campo select,.campo textarea{border:2px solid var(--borde-2);
+  border-radius:var(--r-medio);background:#FDFCFA;padding:var(--e3) var(--e4);
+  font-size:16px;line-height:24px;width:100%;min-height:48px}
+.campo textarea{min-height:96px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{
+  border-color:var(--violeta);outline:none;box-shadow:0 0 0 4px var(--violeta-50)}
+/* El campo que fallo se marca solo, y el aviso sale debajo de ese campo
+   y no al final del formulario, que es donde nadie lo relaciona. */
+.campo [aria-invalid="true"]{border-color:var(--rojo-borde);background:var(--rojo-fondo)}
+.campo [aria-invalid="true"]:focus{box-shadow:0 0 0 4px #F7DADA}
+.mal{display:none;font-size:12px;line-height:16px;color:var(--rojo-txt);font-weight:600}
+.mal.ver{display:block}
+.pista{font-size:12px;line-height:16px;color:var(--txt-3)}
+.cuenta{font-size:12px;line-height:16px;color:var(--txt-3);text-align:right;font-variant-numeric:tabular-nums}
+.cuenta.cerca{color:var(--rojo-txt);font-weight:700}
+
+/* La pastilla queda SOLO aca: lo unico de la pagina que se toca para
+   elegir. Asi la forma vuelve a significar algo. */
+.chips{display:flex;flex-wrap:wrap;gap:var(--e2)}
+.chip{display:inline-flex;align-items:center;gap:var(--e2);min-height:44px;
+  border:2px solid var(--borde-2);border-radius:999px;padding:var(--e2) var(--e4);
+  font-size:14px;line-height:20px;cursor:pointer;background:#fff;color:var(--txt-2);
+  transition:background .12s,border-color .12s}
+.chip input{width:16px;height:16px;accent-color:var(--violeta);margin:0;min-height:0}
 .chip:hover{border-color:var(--violeta-300)}
-.chip:has(input:checked){background:var(--violeta-50);border-color:var(--violeta);color:var(--violeta-700);font-weight:600}
-.lista{list-style:none;display:flex;flex-direction:column;gap:14px}
-.lista li{display:flex;gap:11px;font-size:15px;line-height:1.5}
-.lista svg{width:19px;height:19px;flex-shrink:0;margin-top:2px;color:var(--verde-700)}
-.lista b{color:var(--txt)}
-.consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.55;color:var(--txt-2);margin-top:20px}
-.consent input{width:17px;height:17px;accent-color:var(--violeta);flex-shrink:0;margin-top:2px}
+.chip:has(input:checked){background:var(--violeta-50);border-color:var(--violeta);
+  color:var(--violeta-700);font-weight:600}
+
+.lista{list-style:none;display:flex;flex-direction:column;gap:var(--e4)}
+.lista li{display:flex;gap:var(--e3);font-size:16px;line-height:24px}
+.lista svg{width:20px;height:20px;flex-shrink:0;margin-top:var(--e1);color:var(--verde-700)}
+.consent{display:flex;gap:var(--e3);align-items:flex-start;font-size:12px;line-height:16px;
+  color:var(--txt-2);margin-top:var(--e6)}
+.consent input{width:20px;height:20px;accent-color:var(--violeta);flex-shrink:0}
 .consent a{color:var(--violeta-700);text-decoration:underline}
 .trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.enviar{width:100%;margin-top:20px}
-.aviso{margin-top:14px;font-size:12px;color:var(--txt-3);text-align:center;line-height:1.5}
-.error{display:none;margin-top:14px;padding:13px 15px;border-radius:11px;background:#FCECEC;border:1px solid #E8B9B9;color:#8A2B2B;font-size:13.5px;line-height:1.5}
+.enviar{width:100%;margin-top:var(--e6)}
+.aviso{margin-top:var(--e4);font-size:12px;line-height:16px;color:var(--txt-3);text-align:center}
+.error{display:none;margin-top:var(--e4);padding:var(--e3) var(--e4);border-radius:var(--r-medio);
+  background:var(--rojo-fondo);border:1px solid var(--rojo-borde);color:var(--rojo-txt);
+  font-size:14px;line-height:20px}
 .error.ver{display:block}
 .listo{display:none}
 .listo.ver{display:block}
-.listo-ico{width:48px;height:48px;border-radius:50%;background:#E4F6EE;color:var(--verde-700);display:flex;align-items:center;justify-content:center;margin-bottom:15px}
-.listo-ico svg{width:25px;height:25px}
-.listo p{font-size:14.5px;line-height:1.6;margin-bottom:16px}
+.listo-ico{width:48px;height:48px;border-radius:50%;background:#E4F6EE;color:var(--verde-700);
+  display:flex;align-items:center;justify-content:center;margin-bottom:var(--e4)}
+.listo-ico svg{width:24px;height:24px}
+.listo p{font-size:16px;line-height:24px;margin-bottom:var(--e5)}
+/* Salida: si mando algo mal, tiene que poder volver. */
+.volver{display:inline-flex;align-items:center;gap:var(--e2);margin-top:var(--e4);
+  font-size:14px;line-height:20px;font-weight:600;color:var(--violeta-700);
+  text-decoration:underline;text-underline-offset:3px;background:none;border:none;
+  cursor:pointer;padding:var(--e3) 0;min-height:44px}
 
-/* ── Preguntas ────────────────────────────────────────────────────────── */
-.faq{max-width:760px;margin-top:24px}
-.faq details{border-bottom:1px solid var(--borde-2);padding:4px 0}
-.faq summary{font-weight:700;color:var(--txt);cursor:pointer;font-size:16px;display:flex;gap:10px;align-items:flex-start;list-style:none;padding:15px 0;min-height:48px}
+.campo-pie{display:flex;justify-content:space-between;align-items:baseline;gap:var(--e3)}
+
+/* ── PREGUNTAS ──────────────────────────────────────────────────────── */
+.faq{max-width:752px;margin-top:var(--e7)}
+.faq details{border-bottom:1px solid var(--borde-2)}
+.faq summary{font-weight:700;color:var(--txt);cursor:pointer;font-size:16px;line-height:24px;
+  display:flex;gap:var(--e3);align-items:flex-start;list-style:none;
+  padding:var(--e5) 0;min-height:48px}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary:before{content:'+';color:var(--violeta);font-weight:800;flex-shrink:0;width:16px}
-.faq details[open] summary:before{content:'–'}
-.faq details p{font-size:15px;line-height:1.65;margin:0 0 15px;padding-left:26px}
+.faq details[open] summary:before{content:'\2013'}
+.faq details p{font-size:16px;line-height:24px;margin:0 0 var(--e5);padding-left:var(--e7)}
 
-/* ── Cierre ───────────────────────────────────────────────────────────── */
+/* ── CIERRE Y PIE ───────────────────────────────────────────────────── */
 .cierre{background:var(--lila-2);border-top:1px solid var(--borde)}
-
-/* ── Pie ──────────────────────────────────────────────────────────────── */
-footer{background:var(--violeta-950);color:var(--lila-txt);padding:30px 0;font-size:13px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
-footer a{color:var(--lila-txt);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0}
+footer{background:var(--violeta-950);color:var(--lila-txt);padding:var(--e8) 0;font-size:14px;line-height:20px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:var(--e3);justify-content:space-between;align-items:center}
+footer a{color:var(--lila-txt);text-decoration:underline;text-underline-offset:3px;
+  display:inline-block;padding:var(--e1) 0}
 footer a:hover{color:#fff}
 
-/* ── Pantallas grandes ────────────────────────────────────────────────── */
-@media(min-width:641px){
-  section{padding:70px 0}
-  .hero{padding:52px 0 64px}
+/* ── PANTALLAS GRANDES ──────────────────────────────────────────────── */
+@media(min-width:640px){
+  section{padding:var(--e18) 0}
+  .hero-in{padding-top:var(--e20);padding-bottom:var(--e18)}
   .hero-ctas{flex-direction:row;align-items:center;flex-wrap:wrap}
   .tiles{grid-template-columns:1fr 1fr}
+  .bento{grid-template-columns:1fr 1fr}
   .pasos{grid-template-columns:repeat(3,1fr)}
   .benes{grid-template-columns:1fr 1fr}
   .campos{grid-template-columns:1fr 1fr}
   .campo.ancho{grid-column:1/-1}
-  .ficha{padding:32px 30px}
-  .paso-n{font-size:40px}
+  .ficha{padding:var(--e8)}
+  .paso-n{font-size:40px;line-height:40px}
 }
-@media(min-width:921px){
+@media(min-width:920px){
   .nav-links{display:flex}
-  .invit-grid{grid-template-columns:1fr 1fr;align-items:center;gap:48px}
-  /* En columna angosta dos beneficios por fila quedan apretados. */
-  .invit-grid .benes{grid-template-columns:1fr}
-  .hero-grid{grid-template-columns:.92fr 1.08fr;align-items:center;gap:46px}
+  .hero-grid{grid-template-columns:7fr 5fr;align-items:center;gap:var(--e12)}
+  .hero-in{padding-top:var(--e24);padding-bottom:var(--e24)}
+  /* En ancho el texto va a la izquierda: el velo gira para acompanarlo. */
+  /* El texto vive en la columna izquierda y termina cerca del 52%. El velo
+     se mantiene parejo hasta ahi (el contraste medido no cambia) y recien
+     despues cae rapido, en el hueco entre la columna y ella. Por eso la
+     caida arranca en 52 y no antes: correrla mas a la izquierda apagaria el
+     texto, mas a la derecha la volveria a tapar. */
+  .hero-velo{-webkit-mask-image:linear-gradient(100deg,#000 0%,#000 44%,transparent 62%);
+    mask-image:linear-gradient(100deg,#000 0%,#000 44%,transparent 62%)}
+  .hero-tinte{background:linear-gradient(100deg,
+    rgba(var(--violeta-950-rgb),.93) 0%,
+    rgba(var(--violeta-950-rgb),.89) 46%,
+    rgba(var(--violeta-950-rgb),.86) 52%,
+    rgba(var(--violeta-950-rgb),.34) 68%,
+    rgba(var(--violeta-950-rgb),.18) 100%)}
   .tiles{grid-template-columns:repeat(3,1fr)}
-  .form-grid{grid-template-columns:.85fr 1.15fr;align-items:start;gap:46px}
-  .vista{grid-template-columns:1.25fr .75fr;gap:40px}
-  /* Alternado: la segunda vista pone la captura a la derecha. */
+  .portales{grid-template-columns:1fr 1fr}
+  .bento{grid-template-columns:repeat(6,1fr)}
+  .bento > *:nth-child(1){grid-column:span 3;grid-row:span 2}
+  .bento > *:nth-child(2){grid-column:span 3}
+  .bento > *:nth-child(3){grid-column:span 3}
+  .bento > *:nth-child(4){grid-column:span 2}
+  .bento > *:nth-child(5){grid-column:span 2}
+  .bento > *:nth-child(6){grid-column:span 2}
+  .bento > *:nth-child(7){grid-column:span 4}
+  .bento > *:nth-child(8){grid-column:span 2}
+  .form-grid{grid-template-columns:.85fr 1.15fr;align-items:start;gap:var(--e12)}
+  .vista{grid-template-columns:1.25fr .75fr;gap:var(--e10)}
   .vista:nth-child(even){grid-template-columns:.75fr 1.25fr}
   .vista:nth-child(even) .vista-img{order:2}
   .vista:nth-child(even) .vista-txt{order:1}
+  .invit-grid{grid-template-columns:1fr 1fr;align-items:center;gap:var(--e12)}
+  .invit-grid .benes{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .btn,.tile{transition:none}
+  .btn,.tile,.btn-go svg{transition:none}
   .btn-go:hover,.tile:hover{transform:none}
+  .btn-go:hover svg{transform:none}
 }
 </style>
+<!-- Sin datos estructurados: los emite /lab, que es la indexada. -->
 <!-- schema:lab -->
 <!-- Generado por scripts/gen-schema-lab.mjs desde el texto visible. No editar a mano. -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"es-AR","url":"https://anmahub.com/lab","mainEntity":[{"@type":"Question","name":"¿Qué es ANMA LAB?","acceptedAnswer":{"@type":"Answer","text":"Es una iniciativa de ANMA Hub para que los primeros usuarios puedan probar la aplicación gratuitamente, utilizarla en sus negocios y compartir su experiencia."}},{"@type":"Question","name":"¿Para quién está pensado?","acceptedAnswer":{"@type":"Answer","text":"Para emprendedores, comercios y pequeños negocios que quieran organizar clientes, productos, pedidos y otras tareas de su actividad comercial."}},{"@type":"Question","name":"¿Necesito conocimientos técnicos?","acceptedAnswer":{"@type":"Answer","text":"No. ANMA Hub está diseñada para facilitar la gestión cotidiana de un negocio."}},{"@type":"Question","name":"¿Qué esperan de los participantes?","acceptedAnswer":{"@type":"Answer","text":"Que prueben las herramientas, intenten utilizarlas en su actividad y compartan qué les resultó útil y qué podría mejorarse."}},{"@type":"Question","name":"¿Participar tiene algún costo?","acceptedAnswer":{"@type":"Answer","text":"No. Son 30 días de acceso gratuito y no se solicita tarjeta, así que no hay renovación automática ni se genera ningún cargo al terminar. Si después querés seguir usando ANMA Hub, te contamos las condiciones: continuar es una decisión aparte y sin compromiso."}},{"@type":"Question","name":"¿Qué ocurre después de inscribirme?","acceptedAnswer":{"@type":"Answer","text":"Revisamos tu solicitud y nos ponemos en contacto por WhatsApp para explicarte cómo continuar y coordinar el inicio de tus 30 días."}}]}</script>
@@ -285,11 +531,19 @@ footer a:hover{color:#fff}
 
 <!-- 1 · HERO -->
 <section id="top" class="hero">
-  <div class="wrap hero-grid">
+  <div class="hero-foto">
+    <img src="/fotos/hero-negocio.webp" width="1920" height="1080" fetchpriority="high" decoding="async"
+         alt="La dueña de una tienda de ropa, sonriendo, con una mano en la notebook y el teléfono al oído, entre los percheros y las prendas de su local.">
+  </div>
+  <div class="hero-velo" aria-hidden="true"></div>
+  <div class="hero-tinte" aria-hidden="true"></div>
+
+  <div class="wrap hero-in">
+    <div class="hero-grid">
     <div>
-      <span class="ceja ceja-clara"><span class="pt"></span> ANMA LAB</span>
-      <h1 class="h1">Tu negocio, a tu manera. <em>Ahora es tu turno de probarlo.</em></h1>
-      <p class="lead">Estamos invitando a emprendedores y pequeños negocios a probar ANMA Hub gratis. Incorporá sus herramientas a tu actividad diaria, organizá tus operaciones y compartí tu experiencia para ayudarnos a seguir mejorando.</p>
+      <span class="ceja ceja-oscura">ANMA LAB</span>
+      <h1 class="h1">Tu negocio, a tu manera <em>Ahora es tu turno de probarlo</em></h1>
+      <p class="lead">Estamos invitando a emprendedores y negocios chicos a usar ANMA Hub gratis y a contarnos qué les&nbsp;sirve.</p>
 
       <div class="hero-ctas">
         <a href="#sumarme" class="btn btn-go">Quiero probar ANMA gratis <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
@@ -299,14 +553,6 @@ footer a:hover{color:#fff}
       <span class="sello"><svg aria-hidden="true"><use href="#i-check"/></svg> 30 días de acceso gratuito para participantes de ANMA LAB</span>
     </div>
 
-    <div>
-      <div class="marco">
-        <div class="marco-barra">
-          <i></i><i></i><i></i>
-          <span class="marco-url">anmahub.com/app</span>
-        </div>
-        <img src="/screens/dashboard.webp" width="1877" height="867" alt="Panel principal de ANMA Hub con las ventas del mes, el total cobrado, el ticket promedio, el gráfico de ingresos y los últimos presupuestos cargados." loading="eager" decoding="async" fetchpriority="high">
-      </div>
     </div>
   </div>
 </section>
@@ -316,25 +562,29 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="center" style="max-width:700px">
       <span class="ceja">La propuesta</span>
-      <h2 class="h2">Tu negocio tiene su forma de funcionar. <em>ANMA se adapta a vos.</em></h2>
-      <p class="lead center">Probá ANMA Hub con las tareas reales de tu negocio. Organizá la información comercial, gestioná tus operaciones y descubrí qué herramientas te resultan más útiles.</p>
+      <h2 class="h2">Tu negocio tiene su forma de funcionar. <em>ANMA se adapta a vos</em></h2>
+      <p class="lead center">Probá ANMA Hub con las tareas reales de tu negocio y decinos qué te&nbsp;sirve.</p>
     </div>
 
-    <div class="tiles">
+    <div class="bento">
+      <figure class="bento-foto">
+        <img src="/fotos/negocio-anotando.webp" width="1200" height="900" loading="lazy" decoding="async"
+             alt="El dueño de un taller de carpintería anota en un papel con la notebook abierta al lado, entre las herramientas y los tablones de su banco de trabajo.">
+      </figure>
       <article class="tile">
         <span class="tile-ico" aria-hidden="true"><svg><use href="#i-users"/></svg></span>
         <h3 class="h3">Gestioná tus clientes</h3>
         <p>Organizá tus contactos y mantené su información comercial en un mismo lugar.</p>
       </article>
       <article class="tile">
-        <span class="tile-ico" aria-hidden="true"><svg><use href="#i-caja"/></svg></span>
+        <span class="tile-ico ico-verde" aria-hidden="true"><svg><use href="#i-caja"/></svg></span>
         <h3 class="h3">Organizá tus productos</h3>
-        <p>Gestioná tu catálogo, precios y datos de tus productos.</p>
+        <p>Gestioná tu catálogo, precios y datos de tus&nbsp;productos.</p>
       </article>
       <article class="tile">
-        <span class="tile-ico" aria-hidden="true"><svg><use href="#i-doc"/></svg></span>
+        <span class="tile-ico ico-amarillo ico-sangria-doc" aria-hidden="true"><svg><use href="#i-doc"/></svg></span>
         <h3 class="h3">Prepará presupuestos</h3>
-        <p>Creá presupuestos y compartilos con tus clientes.</p>
+        <p>Creá presupuestos y compartilos con tus&nbsp;clientes.</p>
       </article>
       <article class="tile">
         <span class="tile-ico" aria-hidden="true"><svg><use href="#i-carro"/></svg></span>
@@ -342,15 +592,19 @@ footer a:hover{color:#fff}
         <p>Registrá tus pedidos y consultá el estado de cada operación.</p>
       </article>
       <article class="tile">
-        <span class="tile-ico" aria-hidden="true"><svg><use href="#i-plata"/></svg></span>
+        <span class="tile-ico ico-verde" aria-hidden="true"><svg><use href="#i-plata"/></svg></span>
         <h3 class="h3">Consultá tus cobros</h3>
-        <p>Revisá los pagos registrados y los importes pendientes.</p>
+        <p>Revisá los pagos registrados y los importes&nbsp;pendientes.</p>
       </article>
       <article class="tile tile-mas">
         <span class="tile-ico" aria-hidden="true"><svg><use href="#i-capas"/></svg></span>
         <h3 class="h3">Explorá más herramientas</h3>
-        <p>Descubrí las opciones de stock, compras y entregas según las necesidades de tu negocio.</p>
+        <p>Descubrí las opciones de stock, compras y entregas según las necesidades de tu&nbsp;negocio.</p>
       </article>
+      <a href="#sumarme" class="bento-cta">
+        <h3 class="h3">Quiero probar ANMA gratis</h3>
+        <span class="bento-flecha" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>
+      </a>
     </div>
   </div>
 </section>
@@ -360,8 +614,8 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="center" style="max-width:660px">
       <span class="ceja">Conocé la experiencia</span>
-      <h2 class="h2">Así se ve tener <em>todo más organizado</em>.</h2>
-      <p class="lead center">Desde tus productos hasta tus pedidos y cobros, ANMA Hub reúne la información que necesitás para gestionar tu actividad.</p>
+      <h2 class="h2">Así se ve tener <em>todo más organizado</em></h2>
+      <p class="lead center">Capturas de la aplicación, tal como se ve al&nbsp;usarla.</p>
     </div>
 
     <div class="vistas">
@@ -374,7 +628,7 @@ footer a:hover{color:#fff}
         </div>
         <div class="vista-txt">
           <span class="ceja ceja-clara">Productos</span>
-          <h3 class="h3">Tu catálogo, con el margen a la vista.</h3>
+          <h3 class="h3">Tu catálogo, con el margen a la vista</h3>
           <p>Los precios y los datos de cada producto en un solo lugar, sin tener que abrir una planilla aparte.</p>
         </div>
       </article>
@@ -388,7 +642,7 @@ footer a:hover{color:#fff}
         </div>
         <div class="vista-txt">
           <span class="ceja ceja-clara">Pedidos</span>
-          <h3 class="h3">Cada operación con su información y su seguimiento.</h3>
+          <h3 class="h3">Cada operación con su información y su seguimiento</h3>
           <p>Cargás el pedido, queda registrado con su estado, y después sabés en qué quedó cada uno.</p>
         </div>
       </article>
@@ -402,13 +656,43 @@ footer a:hover{color:#fff}
         </div>
         <div class="vista-txt">
           <span class="ceja ceja-clara">Tu negocio</span>
-          <h3 class="h3">Ventas, cobros e indicadores en un panel.</h3>
+          <h3 class="h3">Ventas, cobros e indicadores en un panel</h3>
           <p>Lo que se vendió, lo que entró y lo que falta cobrar, sin tener que sumarlo a mano.</p>
         </div>
       </article>
     </div>
 
-    <div class="center" style="margin-top:38px">
+    <div class="portales">
+      <article class="portal">
+        <div class="celu">
+          <div class="celu-pant">
+            <img src="/screens/portal-cliente.webp" width="540" height="1169" loading="lazy" decoding="async"
+                 alt="Portal del cliente de ANMA Hub en un teléfono: el estado del pedido paso a paso, el detalle de lo comprado, el saldo pendiente y el CBU para transferir.">
+          </div>
+        </div>
+        <div class="portal-txt">
+          <span class="ceja ceja-clara">Portal del cliente</span>
+          <h3 class="h3">Tu cliente ve su pedido sin preguntarte</h3>
+          <p>Le compartís un link y ve en qué anda su pedido, cuánto debe y cómo pagarte. No necesita cuenta ni instalar&nbsp;nada.</p>
+        </div>
+      </article>
+
+      <article class="portal">
+        <div class="celu">
+          <div class="celu-pant">
+            <img src="/screens/portal-proveedor.webp" width="540" height="1169" loading="lazy" decoding="async"
+                 alt="Portal de proveedores de ANMA Hub en un teléfono: el monto estimado del pedido, los plazos acordados, los productos que hay que reponer y el detalle con precios.">
+          </div>
+        </div>
+        <div class="portal-txt">
+          <span class="ceja ceja-clara">Portal de proveedores</span>
+          <h3 class="h3">Tu proveedor ve qué reponer y a qué precio</h3>
+          <p>Otro link, con lo que está por debajo del mínimo y los precios acordados. Confirma o te pide ajustar, desde&nbsp;ahí.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="center" style="margin-top:var(--e9)">
       <a href="#sumarme" class="btn btn-go">Quiero probarlo en mi negocio <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
     </div>
   </div>
@@ -419,14 +703,14 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="center" style="max-width:640px">
       <span class="ceja">Así funciona</span>
-      <h2 class="h2">Vos probás. <em>ANMA evoluciona.</em></h2>
-      <p class="lead center">Queremos conocer cómo funciona ANMA en negocios reales y qué podemos mejorar a partir de tu experiencia.</p>
+      <h2 class="h2">Vos probás. <em>ANMA evoluciona</em></h2>
+      <p class="lead center">Queremos ver cómo funciona en negocios reales y mejorarla con&nbsp;eso.</p>
     </div>
     <div class="pasos">
       <article class="paso">
         <span class="paso-n" aria-hidden="true">01</span>
         <h3 class="h3">Sumate</h3>
-        <p>Contanos brevemente sobre tu negocio y qué te gustaría organizar con ANMA.</p>
+        <p>Contanos brevemente sobre tu negocio y qué te gustaría organizar con&nbsp;ANMA.</p>
       </article>
       <article class="paso">
         <span class="paso-n" aria-hidden="true">02</span>
@@ -435,8 +719,8 @@ footer a:hover{color:#fff}
       </article>
       <article class="paso">
         <span class="paso-n" aria-hidden="true">03</span>
-        <h3 class="h3">Compartí tu experiencia</h3>
-        <p>Contanos qué te resultó útil, qué mejorarías y qué necesitás para gestionar mejor tu negocio.</p>
+        <h3 class="h3">Compartí tu&nbsp;experiencia</h3>
+        <p>Contanos qué te resultó útil, qué mejorarías y qué necesitás para gestionar mejor tu&nbsp;negocio.</p>
       </article>
     </div>
   </div>
@@ -447,8 +731,8 @@ footer a:hover{color:#fff}
   <div class="wrap invit-grid">
     <div>
       <span class="ceja">Primeros usuarios</span>
-      <h2 class="h2">Probá ANMA <em>en tu negocio</em>.</h2>
-      <p class="lead">Si tenés un emprendimiento, un comercio o un negocio chico y querés ordenar mejor tu actividad, nos gustaría que conozcas ANMA Hub. No necesitás conocimientos técnicos.</p>
+      <h2 class="h2">Probá ANMA <em>en tu negocio</em></h2>
+      <p class="lead">Si tenés un negocio chico y querés ordenarlo mejor, no hace falta que sepas de&nbsp;tecnología.</p>
 
     <div class="benes">
       <div class="bene">
@@ -491,9 +775,9 @@ footer a:hover{color:#fff}
 <section class="oscuro">
   <div class="wrap center" style="max-width:700px">
     <span class="ceja ceja-oscura">ANMA LAB</span>
-    <h2 class="h2">Lo que viene <em>también se construye con vos</em>.</h2>
-    <p class="lead center">Tu experiencia puede ayudarnos a hacer que ANMA sea cada vez más útil para negocios reales. Probala, incorporala a tu actividad y compartí tu mirada.</p>
-    <a href="#sumarme" class="btn btn-go" style="margin-top:30px">Quiero probar ANMA <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+    <h2 class="h2">Lo que viene <em>también se construye con vos</em></h2>
+    <p class="lead center">Lo que nos cuentes define qué construimos después. Probala y decinos tu&nbsp;mirada.</p>
+    <a href="#sumarme" class="btn btn-go" style="margin-top:var(--e7)">Quiero probar ANMA <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
   </div>
 </section>
 
@@ -502,9 +786,9 @@ footer a:hover{color:#fff}
   <div class="wrap form-grid">
     <div>
       <span class="ceja">Sumate</span>
-      <h2 class="h2">Contanos sobre <em>tu negocio</em>.</h2>
-      <p class="lead">Un formulario breve para conocerte y entender cómo te gustaría utilizar ANMA.</p>
-      <ul class="lista" style="margin-top:24px">
+      <h2 class="h2">Contanos sobre <em>tu negocio</em></h2>
+      <p class="lead">Un formulario corto para conocerte.</p>
+      <ul class="lista" style="margin-top:var(--e6)">
         <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Te respondemos por WhatsApp dentro del día hábil.</span></li>
         <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Los lugares son limitados: cada participante recibe acompañamiento.</span></li>
         <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Tus datos se usan para contactarte por el programa, y para nada más.</span></li>
@@ -513,13 +797,14 @@ footer a:hover{color:#fff}
 
     <div class="ficha">
       <form id="form" novalidate>
-        <h3 class="h3" style="font-size:21px;margin-bottom:5px">Quiero participar</h3>
-        <p class="pista" style="margin-bottom:20px">Solo el nombre, el email y el WhatsApp son necesarios para contactarte.</p>
+        <h3 class="h3" style="font-size:20px;margin-bottom:var(--e1)">Quiero participar</h3>
+        <p class="pista" style="margin-bottom:var(--e5)">Solo el nombre, el email y el WhatsApp son necesarios para contactarte.</p>
 
         <div class="campos">
           <div class="campo">
             <label for="f-nombre">Nombre *</label>
-            <input id="f-nombre" name="nombre" autocomplete="name" maxlength="100" placeholder="Tu nombre" required>
+            <input id="f-nombre" name="nombre" autocomplete="name" maxlength="100" placeholder="Tu nombre" required aria-describedby="mal-nombre">
+            <p class="mal" id="mal-nombre"></p>
           </div>
           <div class="campo">
             <label for="f-negocio">Nombre del negocio</label>
@@ -527,12 +812,14 @@ footer a:hover{color:#fff}
           </div>
           <div class="campo">
             <label for="f-email">Email *</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" maxlength="150" placeholder="nombre@tuempresa.com" required>
+            <input id="f-email" name="email" type="email" autocomplete="email" maxlength="150" placeholder="nombre@tuempresa.com" required aria-describedby="mal-email">
+            <p class="mal" id="mal-email"></p>
           </div>
           <div class="campo">
             <label for="f-wa">WhatsApp *</label>
-            <input id="f-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="11 1234 5678" required>
-            <span class="pista">Con código de área.</span>
+            <input id="f-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="11 1234 5678" required aria-describedby="pista-wa mal-wa">
+            <span class="pista" id="pista-wa">Con código de área. Te escribimos por acá.</span>
+            <p class="mal" id="mal-wa"></p>
           </div>
           <div class="campo ancho">
             <label for="f-rubro">Tipo de actividad</label>
@@ -560,7 +847,10 @@ footer a:hover{color:#fff}
           <div class="campo ancho">
             <label for="f-desafio">¿Hay algo más que te gustaría contarnos?</label>
             <textarea id="f-desafio" name="desafio" maxlength="550" placeholder="Por ejemplo: tomo los pedidos por WhatsApp y después pierdo el rastro de las señas y de los saldos pendientes."></textarea>
-            <span class="pista">Contanos brevemente cómo organizás hoy tu negocio o qué te gustaría mejorar.</span>
+            <div class="campo-pie">
+              <span class="pista" id="pista-desafio">Contanos brevemente cómo organizás hoy tu negocio o qué te gustaría mejorar.</span>
+              <span class="cuenta" id="cuenta" aria-live="polite">0/550</span>
+            </div>
           </div>
         </div>
 
@@ -573,6 +863,7 @@ footer a:hover{color:#fff}
           <input id="f-ok" type="checkbox" required>
           <span>Autorizo a ANMA a utilizar estos datos para contactarme por el programa. Podés consultar la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a>. *</span>
         </label>
+        <p class="mal" id="mal-ok"></p>
 
         <button type="submit" class="btn btn-go enviar" id="btn-enviar">Quiero probar ANMA gratis</button>
         <p class="aviso">No se solicita tarjeta ni se genera ningún cargo.</p>
@@ -581,11 +872,12 @@ footer a:hover{color:#fff}
 
       <div class="listo" id="listo" role="status" aria-live="polite">
         <div class="listo-ico" aria-hidden="true"><svg><use href="#i-tilde"/></svg></div>
-        <h3 class="h3" style="font-size:21px">¡Gracias por querer ser parte de ANMA LAB!</h3>
-        <p id="listo-txt">Recibimos tu solicitud para participar en la experiencia de prueba. Nos pondremos en contacto con vos para contarte los próximos pasos.</p>
+        <h3 class="h3" style="font-size:20px">¡Gracias por querer ser parte de ANMA LAB!</h3>
+        <p id="listo-txt">Recibimos tu solicitud. Te escribimos para contarte cómo&nbsp;sigue.</p>
         <a class="btn btn-wa" id="btn-wa" href="#" target="_blank" rel="noopener">
-          <svg aria-hidden="true" style="width:19px;height:19px"><use href="#i-wa"/></svg> Continuar por WhatsApp
+          <svg aria-hidden="true" style="width:20px;height:20px"><use href="#i-wa"/></svg> Continuar por WhatsApp
         </a>
+        <div><button type="button" class="volver" id="btn-volver">Volver y corregir mis datos</button></div>
       </div>
     </div>
   </div>
@@ -596,7 +888,7 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="center" style="max-width:620px">
       <span class="ceja">Antes de sumarte</span>
-      <h2 class="h2">Todo lo que <em>necesitás saber</em>.</h2>
+      <h2 class="h2">Todo lo que <em>necesitás saber</em></h2>
     </div>
     <div class="faq center">
       <details>
@@ -617,7 +909,7 @@ footer a:hover{color:#fff}
       </details>
       <details>
         <summary>¿Participar tiene algún costo?</summary>
-        <p>No. Son 30 días de acceso gratuito y no se solicita tarjeta, así que no hay renovación automática ni se genera ningún cargo al terminar. Si después querés seguir usando ANMA Hub, te contamos las condiciones: continuar es una decisión aparte y sin compromiso.</p>
+        <p>No. Son 30 días de acceso gratuito y no se solicita tarjeta, así que no hay renovación automática ni se genera ningún cargo al terminar. Si después querés seguir usando ANMA Hub, te contamos las condiciones: continuar es una decisión aparte y sin&nbsp;compromiso.</p>
       </details>
       <details>
         <summary>¿Qué ocurre después de inscribirme?</summary>
@@ -630,9 +922,9 @@ footer a:hover{color:#fff}
 <!-- 9 · CIERRE -->
 <section class="cierre">
   <div class="wrap center" style="max-width:640px">
-    <h2 class="h2">Tu negocio, a tu manera. <em>Empezá con ANMA.</em></h2>
-    <p class="lead center">Probá ANMA Hub con tu negocio, descubrí sus herramientas y ayudanos a seguir construyendo una experiencia cada vez más útil.</p>
-    <a href="#sumarme" class="btn btn-go" style="margin-top:28px">Quiero ser parte de ANMA LAB <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+    <h2 class="h2">Tu negocio, a tu manera. <em>Empezá con ANMA</em></h2>
+    <p class="lead center">Probá ANMA Hub en tu negocio y ayudanos a que sea más&nbsp;útil.</p>
+    <a href="#sumarme" class="btn btn-go" style="margin-top:var(--e7)">Quiero ser parte de ANMA LAB <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
   </div>
 </section>
 
@@ -652,24 +944,62 @@ footer a:hover{color:#fff}
   'use strict';
 
   var WA = '5491169456863';
+  var $ = function(id){ return document.getElementById(id); };
 
-  var anio = document.getElementById('y');
+  var anio = $('y');
   if (anio) anio.textContent = new Date().getFullYear();
 
-  /* ── El formulario ──────────────────────────────────────────────────── */
-  var form = document.getElementById('form');
-  var listo = document.getElementById('listo');
-  var error = document.getElementById('error');
-  var btn = document.getElementById('btn-enviar');
-  var btnWa = document.getElementById('btn-wa');
-  var listoTxt = document.getElementById('listo-txt');
-  var val = function(id){ return (document.getElementById(id).value || '').trim(); };
-
-  function fallar(msg, foco){
-    error.textContent = msg;
-    error.classList.add('ver');
-    if (foco) foco.focus();
+  /* ── NIELSEN 1 · Visibilidad del estado ──────────────────────────────
+     La barra dice en que seccion esta parada la persona. Antes los cuatro
+     links pesaban igual durante toda la pagina y no informaban nada.
+  ─────────────────────────────────────────────────────────────────────── */
+  var enlaces = [].slice.call(document.querySelectorAll('.nav-links a'));
+  var tramos = enlaces.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if (window.IntersectionObserver && tramos.every(Boolean)) {
+    var obs = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var i = tramos.indexOf(e.target);
+        if (i < 0) return;
+        enlaces.forEach(function(a){ a.removeAttribute('aria-current'); });
+        enlaces[i].setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    tramos.forEach(function(t){ obs.observe(t); });
   }
+
+  /* La barra va transparente mientras esta sobre la foto y vuelve a blanca
+     apenas se pasa el hero. Con rootMargin negativo arriba, el hero deja de
+     "intersectar" justo cuando su borde inferior cruza la altura de la
+     barra: ahi es cuando el texto dejaria de leerse sobre la foto. */
+  var barra = document.querySelector('.nav');
+  var hero = $('top');
+  if (barra && hero && window.IntersectionObserver) {
+    barra.setAttribute('data-sobre-foto', 'si');
+    new IntersectionObserver(function(e){
+      barra.setAttribute('data-sobre-foto', e[0].isIntersecting ? 'si' : 'no');
+    }, { rootMargin: '-72px 0px 0px 0px' }).observe(hero);
+  }
+
+  /* ── NIELSEN 1 y 5 · El limite se ve antes de chocarlo ───────────────
+     El servidor corta en 550. Sin contador, el navegador trunca la frase
+     a mitad de palabra y la persona nunca se entera de que la perdio.
+  ─────────────────────────────────────────────────────────────────────── */
+  var LIMITE = 550;
+  var ta = $('f-desafio'), cuenta = $('cuenta');
+  if (ta && cuenta) {
+    var contar = function(){
+      var n = ta.value.length;
+      cuenta.textContent = n + '/' + LIMITE;
+      cuenta.classList.toggle('cerca', n > LIMITE - 50);
+    };
+    ta.addEventListener('input', contar);
+    contar();
+  }
+
+  var form = $('form'), listo = $('listo'), error = $('error');
+  var btn = $('btn-enviar'), btnWa = $('btn-wa'), listoTxt = $('listo-txt');
+  var val = function(id){ return ($(id).value || '').trim(); };
 
   /* Los formatos que la gente escribe de verdad: +54, el 0 de larga, el 15. */
   function waE164(raw){
@@ -689,88 +1019,150 @@ footer a:hover{color:#fff}
     return '549' + d;
   }
 
+  /* ── NIELSEN 9 · El error va pegado al campo que fallo ───────────────
+     Antes habia un solo aviso al pie del formulario. Con seis campos, leer
+     "Revisa el email" al final obliga a buscar cual era. Ahora el campo se
+     marca y el texto sale abajo suyo.
+     Una sola regla por campo, usada al salir y al enviar: dos mensajes
+     distintos para el mismo error es peor que no tener ninguno.
+  ─────────────────────────────────────────────────────────────────────── */
+  var reglas = {
+    'f-nombre': { hueco: 'mal-nombre', probar: function(v){
+      return v ? '' : 'Poné tu nombre, así sabemos cómo llamarte.'; } },
+    'f-email':  { hueco: 'mal-email',  probar: function(v){
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Revisá el email: fijate que esté el @ y lo que va después.'; } },
+    'f-wa':     { hueco: 'mal-wa',     probar: function(v){
+      return waE164(v).replace(/\D/g,'').length >= 13 ? '' : 'Revisá el WhatsApp: incluí el código de área, por ejemplo 11 1234 5678.'; } }
+  };
+
+  function marcar(id, msg){
+    var campo = $(id), hueco = $(reglas[id].hueco);
+    if (msg) {
+      campo.setAttribute('aria-invalid', 'true');
+      hueco.textContent = msg; hueco.classList.add('ver');
+    } else {
+      campo.removeAttribute('aria-invalid');
+      hueco.textContent = ''; hueco.classList.remove('ver');
+    }
+    return !msg;
+  }
+
+  Object.keys(reglas).forEach(function(id){
+    var campo = $(id);
+    // Al SALIR del campo, no mientras escribe: marcarle el error a alguien
+    // en la tercera letra del mail es ruido, no ayuda.
+    campo.addEventListener('blur', function(){
+      if (campo.value.trim()) marcar(id, reglas[id].probar(campo.value.trim()));
+    });
+    // Pero una vez marcado, se limpia apenas lo arregla.
+    campo.addEventListener('input', function(){
+      if (campo.getAttribute('aria-invalid')) marcar(id, reglas[id].probar(campo.value.trim()));
+    });
+  });
+
+  function marcarOk(){
+    var ok = $('f-ok').checked, hueco = $('mal-ok');
+    hueco.textContent = ok ? '' : 'Necesitamos tu permiso para poder escribirte.';
+    hueco.classList.toggle('ver', !ok);
+    return ok;
+  }
+  $('f-ok').addEventListener('change', function(){
+    if ($('mal-ok').classList.contains('ver')) marcarOk();
+  });
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
     error.classList.remove('ver');
 
-    var nombre = val('f-nombre');
-    var negocio = val('f-negocio');
-    var email = val('f-email');
-    var selRubro = document.getElementById('f-rubro');
-    var rubro = selRubro.value;
-    // Para el mensaje de WhatsApp va el texto que leyo la persona, no el
-    // valor interno: "Rubro: indumentaria" se lee como un dato de base.
-    // Solo la cabeza de la opcion: "Indumentaria", no "Indumentaria: ropa,
-    // calzado y accesorios", que en un WhatsApp ocupa una linea entera.
+    // Se revisan TODOS y se marcan todos: ir arreglando de a uno y que
+    // aparezca el siguiente error es la forma mas lenta de completar algo.
+    var fallados = Object.keys(reglas).filter(function(id){
+      return !marcar(id, reglas[id].probar(val(id)));
+    });
+    if (!marcarOk()) fallados.push('f-ok');
+    if (fallados.length) { $(fallados[0]).focus(); return; }
+
+    var nombre = val('f-nombre'), negocio = val('f-negocio'), email = val('f-email');
+    var selRubro = $('f-rubro'), rubro = selRubro.value;
+    // Para el WhatsApp va el texto que leyó la persona, no el valor interno,
+    // y solo la cabeza de la opcion: la coletilla ocupa una linea entera.
     var rubroTxt = selRubro.selectedIndex > 0
-      ? selRubro.options[selRubro.selectedIndex].text.split(':')[0].trim()
-      : '';
-    var desafio = val('f-desafio');
-    var wa = waE164(val('f-wa'));
+      ? selRubro.options[selRubro.selectedIndex].text.split(':')[0].trim() : '';
+    var desafio = val('f-desafio'), wa = waE164(val('f-wa'));
     var marcados = [].slice.call(document.querySelectorAll('.chip input:checked'));
     var intereses = marcados.map(function(i){ return i.value; });
-    // Tres de los intereses corresponden a mini apps reales. Mandarlas deja
-    // el mail de la solicitud diciendo con que arrancaria, en vez de "la
-    // central sola" siempre. El servidor igual filtra contra su propia lista.
+    // Tres intereses son mini apps reales: mandarlas deja el mail de la
+    // solicitud diciendo con cual arrancaria. El servidor igual filtra.
     var miniapps = marcados.map(function(i){ return i.dataset.mini; })
                            .filter(function(m){ return !!m; });
 
-    if (!nombre) return fallar('Indicá tu nombre.', document.getElementById('f-nombre'));
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fallar('Revisá el email: el formato no es válido.', document.getElementById('f-email'));
-    if (wa.replace(/\D/g,'').length < 13) return fallar('Revisá el WhatsApp: incluí el código de área, por ejemplo 11 1234 5678.', document.getElementById('f-wa'));
-    if (!document.getElementById('f-ok').checked) return fallar('Necesitamos tu autorización para escribirte.', document.getElementById('f-ok'));
-
     btn.disabled = true;
-    btn.textContent = 'Enviando…';
-
-    var datos = {
-      nombre: nombre, negocio: negocio, email: email, whatsapp: wa,
-      rubro: rubro, intereses: intereses, miniapps: miniapps, desafio: desafio,
-      web: val('f-web')
-    };
+    btn.textContent = 'Enviando\u2026';
 
     fetch('/api/testing-signup', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(datos)
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nombre: nombre, negocio: negocio, email: email,
+        whatsapp: wa, rubro: rubro, intereses: intereses, miniapps: miniapps,
+        desafio: desafio, web: val('f-web') })
     }).then(function(r){
       return r.json().catch(function(){ return { ok: r.ok }; });
     }).then(function(res){
       if (!res || !res.ok) throw new Error((res && res.message) || 'No se pudo');
-      mostrarListo(nombre, negocio, rubroTxt, intereses);
+      mostrarListo(nombre, negocio, rubroTxt, intereses, false);
     }).catch(function(err){
-      // Que no se pierda: si el servidor falla, la persona igual puede
-      // mandar lo mismo por WhatsApp sin volver a escribir nada.
+      // Que no se pierda: si el servidor falla, la persona manda lo mismo
+      // por WhatsApp sin volver a escribir nada.
       btn.disabled = false;
       btn.textContent = 'Quiero probar ANMA gratis';
-      fallar((err && err.message ? err.message : 'No pudimos registrar tu solicitud') + '. Probá de nuevo o enviánosla por WhatsApp y la tomamos por ahí.');
+      error.textContent = (err && err.message ? err.message : 'No pudimos registrar tu solicitud')
+        + '. Probá de nuevo o enviánosla por WhatsApp y la tomamos por ahí.';
+      error.classList.add('ver');
       mostrarListo(nombre, negocio, rubroTxt, intereses, true);
     });
   });
 
-  function mostrarListo(nombre, negocio, rubro, intereses, falló){
+  function mostrarListo(nombre, negocio, rubro, intereses, fallo){
     var msg = 'Hola, soy ' + nombre + (negocio ? ' de ' + negocio : '') +
               '. Quiero participar en ANMA LAB y probar ANMA Hub en mi negocio.' +
               (rubro ? ' Actividad: ' + rubro + '.' : '') +
               (intereses.length ? ' Me gustaría organizar: ' + intereses.join(', ') + '.' : '');
     btnWa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+
     var ico = document.querySelector('.listo-ico');
     var titulo = document.querySelector('#listo .h3');
-    if (falló) {
+    var volver = $('btn-volver');
+    if (fallo) {
       titulo.textContent = 'Envianos la solicitud por WhatsApp';
-      listoTxt.textContent = 'No pudimos registrar la solicitud, pero no se perdió nada: abrí WhatsApp y enviános el mensaje, que ya está redactado con tus datos.';
+      listoTxt.textContent = 'No pudimos registrar la solicitud, pero no se perdió nada: abrí WhatsApp y envianos el mensaje, que ya está redactado con tus datos.';
       if (ico) ico.style.display = 'none';
+      if (volver) volver.style.display = 'none';
     } else {
       // Puede venir de un intento que fallo: si no se repone el texto, el
       // segundo intento funciona y la pantalla igual dice que fallo.
       titulo.textContent = '¡Gracias por querer ser parte de ANMA LAB!';
       listoTxt.textContent = 'Recibimos tu solicitud para participar en la experiencia de prueba. Nos pondremos en contacto con vos para contarte los próximos pasos.';
       if (ico) ico.style.display = '';
+      if (volver) volver.style.display = '';
       form.style.display = 'none';
     }
     listo.classList.add('ver');
     listo.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
+
+  /* ── NIELSEN 3 · Control y libertad ──────────────────────────────────
+     Antes, enviado el formulario desaparecia y no habia vuelta: si se
+     equivoco en el mail, no tenia por donde arreglarlo.
+  ─────────────────────────────────────────────────────────────────────── */
+  var volver = $('btn-volver');
+  if (volver) volver.addEventListener('click', function(){
+    listo.classList.remove('ver');
+    form.style.display = '';
+    btn.disabled = false;
+    btn.textContent = 'Quiero probar ANMA gratis';
+    error.classList.remove('ver');
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('f-nombre').focus();
+  });
 })();
 </script>
 </body>

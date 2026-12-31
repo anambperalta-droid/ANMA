@@ -29,8 +29,34 @@ Solo en /lab-v2 (el redisenio con header fotografico):
   hero-negocio.webp     pexels 36730468  1920x1080  duenia de una tienda de
                         ropa sonriendo, una mano en la notebook y el telefono
                         al oido, entre los percheros de su local.
-  negocio-anotando.webp pexels 7857531   1200x900   anotando un pedido a mano
-                        con la notebook abierta al lado.
+  negocio-anotando.webp pexels 5973960   1200x900   el duenio de un taller de
+                        carpinteria anota en un papel con la notebook al
+                        lado, entre las herramientas de su banco.
+
+                        Esta foto cambio cuatro veces el 31/12 y cada vuelta
+                        agrego una condicion:
+                          7857531  mujer anotando        -> se leia muy joven
+                          6621020  taller de impresion   -> edad ok, pero
+                                   salia serio y duro
+                          7175989  tostadero de cafe     -> mas lindo, pero
+                                   POSANDO, mirando a camara
+                          7679692  local de ropa         -> trabajando, pero
+                                   gorro naranja (color ajeno a la paleta) y
+                                   otra vez indumentaria, que ya esta en el
+                                   header y en las otras dos fotos
+                          5973960  taller de carpinteria -> la actual
+
+                        Las cuatro condiciones que quedaron, para no volver a
+                        perder ninguna: TRABAJANDO (no posando ni mirando a
+                        camara), ropa sin colores fuera de la paleta de ANMA,
+                        un rubro que NO sea indumentaria (el header y las
+                        otras dos fotos ya son de ropa) y que el lugar se
+                        reconozca como un negocio.
+
+                        Como buscar: por accion y lugar ("writing notes
+                        laptop workshop"), nunca por edad ni por adjetivos de
+                        aspecto. "Handsome" y "smiling" devuelven retratos
+                        posados; la edad salta de 30 a 60 sin escala.
 
 Originales: https://www.pexels.com/photo/<id>/   (el id es el numero de arriba)
 

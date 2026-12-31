@@ -135,7 +135,11 @@ const rubrosApi = (endpoint.match(/const RUBROS = \[([^\]]+)\]/) || [, ''])[1]
 ok('los rubros del formulario y los del endpoint coinciden',
    [...rubrosPagina].sort(), [...rubrosApi].sort())
 
-const largoPagina = (pagina.match(/length < (\d+)\) return fallar\('Revisá el WhatsApp/) || [])[1]
+// La pagina paso de avisar de a un error por vez a marcarlos todos
+// juntos, asi que la regla dice ahora ">= 13 ? '' : mensaje" en vez de
+// "< 13) return fallar(mensaje)". Lo que se compara sigue siendo el
+// numero, no la forma de escribirlo.
+const largoPagina = (pagina.match(/length\s*>=\s*(\d+)\s*\?\s*''\s*:\s*'Revis[áa] el WhatsApp/) || [])[1]
 const largoApi = (endpoint.match(/length < (\d+)\) \{\n\s*return res[\s\S]{0,80}WhatsApp/) || [])[1]
 ok('los dos piden el mismo largo de telefono', largoPagina, largoApi)
 ok('y ese largo es 549 + 10 digitos', largoPagina, '13')
